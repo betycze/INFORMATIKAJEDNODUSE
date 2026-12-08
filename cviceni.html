@@ -117,8 +117,8 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 .mmap button:active{transform:scale(.97)}
 .mmap .mn{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;transition:background-color .3s,color .3s}
 .mmap .done .mn{background:var(--p);color:#fff}
-.mmap .cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.mmap .cur .mn{background:var(--a);color:#111}
+.mmap .now{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.mmap .now .mn{background:var(--a);color:#111}
 .mmap .ml{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){.mmap .ml{display:none}.mmap button{justify-content:center;padding:6px}}
 .mhead{display:grid;gap:6px}
@@ -207,6 +207,14 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 .coin:hover:not(:disabled){transform:translateY(-3px)}
 .coin:active:not(:disabled){transform:scale(.92)}
 @keyframes cin{from{transform:scale(.4);opacity:0}}
+.coin{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
+.coin.lift{opacity:.25}
+.cghost{position:fixed;z-index:60;pointer-events:none;margin:0;animation:none!important;cursor:grabbing;transform:scale(1.15) rotate(-6deg);box-shadow:inset 0 -3px 0 rgb(0 0 0/.18),0 14px 24px -6px rgb(0 0 0/.4);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.cghost.land{transition:left .22s cubic-bezier(.2,.8,.2,1),top .22s cubic-bezier(.2,.8,.2,1),transform .22s,box-shadow .22s;transform:none;box-shadow:inset 0 -3px 0 rgb(0 0 0/.18),0 2px 0 rgb(0 0 0/.15)}
+.pan,.tray{transition:transform .9s cubic-bezier(.3,1.5,.4,1),background-color .2s,box-shadow .2s}
+.pan.drop{background:color-mix(in srgb,var(--p) 14%,transparent);border-radius:16px 16px 50% 50%/16px 16px 22px 22px}
+.tray.drop{box-shadow:inset 0 0 0 3px var(--p);background:var(--ptint)}
 .coin.ok{filter:grayscale(1);opacity:.55}
 .coin.ok::after{content:"✓";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font:700 11px Inter,sans-serif;display:grid;place-items:center}
 .coin.fake{box-shadow:0 0 0 4px var(--bad);animation:float 1.6s ease-in-out infinite}
@@ -420,7 +428,7 @@ const RZ=(()=>{
  const NM=["Myslím si číslo","Třídní výlet","Falešná mince","Kde se to hodí"];
  let lv=0,g=null,tr=null,co=null,qz=null;
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const map=()=>`<ol class="mmap" aria-label="Mise">${NM.map((n,i)=>`<li><button data-r="lv" data-l="${i}" class="${st.done[i]?"done":""}${i===lv?" cur":""}" ${i===lv?'aria-current="step"':""} title="Mise ${i+1}: ${n}"><span class="mn">${st.done[i]?"✓":i+1}</span><span class="ml">${n}</span></button></li>`).join("")}</ol>`;
+ const map=()=>`<ol class="mmap" aria-label="Mise">${NM.map((n,i)=>`<li><button data-r="lv" data-l="${i}" class="${st.done[i]?"done":""}${i===lv?" now":""}" ${i===lv?'aria-current="step"':""} title="Mise ${i+1}: ${n}"><span class="mn">${st.done[i]?"✓":i+1}</span><span class="ml">${n}</span></button></li>`).join("")}</ol>`;
  const head=(k,h,p)=>`<div class="mhead"><p class="kick">${k}</p><h3>${h}</h3>${p?`<p>${p}</p>`:""}</div>`;
  function finish(i,x){
   if(!st.done[i]){st.done[i]=1;save();if(x)addXp(x)}
@@ -548,7 +556,7 @@ const RZ=(()=>{
  const LET="ABCDEFGHI";
  function m3(lim){
   co={pos:Array(9).fill(0),C:new Set([0,1,2,3,4,5,6,7,8]),ok:new Set(),w:0,lim:lim||0,busy:false,end:false,log:[]};
-  swap(map()+head(`Mise 3 · ${lim?"na 2 vážení":"více variant řešení"}`,"Falešná mince",`Jedna z devíti mincí je falešná a je o chlup lehčí. Máš rovnoramenné váhy. Klikáním posílej mince na levou misku, pravou misku a zpět na stůl, pak zvaž. ${lim?"Tentokrát máš jen 2 vážení.":"Najdi ji na co nejméně vážení."}`)+
+  swap(map()+head(`Mise 3 · ${lim?"na 2 vážení":"více variant řešení"}`,"Falešná mince",`Jedna z devíti mincí je falešná a je o chlup lehčí. Máš rovnoramenné váhy. Přetáhni mince na misky (nebo na ně klikej: stůl → levá → pravá), pak zvaž. ${lim?"Tentokrát máš jen 2 vážení.":"Najdi ji na co nejméně vážení."}`)+
   `<div class="bal" id="bal" aria-hidden="false"><i class="post"></i><i class="foot"></i><i class="beam" id="beam"></i><div class="pan l" id="panL" aria-label="Levá miska"><small>levá miska</small></div><div class="pan r" id="panR" aria-label="Pravá miska"><small>pravá miska</small></div></div>
   <div class="tray" id="tray" aria-label="Stůl"></div>
   <div class="row"><button class="btn" data-r="weigh">Zvážit</button><button class="tbtn" data-r="reset3">Vše na stůl</button><span class="gstat">Vážení <b id="wn">0</b>${lim?" z 2":""}</span><span class="gstat">Podezřelé <b id="cn">9</b></span></div>
@@ -567,6 +575,41 @@ const RZ=(()=>{
   const bm=$("#beam");if(!bm)return;const deg=9*d,half=bm.offsetWidth/2,dy=Math.sin(deg*Math.PI/180)*half;
   bm.style.setProperty("--rot",deg+"deg");$("#panL").style.setProperty("--py",(-dy)+"px");$("#panR").style.setProperty("--py",dy+"px");
  }
+ /* přetahování mincí myší i prstem */
+ let dg=null,skipClick=false;
+ const zoneAt=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el)return null;const z=el.closest("#panL,#panR,#tray");return z};
+ const zoneIdx=z=>z.id==="panL"?1:z.id==="panR"?2:0;
+ P.addEventListener("pointerdown",e=>{
+  const c=e.target.closest(".coin");if(!c||cur!=="rozdel"||!co||co.busy||co.end||e.button>0)return;
+  dg={c,i:+c.dataset.c,x0:e.clientX,y0:e.clientY,on:false,id:e.pointerId};
+ });
+ addEventListener("pointermove",e=>{
+  if(!dg||e.pointerId!==dg.id)return;
+  if(!dg.on){if(Math.hypot(e.clientX-dg.x0,e.clientY-dg.y0)<6)return;
+   dg.on=true;const r=dg.c.getBoundingClientRect();dg.dx=dg.x0-r.left;dg.dy=dg.y0-r.top;
+   const g=dg.c.cloneNode(true);g.className="coin cghost"+(co.ok.has(dg.i)?" ok":"");g.removeAttribute("data-r");g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);dg.g=g;dg.c.classList.add("lift");document.documentElement.classList.add("dragging");try{getSelection().removeAllRanges()}catch(_){}
+  }
+  e.preventDefault();
+  dg.g.style.left=e.clientX-dg.dx+"px";dg.g.style.top=e.clientY-dg.dy+"px";
+  const z=zoneAt(e.clientX,e.clientY);
+  for(const el of P.querySelectorAll("#panL,#panR,#tray"))el.classList.toggle("drop",el===z);
+ },{passive:false});
+ function drop(e){
+  if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;if(!d.on)return;
+  skipClick=true;setTimeout(()=>skipClick=false,0);document.documentElement.classList.remove("dragging");
+  for(const el of P.querySelectorAll("#panL,#panR,#tray"))el.classList.remove("drop");
+  const z=e.type==="pointerup"?zoneAt(e.clientX,e.clientY):null;
+  if(z&&!co.busy&&!co.end){co.pos[d.i]=zoneIdx(z);tilt(0)}
+  drawCoins();
+  const nc=P.querySelector(`[data-c="${d.i}"]`);
+  if(!nc||RMx){d.g.remove();return}
+  nc.style.visibility="hidden";nc.style.animation="none";
+  const r=nc.getBoundingClientRect();
+  requestAnimationFrame(()=>{d.g.classList.add("land");d.g.style.left=r.left+"px";d.g.style.top=r.top+"px"});
+  setTimeout(()=>{d.g.remove();nc.style.visibility=""},240);
+ }
+ addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+ P.addEventListener("click",e=>{if(skipClick&&e.target.closest(".coin")){e.stopImmediatePropagation();e.preventDefault()}},true);
  function coin(b){if(co.busy||co.end)return;const i=+b.dataset.c;co.pos[i]=(co.pos[i]+1)%3;tilt(0);drawCoins();const nb=P.querySelector(`[data-c="${i}"]`);nb&&nb.focus({preventScroll:true})}
  function weigh(){
   if(co.busy||co.end)return;
