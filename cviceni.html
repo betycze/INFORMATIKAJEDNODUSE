@@ -191,7 +191,7 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 @media(max-width:640px){.tree .tr1{grid-template-columns:minmax(0,1fr)}}
 
 /* mise 3: váhy */
-.bal{position:relative;height:214px;max-width:560px;margin:4px auto 0;width:100%}
+.bal{position:relative;height:214px;max-width:560px;margin:34px auto 0;width:100%}
 .bal .post{position:absolute;left:50%;top:40px;bottom:8px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
 .bal .foot{position:absolute;left:50%;bottom:4px;width:120px;margin-left:-60px;height:6px;background:var(--ink);border-radius:3px}
 .beam{position:absolute;left:18%;right:18%;top:37px;height:6px;background:var(--ink);border-radius:3px;transform:rotate(var(--rot,0deg));transition:transform .9s cubic-bezier(.3,1.5,.4,1)}
@@ -215,6 +215,20 @@ html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:non
 .pan,.tray{transition:transform .9s cubic-bezier(.3,1.5,.4,1),background-color .2s,box-shadow .2s}
 .pan.drop{background:color-mix(in srgb,var(--p) 14%,transparent);border-radius:16px 16px 50% 50%/16px 16px 22px 22px}
 .tray.drop{box-shadow:inset 0 0 0 3px var(--p);background:var(--ptint)}
+@media(max-width:640px){.bal{height:226px}.pan{width:44%;padding-top:58px}.pan .coin{width:32px;height:32px;font-size:13px}.wres{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px}.wres .wic{width:44px;height:44px;font-size:20px}.wres b{font-size:16px}.wres span{font-size:14px}}
+#wres:empty{display:none}
+.wres{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;border-radius:16px;padding:14px 16px;margin-top:44px;background:var(--ink);color:var(--bg);animation:fbin .45s cubic-bezier(.2,.8,.2,1) both;transition:opacity .4s,transform .4s}
+.wres .wic{width:56px;height:56px;border-radius:14px;background:var(--a);color:#111;display:grid;place-items:center;font:700 26px var(--disp),sans-serif}
+.wres b{display:block;font-size:19px;line-height:1.2}
+.wres span{font-size:15px;opacity:.9}
+.wres .mcs{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
+.wres .mcs i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,var(--a) 45%,#c9a21a);color:#3a2c00;font:700 12px var(--disp),sans-serif;font-style:normal;display:inline-grid;place-items:center}
+.wres.old{opacity:.5;transform:scale(.985)}
+.wres.old b::after{content:" · minulé vážení";font-weight:500;font-size:14px;opacity:.8}
+#wres:not(:empty)+.tray{margin-top:14px}
+.badge{position:absolute;left:50%;top:20px;transform:translateX(-50%);white-space:nowrap;font:700 13px Inter,sans-serif;font-style:normal;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--bg);animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;z-index:2}
+.badge.lt{background:var(--a);color:#111}
+.coin.sus{box-shadow:inset 0 -3px 0 rgb(0 0 0/.18),0 0 0 3px color-mix(in srgb,var(--a) 70%,var(--ink))}
 .coin.ok{filter:grayscale(1);opacity:.55}
 .coin.ok::after{content:"✓";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font:700 11px Inter,sans-serif;display:grid;place-items:center}
 .coin.fake{box-shadow:0 0 0 4px var(--bad);animation:float 1.6s ease-in-out infinite}
@@ -558,21 +572,23 @@ const RZ=(()=>{
   co={pos:Array(9).fill(0),C:new Set([0,1,2,3,4,5,6,7,8]),ok:new Set(),w:0,lim:lim||0,busy:false,end:false,log:[]};
   swap(map()+head(`Mise 3 · ${lim?"na 2 vážení":"více variant řešení"}`,"Falešná mince",`Jedna z devíti mincí je falešná a je o chlup lehčí. Máš rovnoramenné váhy. Přetáhni mince na misky (nebo na ně klikej: stůl → levá → pravá), pak zvaž. ${lim?"Tentokrát máš jen 2 vážení.":"Najdi ji na co nejméně vážení."}`)+
   `<div class="bal" id="bal" aria-hidden="false"><i class="post"></i><i class="foot"></i><i class="beam" id="beam"></i><div class="pan l" id="panL" aria-label="Levá miska"><small>levá miska</small></div><div class="pan r" id="panR" aria-label="Pravá miska"><small>pravá miska</small></div></div>
+  <div id="wres" aria-live="polite"></div>
   <div class="tray" id="tray" aria-label="Stůl"></div>
   <div class="row"><button class="btn" data-r="weigh">Zvážit</button><button class="tbtn" data-r="reset3">Vše na stůl</button><span class="gstat">Vážení <b id="wn">0</b>${lim?" z 2":""}</span><span class="gstat">Podezřelé <b id="cn">9</b></span></div>
   <ol class="wlog" id="wlog" aria-live="polite"></ol><div id="cfb"></div>`);
   drawCoins();
  }
- function coinBtn(i){return `<button class="coin${co.ok.has(i)?" ok":""}" data-r="coin" data-c="${i}" aria-label="Mince ${LET[i]}${co.ok.has(i)?", pravá":""}, ${["na stole","na levé misce","na pravé misce"][co.pos[i]]}">${LET[i]}</button>`}
+ function coinBtn(i){return `<button class="coin${co.ok.has(i)?" ok":co.w?" sus":""}" data-r="coin" data-c="${i}" aria-label="Mince ${LET[i]}${co.ok.has(i)?", pravá":""}, ${["na stole","na levé misce","na pravé misce"][co.pos[i]]}">${LET[i]}</button>`}
  function drawCoins(){
   const z=[[],[],[]];co.pos.forEach((p,i)=>z[p].push(coinBtn(i)));
   $("#tray").innerHTML=z[0].join("");
-  $("#panL").innerHTML=z[1].join("")+"<small>levá miska</small>";
-  $("#panR").innerHTML=z[2].join("")+"<small>pravá miska</small>";
+  const lr=co.last?co.last.res:null,bd=(side)=>!lr?"":lr==="="?`<em class="badge">rovnováha</em>`:lr===side?`<em class="badge lt">lehčí ↑</em>`:`<em class="badge">těžší ↓</em>`;
+  $("#panL").innerHTML=bd("L")+z[1].join("")+"<small>levá miska</small>";
+  $("#panR").innerHTML=bd("R")+z[2].join("")+"<small>pravá miska</small>";
  }
  /* d=1: levá strana lehčí (jde nahoru), d=-1: pravá */
  function tilt(d){
-  const bm=$("#beam");if(!bm)return;const deg=9*d,half=bm.offsetWidth/2,dy=Math.sin(deg*Math.PI/180)*half;
+  const bm=$("#beam");if(!bm)return;const deg=12*d,half=bm.offsetWidth/2,dy=Math.sin(deg*Math.PI/180)*half;
   bm.style.setProperty("--rot",deg+"deg");$("#panL").style.setProperty("--py",(-dy)+"px");$("#panR").style.setProperty("--py",dy+"px");
  }
  /* přetahování mincí myší i prstem */
@@ -599,7 +615,7 @@ const RZ=(()=>{
   skipClick=true;setTimeout(()=>skipClick=false,0);document.documentElement.classList.remove("dragging");
   for(const el of P.querySelectorAll("#panL,#panR,#tray"))el.classList.remove("drop");
   const z=e.type==="pointerup"?zoneAt(e.clientX,e.clientY):null;
-  if(z&&!co.busy&&!co.end){co.pos[d.i]=zoneIdx(z);tilt(0)}
+  if(z&&!co.busy&&!co.end&&co.pos[d.i]!==zoneIdx(z)){co.pos[d.i]=zoneIdx(z);touched()}
   drawCoins();
   const nc=P.querySelector(`[data-c="${d.i}"]`);
   if(!nc||RMx){d.g.remove();return}
@@ -610,7 +626,8 @@ const RZ=(()=>{
  }
  addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
  P.addEventListener("click",e=>{if(skipClick&&e.target.closest(".coin")){e.stopImmediatePropagation();e.preventDefault()}},true);
- function coin(b){if(co.busy||co.end)return;const i=+b.dataset.c;co.pos[i]=(co.pos[i]+1)%3;tilt(0);drawCoins();const nb=P.querySelector(`[data-c="${i}"]`);nb&&nb.focus({preventScroll:true})}
+ function touched(){if(!co.last)return;co.last=null;tilt(0);const w=$("#wres .wres");if(w)w.classList.add("old")}
+ function coin(b){if(co.busy||co.end)return;const i=+b.dataset.c;co.pos[i]=(co.pos[i]+1)%3;touched();drawCoins();const nb=P.querySelector(`[data-c="${i}"]`);nb&&nb.focus({preventScroll:true})}
  function weigh(){
   if(co.busy||co.end)return;
   const L=[],R=[];co.pos.forEach((p,i)=>{if(p===1)L.push(i);if(p===2)R.push(i)});
@@ -621,17 +638,20 @@ const RZ=(()=>{
   const opts=[["=",c],["L",a],["R",b]].sort((x,y)=>y[1].length-x[1].length);
   const best=opts.filter(o=>o[1].length===opts[0][1].length),pick=best.find(o=>o[0]==="=")||best[Math.floor(Math.random()*best.length)];
   const res=pick[0],nc=new Set(pick[1]);
-  co.busy=true;tilt(res==="L"?1:res==="R"?-1:0);
+  co.busy=true;co.last=null;tilt(0);const ow=$("#wres .wres");if(ow)ow.classList.add("old");
+  requestAnimationFrame(()=>tilt(res==="L"?1:res==="R"?-1:0));
   const txt=res==="="?"rovnováha":res==="L"?"levá miska je lehčí":"pravá miska je lehčí";
-  const before=co.C.size;
+  const before=co.C.size,me=co;
   setTimeout(()=>{
+   if(co!==me||!$("#wres"))return;
    for(let i=0;i<9;i++)if(!nc.has(i))co.ok.add(i);
    co.C=nc;$("#cn").textContent=nc.size;bump($("#cn"));
    $("#wlog").insertAdjacentHTML("beforeend",`<li>${co.w}. vážení: <b>${L.map(i=>LET[i]).join(" ")}</b> | <b>${R.map(i=>LET[i]).join(" ")}</b> → ${txt}. Podezřelých ${before} → <b>${nc.size}</b>${nc.size&&nc.size<=3?` (${[...nc].map(i=>LET[i]).join(", ")})`:""}.</li>`);
-   co.busy=false;drawCoins();
+   co.busy=false;co.last={res};drawCoins();
+   const mc=l=>`<span class="mcs">${l.map(i=>`<i>${LET[i]}</i>`).join("")}</span>`,sus=[...nc];
+   $("#wres").innerHTML=`<div class="wres"><span class="wic">${res==="="?"=":"⚖"}</span><div><b>${co.w}. vážení: ${res==="="?"rovnováha":res==="L"?"levá miska je lehčí":"pravá miska je lehčí"}</b><span>${res==="="?"Na miskách jsou samé pravé mince. Falešná zůstala na stole:":"Falešná je na "+(res==="L"?"levé":"pravé")+" misce:"}${mc(sus)}${sus.length>1?" Ostatní jsou pravé. Můžeš je přesunout a vážit znovu.":""}</span></div></div>`;
    if(nc.size===1)found();
    else if(co.lim&&co.w>=co.lim)fail();
-   else setTimeout(()=>{if(co.end||co.busy)return;co.pos.fill(0);tilt(0);drawCoins()},1400);
   },RMx?0:950);
  }
  function found(){
@@ -698,7 +718,7 @@ const RZ=(()=>{
   if(r==="step"){step(b);return}
   if(r==="coin"){coin(b);return}
   if(r==="weigh"){weigh();return}
-  if(r==="reset3"){if(co.busy||co.end)return;co.pos.fill(0);tilt(0);drawCoins();return}
+  if(r==="reset3"){if(co.busy||co.end)return;co.pos.fill(0);touched();tilt(0);drawCoins();return}
   if(r==="m3"){m3(0);return}
   if(r==="m3l"){m3(2);return}
   if(r==="qa"){qa(b);return}
