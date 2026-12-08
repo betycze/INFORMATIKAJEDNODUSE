@@ -348,6 +348,11 @@ html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:non
 .fix{margin-top:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
 .fix ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14px}
 .sit{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px;font-size:19px;font-weight:700;animation:cardin .45s cubic-bezier(.2,.8,.2,1) both}
+.opts button.part{border-color:var(--a);background:color-mix(in srgb,var(--a) 18%,var(--bg));animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.opts button.part::after{content:" ½";font-weight:700}
+.prog i.h{background:var(--a);animation:seg .45s cubic-bezier(.3,1.6,.5,1)}
+.why .best{display:block;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--p) 25%,transparent);font-size:14px}
+.why.half{background:color-mix(in srgb,var(--a) 16%,var(--bg))}
 .todo{display:grid;gap:6px;background:var(--soft);border-radius:16px;padding:14px}
 .todo button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;min-height:44px;transition:color .2s}
 .todo button i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
@@ -1030,30 +1035,35 @@ const DS=(()=>{
 
  /* ---------- mise 3: sdílet, nebo ne ---------- */
  const OP=["Sdílet","Upravit, pak sdílet","Nesdílet"];
+ /* sc: 2 = nejlepší, 1 = neuškodí (napůl), 0 = uškodí; ex = vysvětlení k dané volbě */
  const Q=[
-  {q:"Fotka tvého výkresu, který vyhrál školní soutěž.",ok:0,why:"Nic citlivého neprozrazuje a je to úspěch, kterým se můžeš pochlubit."},
-  {q:"Selfie s palubní vstupenkou do letadla, je vidět tvoje jméno a čárový kód.",ok:1,why:"Z kódu na vstupence jde přečíst rezervace a někdy ji i změnit. Jméno a kód zakryj, nebo vstupenku na fotku vůbec nedávej."},
-  {q:"Vtipná fotka spolužáka, jak spí v autobuse s otevřenou pusou.",ok:2,why:"Je to jeho digitální stopa, ne tvoje. Bez jeho souhlasu ji nesdílej, ani „jen do skupiny“."},
-  {q:"Story: „Celá rodina na horách, vracíme se v neděli!“",ok:1,why:"Fotky z hor klidně sdílej, ale až po návratu. Teď prozrazuješ, že je doma prázdno."},
-  {q:"Fotka nového občanského průkazu, protože se ti povedla fotka.",ok:2,why:"Údaje z dokladu stačí k podvodům na tvoje jméno. Doklady se nesdílí nikdy, ani částečně zakryté."},
-  {q:"Naštvaný komentář pod videem, se kterým nesouhlasíš, plný urážek.",ok:1,why:"Nesouhlasit je v pořádku, urážet ne. Napiš to věcně. Komentář s tvým jménem tam může zůstat roky a uvidí ho třeba i budoucí škola."}
+  {q:"Fotka tvého výkresu, který vyhrál školní soutěž.",sc:[2,1,1],why:"Nic citlivého neprozrazuje a je to úspěch, kterým se můžeš pochlubit.",ex:["","Neuškodí to, jen tu vlastně není co upravovat. Jestli je na výkresu tvoje celé jméno a škola, klidně je zakryj.","Nic nezkazíš, jen se zbytečně připravíš o radost z úspěchu."]},
+  {q:"Selfie s palubní vstupenkou do letadla, je vidět tvoje jméno a čárový kód.",sc:[0,2,1],why:"Z kódu na vstupence jde přečíst rezervace a někdy ji i změnit. Jméno a kód zakryj, nebo vstupenku na fotku vůbec nedávej.",ex:["Z čárového kódu jde přečíst tvoje rezervace a někdy ji i změnit nebo zrušit.","","Bezpečné, nic neprozradíš. Stačilo by ale zakrýt jméno a kód a fotku sdílet můžeš."]},
+  {q:"Vtipná fotka spolužáka, jak spí v autobuse s otevřenou pusou.",sc:[0,0,2],why:"Je to jeho digitální stopa, ne tvoje. Bez jeho souhlasu ji nesdílej, ani „jen do skupiny“.",ex:["Takovou fotku si spolužák nevybral a může se šířit roky. Bez souhlasu ji nesdílej.","Rozmazaný obličej moc nepomůže, spolužáka pozná každý podle oblečení a situace. Bez jeho souhlasu ne.",""]},
+  {q:"Story: „Celá rodina na horách, vracíme se v neděli!“",sc:[0,2,1],why:"Fotky z hor klidně sdílej, ale až po návratu. Teď prozrazuješ, že je doma prázdno.",ex:["Teď všem říkáš, že je doma až do neděle prázdno.","","Bezpečné. Ale fotky z hor po návratu klidně sdílet můžeš, jen ne s informací, že nejste doma."]},
+  {q:"Fotka nového občanského průkazu, protože se ti povedla fotka.",sc:[0,0,2],why:"Údaje z dokladu stačí k podvodům na tvoje jméno. Doklady se nesdílí nikdy, ani částečně zakryté.",ex:["Údaje z dokladu stačí k podvodům na tvoje jméno.","I z částečně zakrytého dokladu se dá hodně vyčíst a zakrytí jde někdy odstranit. Doklady se nesdílí vůbec.",""]},
+  {q:"Naštvaný komentář pod videem, se kterým nesouhlasíš, plný urážek.",sc:[0,2,1],why:"Nesouhlasit je v pořádku, urážet ne. Napiš to věcně. Komentář s tvým jménem tam může zůstat roky a uvidí ho třeba i budoucí škola.",ex:["Urážky s tvým jménem tam zůstanou roky a uvidí je třeba i budoucí škola.","","Tím nic nezkazíš. Ale věcně napsaný nesouhlas je v pořádku, klidně ho napiš."]}
  ];
+ const best=it=>it.sc.indexOf(2);
  function m3(){qz={i:0,res:[]};q3()}
+ const pcls=v=>v===2?"d":v===1?"h":v===0?"x":"";
  function q3(){
-  const it=Q[qz.i],prog=`<div class="prog">${Q.map((_,j)=>`<i class="${qz.res[j]===true?"d":qz.res[j]===false?"x":""}"></i>`).join("")}</div>`;
+  const it=Q[qz.i],prog=`<div class="prog">${Q.map((_,j)=>`<i class="${pcls(qz.res[j])}"></i>`).join("")}</div>`;
   if(!it){
-   const good=qz.res.filter(Boolean).length;finish(2,0);
-   swap(map()+head("Mise 3 · výsledek",`${good} z ${Q.length}`,"")+prog+`<div class="why"><b>${good>=5?"Výborně, sdílíš s rozmyslem.":good>=3?"Dobrá práce.":"Nevadí, vysvětlení ti pomůžou."}</b>Než něco zveřejníš, zeptej se: Vadilo by mi, kdyby to viselo na billboardu před školou? A je to vůbec moje, abych to sdílel(a)?</div><div class="row">${nextBtn(2)}<button class="tbtn" data-d="m3">Zkusit znovu</button></div>`);
+   const pts=qz.res.reduce((a,v)=>a+v,0),max=Q.length*2;finish(2,0);
+   swap(map()+head("Mise 3 · výsledek",`${pts} z ${max} bodů`,"")+prog+`<div class="why"><b>${pts>=10?"Výborně, sdílíš s rozmyslem.":pts>=6?"Dobrá práce.":"Nevadí, vysvětlení ti pomůžou."}</b>Než něco zveřejníš, zeptej se: Vadilo by mi, kdyby to viselo na billboardu před školou? A je to vůbec moje, abych to sdílel(a)?</div><div class="row">${nextBtn(2)}<button class="tbtn" data-d="m3">Zkusit znovu</button></div>`);
    return;
   }
-  swap(map()+head(`Mise 3 · situace ${qz.i+1} z ${Q.length}`,"Sdílet, nebo ne?","")+prog+`<div class="sit">${esc(it.q)}</div><div class="opts o3">${OP.map((o,j)=>`<button data-d="qa" data-o="${j}">${o}</button>`).join("")}</div><div id="fb"></div>`);
+  swap(map()+head(`Mise 3 · situace ${qz.i+1} z ${Q.length}`,"Sdílet, nebo ne?","Za nejlepší volbu 2 body, za volbu, která neuškodí, 1 bod.")+prog+`<div class="sit">${esc(it.q)}</div><div class="opts o3">${OP.map((o,j)=>`<button data-d="qa" data-o="${j}">${o}</button>`).join("")}</div><div id="fb"></div>`);
  }
  function qa(b){
-  const it=Q[qz.i],o=+b.dataset.o,good=o===it.ok;
-  P.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.o===it.ok)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
-  if(!good)b.classList.add("no");else addXp(10);
-  qz.res[qz.i]=good;P.querySelectorAll(".prog i")[qz.i].className=good?"d":"x";
-  $("#fb").innerHTML=`<div class="why"><b>${good?"Správně! +10 XP":"Lepší je: "+OP[it.ok]+"."}</b>${esc(it.why)}</div><div class="row" style="margin-top:14px"><button class="btn" data-d="qn">${qz.i+1<Q.length?"Pokračovat":"Výsledek"}</button></div>`;
+  const it=Q[qz.i],o=+b.dataset.o,v=it.sc[o],bi=best(it);
+  P.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;const j=+x.dataset.o;if(j===bi)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
+  if(v===1)b.classList.add("part");else if(v===0)b.classList.add("no");
+  if(v)addXp(v*5);
+  qz.res[qz.i]=v;P.querySelectorAll(".prog i")[qz.i].className=pcls(v);
+  const t=v===2?`<b>Správně! +10 XP</b>${esc(it.why)}`:v===1?`<b>Napůl. +5 XP</b>${esc(it.ex[o])}<span class="best">Nejlepší: ${OP[bi]}. ${esc(it.why)}</span>`:`<b>Tohle by uškodilo.</b>${esc(it.ex[o])}<span class="best">Lepší: ${OP[bi]}. ${esc(it.why)}</span>`;
+  $("#fb").innerHTML=`<div class="why${v===1?" half":""}">${t}</div><div class="row" style="margin-top:14px"><button class="btn" data-d="qn">${qz.i+1<Q.length?"Pokračovat":"Výsledek"}</button></div>`;
   $("#fb .btn").focus({preventScroll:true});
  }
 
