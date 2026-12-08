@@ -12,5 +12,5 @@ Statický web pro nadšence informatiky, žáky ZŠ a SŠ a jejich učitele. Či
 - `_headers`, `404.html`, `robots.txt` nastavení pro Cloudflare
 
 ## Nasazení (Cloudflare)
-Framework preset: žádný, Build command: prázdný, Build output directory: `/`.
+Nasazuje se jako Cloudflare Worker se statickými soubory podle `wrangler.jsonc` (bez build kroku, neexistující adresy vrací `404.html`).
 Každý push do větve `main` se nasadí automaticky.
