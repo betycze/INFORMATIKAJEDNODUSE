@@ -94,7 +94,7 @@ pre{background:#14171a;color:#e8eae6;border-radius:12px;padding:16px 18px;margin
 .url mark{background:var(--a);color:#111;border-radius:4px;padding:0 2px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .opts button{text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:52px;font-weight:500}
-.opts button:hover:not(:disabled){border-color:var(--p)}
+@media(hover:hover){.opts button:hover:not(:disabled){border-color:var(--p)}.fresh .opts button:hover:not(:disabled){border-color:var(--line)}}
 .opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
 .opts button:disabled{cursor:default}

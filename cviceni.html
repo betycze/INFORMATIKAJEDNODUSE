@@ -495,7 +495,9 @@ function startEx(k){
 }
 function swap(html){
  P.classList.remove("in");void P.offsetWidth;P.innerHTML=html;P.classList.add("in");
+ P.classList.add("fresh");
 }
+P.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(Math.abs(e.movementX)+Math.abs(e.movementY))>2)P.classList.remove("fresh")});
 function showIntro(k){
  const n=intro[k];
  swap(`<div class="intro"><p class="kick">Než začneš</p><h2>${esc(sets[k].name)}</h2><p class="lead2">${esc(n.lead)}</p>${n.pic}<ul class="tips">${n.tips.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ul><div class="row"><button class="btn" id="go">Začít cvičení</button><span class="note">${esc(n.len)}</span></div></div>`);
