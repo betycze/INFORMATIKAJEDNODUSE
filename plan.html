@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="cs" data-brand="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tematický plán · Informatika jednoduše</title>
+<meta name="claude:search" content="Plánovač tematického plánu informatiky na celý školní rok 2027/2028 pro 6. ročník ZŠ. Učitel zvolí dny výuky a okres, plánovač odečte prázdniny a svátky, navrhne rozložení témat podle RVP ZV, ukáže pokrytí očekávaných výstupů a exportuje plán do DOCX, XLSX a PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+.nav nav a[aria-current=page]{color:var(--pt);box-shadow:inset 0 -3px 0 var(--p)}
+.subnav{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:color-mix(in srgb,#000 18%,transparent);margin-bottom:22px;position:relative}
+.subnav a{position:relative;z-index:1;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:99px;display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+.subnav a svg{width:18px;height:18px}
+.subnav a[aria-current=page]{color:var(--pt)}
+.subnav .pill{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:99px;background:var(--bg);transition:left .45s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.4,0,.2,1)}
+.subnav a:not([aria-current=page]):hover{background:color-mix(in srgb,#fff 14%,transparent)}
+@media(prefers-reduced-motion:reduce){.subnav .pill{transition:none}}
+
+.planner{margin-top:32px;background:var(--bg);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 10px 0 color-mix(in srgb,var(--p) 70%,black);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.flt{padding:clamp(18px,2.5vw,28px);border-bottom:1px solid var(--line);grid-column:1/-1;display:flex;gap:14px 28px;flex-wrap:wrap;align-items:flex-start}
+.flt fieldset{border:0;padding:0;margin:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flt legend,.flt .lbl{font-weight:700;font-size:15px;margin-bottom:6px;float:left;width:100%;display:block}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:500;min-height:44px;transition:background-color .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:disabled{opacity:.45;cursor:default}
+.chip small{font-size:12px;color:var(--mute);margin-left:4px}
+.chip.day{min-width:52px;font-weight:700}
+.sel{position:relative}
+.sel select{appearance:none;font:inherit;font-weight:500;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:8px 40px 8px 14px;max-width:260px}
+.sel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none}
+.sel select:focus{border-color:var(--p);outline:none}
+.flt .hint{font-size:13px;color:var(--mute);margin-top:6px;width:100%}
+.yr{font:700 15px "JetBrains Mono",monospace;background:var(--soft);border-radius:12px;padding:10px 14px;display:inline-block;min-height:44px}
+
+/* left: plan list */
+.pcol{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px clamp(16px,2vw,24px);border-bottom:1px solid var(--line)}
+.ptools .btn{min-height:44px;padding:10px 16px}
+.tbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;min-height:44px;transition:background-color .2s,color .2s,transform .15s}
+.tbtn svg{width:20px;height:20px}
+.tbtn:hover{background:var(--soft)}
+.tbtn:active{transform:scale(.96)}
+.tbtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.tbtn .plus{transition:transform .4s cubic-bezier(.4,0,.2,1);transform-box:fill-box;transform-origin:50% 50%}
+.tbtn[aria-expanded=true] .plus{transform:rotate(135deg)}
+.tbtn.tq{border-color:var(--line);font-weight:500}
+.spark svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.spark:hover svg{transform:rotate(20deg) scale(1.1)}
+.cap{padding:14px clamp(16px,2vw,24px) 12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.caph{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.caph b{font:700 22px var(--disp),sans-serif}
+.caph span{font-size:14px;color:var(--mute)}
+.capbar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;position:relative}
+.capbar i{position:absolute;left:0;top:0;bottom:0;background:var(--p);border-radius:6px;transition:width .6s cubic-bezier(.4,0,.2,1),background-color .3s}
+.capbar.over i{background:var(--bad)}
+.capmsg{font-size:14px;font-weight:700;min-height:1.3em;color:var(--pt);transition:color .3s}
+.capmsg.warn{color:var(--bad)}
+
+.addp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.addp>div{overflow:hidden;min-height:0}
+.addp.open{grid-template-rows:1fr}
+.addin{padding:14px clamp(16px,2vw,24px);border-bottom:1px solid var(--line);display:grid;gap:12px;background:var(--soft);opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.addp.open .addin{opacity:1;transform:none;transition-delay:.08s}
+.addin h4{margin:0;font-size:14px}
+.libl{display:flex;flex-wrap:wrap;gap:6px}
+.libl:empty::before{content:"Všechna doporučená témata už v plánu jsou.";font-size:14px;color:var(--mute)}
+.lib{border:0;background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px 6px 8px;font-size:14px;font-weight:500;display:inline-flex;gap:6px;align-items:center;min-height:36px;transition:background-color .2s,color .2s,transform .2s}
+.lib i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ptint);color:var(--pt);display:grid;place-items:center;font-weight:700;transition:background-color .2s,color .2s,transform .3s}
+.lib:hover{background:var(--ink);color:var(--bg)}
+.lib:hover i{background:var(--p);color:#fff;transform:rotate(90deg)}
+.lib.hl{animation:libhl 1.2s ease 2}
+@keyframes libhl{50%{background:var(--a);color:#111}}
+.cust{display:flex;gap:6px;flex-wrap:wrap}
+.cust input{flex:1 1 180px;font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;background:var(--bg);color:var(--ink)}
+.cust input:focus{border-color:var(--p);outline:none}
+
+.blks{position:relative;list-style:none;margin:0;padding:10px clamp(10px,1.4vw,16px) 16px;display:grid;gap:8px;max-height:720px;overflow:auto;flex:1}
+.blks:empty::after{content:"Plán je prázdný. Klikněte na Navrhnout plán, nebo přidejte témata ručně.";color:var(--mute);padding:20px 8px;font-size:15px}
+.blk{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 10px 10px 6px;transition:border-color .25s,background-color .25s,box-shadow .25s,opacity .25s}
+.blk:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
+.blk.on{border-color:var(--p);background:var(--ptint)}
+.blk.over{border-style:dashed;border-color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--bg))}
+.blk.drag{z-index:5;position:relative;box-shadow:0 14px 30px -8px rgb(0 0 0/.35);border-color:var(--ink);cursor:grabbing;transition:box-shadow .25s,border-color .25s}
+.blk.flash{animation:bflash 1s ease}
+@keyframes bflash{30%{box-shadow:0 0 0 4px var(--a)}}
+.grip{grid-row:1/span 2;width:32px;height:44px;border:0;background:none;color:var(--mute);border-radius:8px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.grip:hover{color:var(--ink);background:var(--soft)}
+.grip svg{width:18px;height:18px}
+.bt{display:grid;gap:2px;cursor:pointer}
+.bt b{font-size:15px;line-height:1.3}
+.bt small{font-size:13px;color:var(--mute)}
+.bt small .mono{color:var(--ink);white-space:nowrap}
+.blk.over .bt small{color:var(--bad);font-weight:700}
+.bmeta{grid-column:2/-1;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.code{font:500 12px "JetBrains Mono",monospace;background:var(--soft);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.blk.on .code{background:var(--bg)}
+.ctag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--ink);color:var(--bg)}
+.ctag.c-1{background:var(--line);color:var(--ink)}
+.lnk{font-size:12px;font-weight:700;color:var(--pt);text-decoration:none;border-radius:99px;padding:2px 8px;background:var(--ptint);display:inline-flex;gap:4px;align-items:center}
+.lnk svg{width:12px;height:12px}
+.lnk:hover{background:var(--p);color:#fff}
+.bctl{display:flex;gap:4px;align-items:center}
+.stp{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.stp button{width:32px;height:36px;border:0;background:var(--bg);color:var(--ink);font-size:18px;font-weight:700;line-height:1}
+.stp button:hover:not(:disabled){background:var(--soft)}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp span{min-width:34px;text-align:center;font:700 14px "JetBrains Mono",monospace}
+.stp span.bump{animation:bump .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.del{width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--mute);display:grid;place-items:center}
+.del:hover{background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--bad)}
+.del svg{width:18px;height:18px}
+.blk.out{animation:bout .28s ease-in forwards}
+@keyframes bout{to{opacity:0;transform:translateX(30px) scale(.96)}}
+.blk.new{animation:bnew .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes bnew{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+
+/* right: year */
+.ycol{padding:clamp(16px,2.2vw,28px);display:grid;gap:22px;align-content:start}
+.ycol h3{font-size:19px}
+.yh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.yh span{font-size:14px;color:var(--mute)}
+.tl{display:flex;gap:5px;height:52px}
+.seg{flex:var(--g,1) 1 0;min-width:30px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 6px;overflow:hidden;white-space:nowrap;transition:flex-grow .5s cubic-bezier(.4,0,.2,1),background-color .3s,color .3s;position:relative}
+.seg:hover{background:var(--ptint)}
+.seg .mn{font:700 13px Inter,sans-serif}
+.seg .mc{font:500 12px "JetBrains Mono",monospace;color:var(--mute);transition:color .3s}
+.seg .fn{display:none}
+.seg[aria-selected=true]{background:var(--ink);color:var(--bg);flex-direction:row;justify-content:flex-start;gap:10px;padding:0 12px}
+.seg[aria-selected=true] .mc{background:var(--p);color:#fff;border-radius:8px;padding:2px 7px;font-weight:700}
+.seg[aria-selected=true] .sn{display:none}
+.seg[aria-selected=true] .fn{display:inline;font:700 15px Inter,sans-serif}
+.seg .mn.sn{transition:opacity .3s}
+.seg.emp .mc{opacity:.5}
+.ruler{position:relative;height:12px;margin-top:10px}
+.ruler .base{position:absolute;left:0;right:0;top:4px;height:4px;border-radius:2px;background:var(--soft)}
+.ruler .ho{position:absolute;top:2px;height:8px;border-radius:2px;background:var(--a);opacity:.85}
+.ruler .dot{position:absolute;top:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--line);transition:background-color .3s}
+.ruler .dot.f{background:var(--p)}
+.ruler .hl{position:absolute;top:0;bottom:0;border:2px solid var(--ink);border-radius:6px;transition:left .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1)}
+.tlax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.lgd{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media(prefers-reduced-motion:reduce){.seg,.ruler .hl,.capbar i{transition:none}}
+
+.mcard{margin-top:14px;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.mcard.sw{animation:msw .38s cubic-bezier(.2,.8,.2,1)}
+.mcard.swl{animation:mswl .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes msw{from{opacity:0;transform:translateX(14px)}}
+@keyframes mswl{from{opacity:0;transform:translateX(-14px)}}
+.mh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.mico{width:44px;height:44px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center;font:700 13px var(--disp),sans-serif;text-transform:uppercase;line-height:1}
+.mh b{display:block;font-size:18px}
+.mh small{color:var(--mute);font-size:13px}
+.phnav{display:flex;gap:6px}
+.pnb{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1}
+.pnb:hover:not(:disabled){border-color:var(--ink)}.pnb:disabled{opacity:.35;cursor:default}
+.mrows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mr{display:grid;grid-template-columns:5.6em 2.6em minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px;border-left:4px solid var(--p);animation:mitem .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*35ms);cursor:pointer;transition:background-color .2s}
+.mr:hover{background:var(--ptint)}
+.mr.free{border-left-color:var(--line);color:var(--mute);cursor:default}
+.mr.free:hover{background:var(--soft)}
+.mr.hol{border-left-color:var(--a);background:none;border:1px dashed var(--line);border-left:4px solid var(--a);color:var(--mute);cursor:default}
+.mr.hol span:first-child{grid-column:1/3}
+.mr .d{font:700 13px "JetBrains Mono",monospace;white-space:nowrap}
+.mr .n{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.mr.hl{background:var(--ptint);box-shadow:inset 0 0 0 2px var(--p)}
+@keyframes mitem{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.mr,.mcard.sw,.mcard.swl,.blk.new,.blk.out,.blk.flash{animation:none}}
+
+/* coverage */
+.covc{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.covh{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.covh b{font:700 24px var(--disp),sans-serif;display:block}
+.covh span{display:block;color:var(--mute);font-size:13px}
+.donut{width:76px;height:76px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:10}
+.dbg{stroke:var(--soft)}
+.dfg{stroke:var(--p);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.2,1)}
+.cels{display:grid;gap:0}
+.cel{display:grid;grid-template-columns:minmax(0,1fr) 80px 3em;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.cel:last-child{border:0}
+.mini{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--p);border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.cel .ac{font:500 12px "JetBrains Mono",monospace;color:var(--mute);text-align:right}
+.miss{padding:12px 16px;background:var(--soft);display:grid;gap:8px;font-size:14px}
+.miss .ol{display:flex;gap:6px;flex-wrap:wrap}
+.mch{border:0;background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 10px;font:500 12px "JetBrains Mono",monospace;min-height:30px;display:inline-flex;gap:6px;align-items:center;transition:background-color .2s,color .2s}
+.mch b{font-family:Inter,sans-serif;color:var(--pt)}
+.mch:hover{background:var(--p);color:#fff}.mch:hover b{color:#fff}
+.miss.ok{background:var(--ptint);color:var(--pt);font-weight:700}
+
+/* export */
+.exp{grid-column:1/-1;border-top:1px solid var(--line);padding:clamp(16px,2.2vw,24px);display:grid;gap:12px}
+.exph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.exph span{font-size:14px;color:var(--mute)}
+.expg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mat{display:grid;grid-template-columns:40px minmax(0,1fr) 32px;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);border:0;text-align:left;transition:background-color .2s,transform .2s}
+.mat:hover{background:var(--ptint);transform:translateY(-2px)}
+.mic svg{width:40px;height:48px;display:block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mat:hover .mic svg{transform:rotate(-6deg) scale(1.06)}
+.mtx b{display:block;font-size:15px}.mtx small{color:var(--mute);font-size:13px}
+.mdl{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--pt);transition:background-color .2s,color .2s}
+.mdl svg{width:18px;height:18px}
+.mat:hover .mdl{background:var(--p);color:#fff}
+.mat:hover .mdl svg{animation:nudge .6s ease infinite}
+.mat.done .mdl{background:var(--ok);color:#fff}
+@keyframes nudge{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.mat,.mic svg{transition:none}.mat:hover .mdl svg{animation:none}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 18px;display:flex;gap:14px;align-items:center;font-weight:500;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);z-index:30;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:var(--a);color:#111;font-weight:700;border-radius:10px;padding:8px 12px;min-height:40px}
+.toast button:empty{display:none}
+.saved{font-size:13px;color:var(--mute);display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.saved i{width:8px;height:8px;border-radius:50%;background:var(--ok);transition:transform .3s}
+.saved.pulse i{animation:bump .5s}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps div{background:var(--soft);border-radius:16px;padding:22px;display:grid;gap:8px;align-content:start}
+.steps b{font:700 21px var(--disp),sans-serif}
+.steps p{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:18px;max-width:90ch}
+
+#print{display:none}
+@media(max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}.pcol{border-right:0;border-bottom:1px solid var(--line)}.blks{max-height:520px}.expg,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.blk{grid-template-columns:28px minmax(0,1fr)}.bctl{grid-column:2;justify-self:start}.tl{gap:3px}.seg{min-width:0;padding:0 2px}.seg[aria-selected=true]{padding:0 6px;gap:4px;justify-content:center}.seg[aria-selected=true] .fn{display:none}.seg[aria-selected=true] .sn{display:inline}.mr.hol span:first-child{grid-column:auto}.seg .mc{display:none}.seg[aria-selected=true] .mc{display:inline}.mr{grid-template-columns:5.2em minmax(0,1fr)}.mr .n{display:none}}
+
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body{background:#fff;color:#000;font:10pt/1.35 Arial,Helvetica,sans-serif}
+ header,main,footer,.toast{display:none!important}
+ #print{display:block}
+ #print h1{font:bold 18pt Arial,sans-serif;color:#000;letter-spacing:0;max-width:none;margin:0 0 4pt;padding-bottom:4pt;border-bottom:1.5pt solid #138a43}
+ #print .pm{margin:0 0 3pt}
+ #print table{width:100%;border-collapse:collapse;margin-top:10pt}
+ #print th{text-align:left;font-weight:bold;border-bottom:1.5pt solid #138a43;padding:4pt 5pt;vertical-align:bottom}
+ #print td{border-bottom:.5pt solid #999;padding:4pt 5pt;vertical-align:top}
+ #print tr{break-inside:avoid}
+ #print td.h,#print th.h{text-align:center}
+ #print tfoot td{font-weight:bold;border-bottom:0;border-top:1pt solid #000}
+ #print .o{display:block}
+ #print .small{font-size:8pt;color:#333;margin-top:8pt}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="index.html" aria-label="Informatika jednoduše, domů">
+   <svg viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#121212"/>
+    <g><path d="M9 13l7 7-7 7" fill="none" stroke="#2fd16f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="25" width="12" height="3.6" rx="1.8" fill="var(--a)"/></g>
+   </svg>
+   <b>informatika<br><span>jednoduše</span></b>
+  </a>
+  <nav aria-label="Hlavní">
+   <a href="index.html#temata">Témata</a><a href="cviceni.html">Cvičení</a><a href="ucitele.html" aria-current="page">Pro učitele</a><a href="index.html#o-webu">O webu</a>
+  </nav>
+  <span class="xp" id="xp" title="Body za správné odpovědi v tomto prohlížeči">0 XP</span>
+ </div>
+</header>
+
+<main>
+<section class="band hero">
+ <div class="wrap">
+  <nav class="subnav" aria-label="Pro učitele">
+   <span class="pill" aria-hidden="true"></span>
+   <a href="ucitele.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Katalog hodin</a>
+   <a href="plan.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Tematický plán</a>
+  </nav>
+  <h1>Tematický plán na celý rok</h1>
+  <p class="lead">Nastavte, ve které dny učíte, a nechte si navrhnout rozložení témat do školního roku. Prázdniny a svátky se odečtou samy, pokrytí výstupů RVP vidíte průběžně. Hotový plán si stáhnete do Wordu, Excelu nebo vytisknete.</p>
+
+  <div class="planner">
+   <div class="flt">
+    <fieldset id="fGr"><legend>Ročník</legend></fieldset>
+    <fieldset id="fDay"><legend>Dny výuky informatiky</legend></fieldset>
+    <div><label class="lbl" for="okres">Jarní prázdniny podle okresu</label><span class="sel"><select id="okres"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div><span class="lbl">Školní rok</span><span class="yr">2027/2028</span></div>
+    <p class="hint" id="hint"></p>
+   </div>
+
+   <div class="pcol">
+    <div class="cap">
+     <div class="caph"><b id="capT">0 z 0 hodin</b><span id="capS"></span></div>
+     <div class="capbar" id="capbar"><i></i></div>
+     <div class="capmsg" id="capM" aria-live="polite"></div>
+    </div>
+    <div class="ptools">
+     <button class="btn spark" id="auto"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Navrhnout plán</button>
+     <button class="tbtn" id="addB" aria-expanded="false" aria-controls="addp"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Přidat téma</button>
+     <button class="tbtn tq" id="clr">Vyprázdnit</button>
+     <span class="saved" id="saved" title="Plán se ukládá jen v tomto prohlížeči"><i></i>Uloženo</span>
+    </div>
+    <div class="addp" id="addp"><div><div class="addin">
+     <h4>Doporučená témata pro 6. ročník</h4>
+     <div class="libl" id="libl"></div>
+     <h4>Vlastní řádek</h4>
+     <div class="libl" id="pre"></div>
+     <form class="cust" id="cust"><input id="custT" placeholder="Název, třeba Exkurze do serverovny" maxlength="80" aria-label="Název vlastního tématu"><button class="tbtn" type="submit">Přidat</button></form>
+    </div></div></div>
+    <ol class="blks" id="blks" aria-label="Témata v pořadí výuky"></ol>
+   </div>
+
+   <div class="ycol">
+    <div>
+     <div class="yh"><h3>Rok v kalendáři</h3><span id="yS"></span></div>
+     <div class="tl" id="tl" role="tablist" aria-label="Měsíce školního roku"></div>
+     <div class="ruler" id="ruler" aria-hidden="true"></div>
+     <div class="tlax"><span>1. 9. 2027</span><span>1. pololetí | 2. pololetí</span><span>30. 6. 2028</span></div>
+     <div class="lgd"><span><i style="background:var(--p)"></i>naplánovaná hodina</span><span><i style="background:var(--line)"></i>volná hodina</span><span><i style="background:var(--a)"></i>prázdniny a svátky</span></div>
+     <div class="mcard" id="mcard" aria-live="polite"></div>
+    </div>
+    <div>
+     <div class="yh"><h3>Pokrytí výstupů RVP</h3><span>2. stupeň ZŠ</span></div>
+     <div class="covc" id="covc"></div>
+    </div>
+   </div>
+
+   <div class="exp">
+    <div class="exph"><h3 style="font-size:19px">Stáhnout plán</h3><span>Černobíle a úsporně na tisk, stejně jako materiály k hodinám.</span></div>
+    <div class="expg" id="expg"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="jak">
+ <div class="wrap">
+  <div class="head"><h2>Jak plán vzniká</h2><p>Plánovač dělá počty za vás. Vy rozhodujete o pořadí a důrazu.</p></div>
+  <div class="steps">
+   <div><b>1. Kalendář</b><p>Z dnů výuky a okresu spočítáme skutečné hodiny ve školním roce. Odečteme státní svátky, podzimní, vánoční, pololetní, jarní a velikonoční prázdniny.</p></div>
+   <div><b>2. Návrh</b><p>Doporučená témata pro 6. ročník rozložíme do dostupných hodin tak, aby pokryla všechny výstupy RVP pro 2. stupeň. Hotové hodiny z katalogu jsou propojené.</p></div>
+   <div><b>3. Úpravy a export</b><p>Pořadí změníte přetažením, počet hodin tlačítky + a −. Plán se ukládá v prohlížeči a stáhnete ho jako DOCX, XLSX nebo PDF.</p></div>
+  </div>
+  <p class="note">Termíny prázdnin podle vyhlášky č. 16/2005 Sb., o organizaci školního roku. Ředitelské volno, exkurze a akce školy si odečtěte sami, třeba řádkem Rezerva. Výstupy RVP ZV uvádíme zkráceně, závazné znění je v aktuálním RVP na edu.gov.cz.</p>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="kontakt">
+ <div class="wrap">
+  <div class="cta" style="grid-column:1/-1">
+   <h2 style="color:var(--bg);max-width:24ch">Učíte informatiku? Řekněte nám, co vám chybí.</h2>
+   <p style="max-width:44ch">Píšeme hodiny podle toho, co učitelé opravdu potřebují. Napište na ucitele@informatikajednoduse.cz <span style="font-size:13px">(ukázková adresa)</span>.</p>
+  </div>
+  <div><b class="disp" style="font-size:22px">informatika jednoduše</b><p style="margin-top:8px">Web o informatice pro nadšence, žáky základních a středních škol a jejich učitele. Prakticky, srozumitelně, zdarma.</p></div>
+  <div><b>Obsah</b><p><a href="index.html#temata">Témata</a><br><a href="cviceni.html">Cvičení</a><br><a href="ucitele.html">Pro učitele</a><br><a href="index.html#o-webu">O webu</a></p></div>
+  <div><b>Kontakt</b><p>informatikajednoduse.cz<br>ahoj@informatikajednoduse.cz<br><span style="font-size:13px">(ukázkový kontakt)</span></p></div>
+ </div>
+</footer>
+
+<div class="toast" id="toast" role="status"><span></span><button></button></div>
+<div id="print"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{$("#xp").textContent=(JSON.parse(localStorage.getItem("ij-xp"))||0)+" XP"}catch(e){}
+
+/* ---------- RVP ---------- */
+const CEL=["Data, informace a modelování","Algoritmizace a programování","Informační systémy","Digitální technologie"];
+const CSH=["Data","Algoritmy","Inf. systémy","Technologie"];
+const OUT={
+ "I-9-1-01":"Získá z dat informace, interpretuje je a odhalí chyby v cizích interpretacích.",
+ "I-9-1-02":"Navrhuje a porovnává způsoby kódování dat pro uložení a přenos.",
+ "I-9-1-03":"Vymezí problém a modeluje situaci grafem nebo schématem.",
+ "I-9-1-04":"Posoudí, zda model obsahuje potřebná data, a opraví chybu v modelu.",
+ "I-9-2-01":"Po přečtení algoritmu vysvětlí postup a určí, jaký problém řeší.",
+ "I-9-2-02":"Rozdělí problém na části a navrhne kroky řešení.",
+ "I-9-2-03":"Vybere a zdůvodní vhodný algoritmus, navrhne více variant.",
+ "I-9-2-05":"Vytvoří přehledný program, vyzkouší ho a opraví chyby.",
+ "I-9-2-06":"Ověří správnost postupu, najde a opraví chybu.",
+ "I-9-3-01":"Vysvětlí účel informačních systémů, jejich prvky a rizika užívání.",
+ "I-9-3-02":"Nastaví zobrazení, řazení a filtrování dat v tabulce.",
+ "I-9-3-03":"Navrhne tabulku pro evidenci dat a pravidla práce se záznamy.",
+ "I-9-3-04":"Evidenci vyzkouší, zhodnotí a navrhne úpravu.",
+ "I-9-4-01":"Popíše, jak funguje počítač, a diskutuje o trendech technologií.",
+ "I-9-4-02":"Ukládá a spravuje data ve vhodném formátu.",
+ "I-9-4-03":"Vybere způsob připojení do sítě a popíše vlastnosti sítí.",
+ "I-9-4-04":"Řeší typické závady a chybové stavy počítače.",
+ "I-9-4-05":"Omezí riziko ztráty či zneužití dat, diskutuje limity zabezpečení."
+};
+const CODES=Object.keys(OUT),celOf=o=>+o.split("-")[2]-1;
+
+/* ---------- doporučená témata pro 6. ročník (h = hodin při 1 h týdně) ---------- */
+const LIB=[
+ {k:"uvod",t:"Úvod: bezpečně v počítačové učebně",h:2,c:3,o:["I-9-4-02","I-9-4-05"],u:"pravidla učebny, přihlášení a školní účet, cloudové úložiště, odhlášení"},
+ {k:"soubory",t:"Soubory, složky a formáty",h:2,c:3,o:["I-9-4-02"],u:"soubor a přípona, formáty dokumentů a obrázků, složky, záloha dat"},
+ {k:"pocitac",t:"Jak funguje počítač",h:2,c:3,o:["I-9-4-01"],u:"hardware a software, vstupní a výstupní zařízení, procesor, paměť, úložiště"},
+ {k:"cisla",t:"Jak počítač ukládá čísla",h:2,c:0,o:["I-9-1-02","I-9-4-01"],u:"bit a bajt, dvojková soustava, převody, kolik hodnot má n bitů",les:"Jak počítač ukládá čísla"},
+ {k:"obrazky",t:"Obrázky z pixelů a barvy",h:2,c:0,o:["I-9-1-02"],u:"pixel, rozlišení, barvy RGB, velikost souboru, komprese"},
+ {k:"heslo",t:"Heslo, které nikdo neuhodne",h:1,c:3,o:["I-9-4-05","I-9-1-02"],u:"síla hesla, heslová fráze, správce hesel, dvoufázové ověření",les:"Heslo, které nikdo neuhodne"},
+ {k:"phish",t:"Nenech se nachytat",h:1,c:3,o:["I-9-4-05","I-9-3-01"],u:"phishing, podvodné SMS, čtení webové adresy, co dělat po kliknutí",les:"Nenech se nachytat"},
+ {k:"opak1",t:"Opakování: data a bezpečí",h:1,c:-1,o:[],u:"shrnutí, krátké ověření znalostí"},
+ {k:"algo",t:"Algoritmy kolem nás",h:2,c:1,o:["I-9-2-01"],u:"algoritmus, návod a recept, přesnost a jednoznačnost kroků"},
+ {k:"rozdel",t:"Rozděl a panuj",h:2,c:1,o:["I-9-2-02","I-9-2-03"],u:"rozklad problému na části, více variant řešení",les:"Rozděl a panuj"},
+ {k:"scr1",t:"Programujeme ve Scratchi: pohyb a opakování",h:4,c:1,o:["I-9-2-05"],u:"postava a scéna, sekvence příkazů, cyklus, události"},
+ {k:"scr2",t:"Scratch: podmínky a hledání chyb",h:3,c:1,o:["I-9-2-05","I-9-2-06"],u:"podmínka, proměnná, testování programu, ladění"},
+ {k:"hra",t:"Miniprojekt: vlastní hra",h:3,c:1,o:["I-9-2-02","I-9-2-05","I-9-2-06"],u:"návrh, realizace a prezentace projektu"},
+ {k:"metro",t:"Mapa metra jako graf",h:2,c:0,o:["I-9-1-03","I-9-1-04"],u:"graf, uzel a hrana, nejkratší cesta, chyba v modelu",les:"Mapa metra jako graf"},
+ {k:"data",t:"Z dat k informaci",h:2,c:0,o:["I-9-1-01"],u:"tabulka a graf, čtení dat, zavádějící graf"},
+ {k:"knih",t:"Evidence třídní knihovny",h:2,c:2,o:["I-9-3-02","I-9-3-03","I-9-3-04"],u:"tabulka, záznam, řazení a filtrování, pravidla evidence",les:"Evidence třídní knihovny"},
+ {k:"ai",t:"AI jako pomocník, ne podvodník",h:1,c:2,o:["I-9-3-01","I-9-1-01"],u:"jak funguje chatbot, dobrý prompt, ověřování informací, férové použití",les:"AI jako pomocník, ne podvodník"},
+ {k:"wifi",t:"Proč doma seká Wi-Fi",h:1,c:3,o:["I-9-4-03","I-9-4-04"],u:"typy připojení, router, rušení signálu, jednoduchá diagnostika",les:"Proč doma seká Wi-Fi"},
+ {k:"opak2",t:"Závěrečné opakování",h:1,c:-1,o:[],u:"shrnutí roku, reflexe"}
+];
+const PRE=["Opakování","Písemná práce","Projekt","Rezerva"];
+const READY=["Jak počítač ukládá čísla","Heslo, které nikdo neuhodne","Nenech se nachytat","AI jako pomocník, ne podvodník"];
+const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+/* ---------- kalendář 2027/2028 (vyhláška 16/2005 Sb.) ---------- */
+const D=(y,m,d)=>new Date(y,m-1,d);
+const key=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const START=D(2027,9,1),END=D(2028,6,30);
+const OFF=[
+ [D(2027,9,28),D(2027,9,28),"Den české státnosti","s"],
+ [D(2027,10,27),D(2027,10,27),"Podzimní prázdniny","p"],
+ [D(2027,10,28),D(2027,10,28),"Den vzniku Československa","s"],
+ [D(2027,10,29),D(2027,10,29),"Podzimní prázdniny","p"],
+ [D(2027,11,17),D(2027,11,17),"Den boje za svobodu a demokracii","s"],
+ [D(2027,12,23),D(2028,1,2),"Vánoční prázdniny","p"],
+ [D(2028,2,4),D(2028,2,4),"Pololetní prázdniny","p"],
+ [D(2028,4,13),D(2028,4,13),"Velikonoční prázdniny","p"],
+ [D(2028,4,14),D(2028,4,14),"Velký pátek","s"],
+ [D(2028,4,17),D(2028,4,17),"Velikonoční pondělí","s"],
+ [D(2028,5,1),D(2028,5,1),"Svátek práce","s"],
+ [D(2028,5,8),D(2028,5,8),"Den vítězství","s"]
+];
+const JAR=[
+ [D(2028,2,7),"Kroměříž, Uherské Hradiště, Vsetín, Zlín, Praha-východ, Praha-západ, Mělník, Rakovník, Plzeň-město, Plzeň-sever, Plzeň-jih, Hradec Králové, Teplice, Nový Jičín"],
+ [D(2028,2,14),"Česká Lípa, Jablonec nad Nisou, Liberec, Semily, Havlíčkův Brod, Jihlava, Pelhřimov, Třebíč, Žďár nad Sázavou, Kladno, Kolín, Kutná Hora, Písek, Náchod, Bruntál"],
+ [D(2028,2,21),"Mladá Boleslav, Příbram, Tábor, Prachatice, Strakonice, Ústí nad Labem, Chomutov, Most, Jičín, Rychnov nad Kněžnou, Olomouc, Šumperk, Opava, Jeseník"],
+ [D(2028,2,28),"Benešov, Beroun, Rokycany, České Budějovice, Český Krumlov, Klatovy, Trutnov, Pardubice, Chrudim, Svitavy, Ústí nad Orlicí, Ostrava-město, Prostějov"],
+ [D(2028,3,6),"Praha 1–5, Blansko, Brno-město, Brno-venkov, Břeclav, Hodonín, Vyškov, Znojmo, Domažlice, Tachov, Louny, Karviná"],
+ [D(2028,3,13),"Praha 6–10, Cheb, Karlovy Vary, Sokolov, Nymburk, Jindřichův Hradec, Litoměřice, Děčín, Přerov, Frýdek-Místek"]
+];
+const OKR={};JAR.forEach(([,s],i)=>s.split(", ").forEach(o=>OKR[o]=i));
+const MON=[8,9,10,11,0,1,2,3,4,5];
+const MN=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+const MS=["led","úno","bře","dub","kvě","čvn","čvc","srp","zář","říj","lis","pro"];
+const WD=["Ne","Po","Út","St","Čt","Pá","So"],WDL=["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
+const cap1=s=>s[0].toUpperCase()+s.slice(1);
+const fd=d=>d.getDate()+". "+(d.getMonth()+1)+".";
+const fdy=d=>fd(d)+" "+d.getFullYear();
+const hod=n=>n+" "+(n===1?"hodina":n>=2&&n<=4?"hodiny":"hodin");
+const hodA=n=>n+" "+(n===1?"hodinu":n>=2&&n<=4?"hodiny":"hodin");
+const odp=n=>(n>=2&&n<=4?"odpadají ":"odpadá ")+hod(n);
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+
+function offList(jg){
+ const j=JAR[jg][0];
+ return [...OFF,[j,plus(j,4),"Jarní prázdniny","p"]].sort((a,b)=>a[0]-b[0]);
+}
+function calendar(days,jg){
+ const off=offList(jg),offK=new Map();
+ for(const [a,b,n] of off)for(let d=new Date(a);d<=b;d=plus(d,1))offK.set(key(d),n);
+ const slots=[],hol=[];
+ for(let d=new Date(START);d<=END;d=plus(d,1)){
+  const w=d.getDay();if(!days.includes(w))continue;
+  const n=offK.get(key(d));
+  if(n)hol.push({d:new Date(d),n});else slots.push(new Date(d));
+ }
+ return {slots,hol,off};
+}
+
+/* ---------- stav ---------- */
+const SKEY="ij-plan";
+let S={v:1,days:[2],okres:"Praha 1–5",blocks:null};
+try{const x=JSON.parse(localStorage.getItem(SKEY));if(x&&x.v===1)S=Object.assign(S,x)}catch(e){}
+if(!(S.okres in OKR))S.okres="Praha 1–5";
+S.days=(S.days||[2]).filter(d=>d>=1&&d<=5);if(!S.days.length)S.days=[2];
+let uid=Date.now();
+const mk=(l,h)=>({id:"b"+(uid++).toString(36),k:l.k,t:l.t,h:h??l.h,c:l.c,o:l.o.slice(),u:l.u,les:l.les||""});
+const libByK=k=>LIB.find(l=>l.k===k);
+function propose(n){
+ const B=LIB.reduce((s,l)=>s+l.h,0),r=n/B;
+ const raw=LIB.map(l=>l.h*r),h=raw.map(x=>Math.max(1,Math.floor(x)));
+ let sum=h.reduce((a,b)=>a+b,0);
+ const ord=raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]);
+ for(let j=0;sum<n&&j<ord.length*4;j++){h[ord[j%ord.length][1]]++;sum++}
+ for(let j=0;sum>n&&j<200;j++){const i=h.indexOf(Math.max(...h));if(h[i]<=1)break;h[i]--;sum--}
+ return LIB.map((l,i)=>mk(l,h[i]));
+}
+let CAL=calendar(S.days,OKR[S.okres]);
+if(!Array.isArray(S.blocks))S.blocks=propose(CAL.slots.length);
+let selM=0,selB=null;
+
+let saveT;
+function save(){
+ try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}
+ const s=$("#saved");s.classList.remove("pulse");void s.offsetWidth;s.classList.add("pulse");
+}
+
+/* rozpis: každé hodině slot */
+function schedule(){
+ const n=CAL.slots.length;let i=0;
+ return S.blocks.map(b=>{const from=i;i+=b.h;const ds=[];for(let j=from;j<i;j++)ds.push(j<n?CAL.slots[j]:null);return {b,from,to:i,ds,over:i>n,fit:Math.max(0,Math.min(i,n)-from)}});
+}
+
+/* ---------- nastavení ---------- */
+$("#fGr").insertAdjacentHTML("beforeend",[6,7,8,9].map(g=>`<button class="chip" ${g===6?'aria-pressed="true"':'disabled aria-pressed="false" title="Připravujeme"'}>${g}. ročník${g>6?"<small>brzy</small>":""}</button>`).join(""));
+$("#fDay").insertAdjacentHTML("beforeend",[1,2,3,4,5].map(d=>`<button class="chip day" data-d="${d}" aria-label="${WDL[d]}">${WD[d]}</button>`).join(""));
+$("#okres").innerHTML=Object.keys(OKR).sort((a,b)=>a.localeCompare(b,"cs")).map(o=>`<option${o===S.okres?" selected":""}>${esc(o)}</option>`).join("");
+function setDays(){for(const b of $$("#fDay .chip"))b.setAttribute("aria-pressed",S.days.includes(+b.dataset.d))}
+$("#fDay").addEventListener("click",e=>{
+ const b=e.target.closest("[data-d]");if(!b)return;const d=+b.dataset.d;
+ if(S.days.includes(d)){if(S.days.length===1){toast("Aspoň jeden den výuky musí zůstat.");return}S.days=S.days.filter(x=>x!==d)}
+ else S.days=[...S.days,d].sort();
+ setDays();recal(true);
+});
+$("#okres").addEventListener("change",e=>{S.okres=e.target.value;recal(false)});
+function recal(daysChanged){
+ const old=CAL.slots.length;CAL=calendar(S.days,OKR[S.okres]);
+ renderAll();save();
+ const n=CAL.slots.length,sum=S.blocks.reduce((a,b)=>a+b.h,0);
+ if(daysChanged&&Math.abs(n-old)>3)toast(`Teď máte ${hodA(n)} za rok. Rozložit témata znovu?`,"Navrhnout",()=>autoPlan());
+}
+
+/* ---------- seznam témat ---------- */
+const GRIP=`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></svg>`;
+const XI=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ARR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function span(x){
+ const ds=x.ds.filter(Boolean);
+ if(!ds.length)return `<span>Nevejde se do roku</span>`;
+ const a=ds[0],z=ds[ds.length-1];
+ return `${hod(x.b.h)} · <span class="mono">${a===z?WD[a.getDay()]+" "+fd(a):fd(a)+" – "+fd(z)}</span>${x.over?` · ${x.b.h-x.fit} se nevejde`:""}`;
+}
+function blkHTML(x,i){
+ const b=x.b,ready=b.les&&READY.includes(b.les);
+ return `<li class="blk${x.over?" over":""}${b.id===selB?" on":""}" data-id="${b.id}">
+ <button class="grip" data-act="grip" aria-label="Přesunout: ${esc(b.t)}. Šipkami nahoru a dolů změníte pořadí." title="Přetáhněte pro změnu pořadí">${GRIP}</button>
+ <div class="bt" data-act="sel"><b>${i+1}. ${esc(b.t)}</b><small>${span(x)}</small></div>
+ <div class="bctl"><span class="stp"><button data-act="dec" aria-label="Ubrat hodinu" ${b.h<=1?"disabled":""}>−</button><span aria-label="${hod(b.h)}">${b.h} h</span><button data-act="inc" aria-label="Přidat hodinu" ${b.h>=20?"disabled":""}>+</button></span><button class="del" data-act="del" aria-label="Odebrat ${esc(b.t)}" title="Odebrat">${XI}</button></div>
+ <div class="bmeta"><span class="ctag c${b.c}">${b.c<0?"Ostatní":CSH[b.c]}</span>${b.o.map(o=>`<span class="code" title="${esc(OUT[o]||"")}">${o}</span>`).join("")}${ready?`<a class="lnk" href="ucitele.html#h-${slug(b.les)}" title="Hotová příprava s materiály v katalogu">hotová hodina ${ARR}</a>`:b.les?`<span class="code" style="background:none;color:var(--mute)">v katalogu brzy</span>`:""}</div>
+</li>`;
+}
+function flip(container,fn){
+ const before=new Map();for(const el of container.children)before.set(el.dataset.id,el.getBoundingClientRect().top);
+ fn();
+ if(RM)return;
+ for(const el of container.children){
+  const t=before.get(el.dataset.id);if(t===undefined)continue;
+  const dy=t-el.getBoundingClientRect().top;if(!dy)continue;
+  el.style.transition="none";el.style.transform=`translateY(${dy}px)`;
+  requestAnimationFrame(()=>{requestAnimationFrame(()=>{el.style.transition="transform .38s cubic-bezier(.2,.8,.2,1)";el.style.transform="";el.addEventListener("transitionend",()=>{el.style.transition=""},{once:true})})});
+ }
+}
+function renderList(opt={}){
+ const sch=schedule(),L=$("#blks"),f=document.activeElement,fa=f&&f.dataset&&f.dataset.act,fid=f&&f.closest&&f.closest(".blk")?.dataset.id;
+ const draw=()=>{L.innerHTML=sch.map(blkHTML).join("");if(opt.newId){const n=L.querySelector(`[data-id="${opt.newId}"]`);n&&n.classList.add("new")}};
+ opt.flip?flip(L,draw):draw();
+ if(fa&&fid){const el=L.querySelector(`[data-id="${fid}"] [data-act="${fa}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});else{const g=L.querySelector(`[data-id="${fid}"] .grip`);g&&g.focus({preventScroll:true})}}
+ if(opt.bump){const s=L.querySelector(`[data-id="${opt.bump}"] .stp>span`);s&&s.classList.add("bump")}
+ renderLib();
+}
+function renderLib(){
+ const have=new Set(S.blocks.map(b=>b.k));
+ $("#libl").innerHTML=LIB.filter(l=>!have.has(l.k)).map(l=>`<button class="lib" data-k="${l.k}"><i>+</i>${esc(l.t)} · ${l.h} h</button>`).join("");
+}
+$("#pre").innerHTML=PRE.map(p=>`<button class="lib" data-p="${esc(p)}"><i>+</i>${esc(p)} · 1 h</button>`).join("");
+
+function renderAll(opt){renderList(opt);renderCap();renderYear();renderCov();updHint()}
+
+$("#blks").addEventListener("click",e=>{
+ const a=e.target.closest("[data-act]");if(!a)return;
+ const li=a.closest(".blk"),id=li.dataset.id,i=S.blocks.findIndex(b=>b.id===id),b=S.blocks[i];
+ const act=a.dataset.act;
+ if(act==="inc"||act==="dec"){b.h=Math.min(20,Math.max(1,b.h+(act==="inc"?1:-1)));renderAll({bump:id});save()}
+ else if(act==="del"){
+  const snap=JSON.stringify(S.blocks);
+  li.classList.add("out");
+  setTimeout(()=>{S.blocks.splice(i,1);if(selB===id)selB=null;renderAll({flip:true});save()},RM?0:260);
+  toast(`Odebráno: ${b.t}`,"Vrátit",()=>{S.blocks=JSON.parse(snap);renderAll({flip:true});save()});
+ }
+ else if(act==="sel"){selectBlock(id)}
+});
+$("#blks").addEventListener("keydown",e=>{
+ const g=e.target.closest(".grip");if(!g||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
+ e.preventDefault();
+ const id=g.closest(".blk").dataset.id,i=S.blocks.findIndex(b=>b.id===id),j=i+(e.key==="ArrowUp"?-1:1);
+ if(j<0||j>=S.blocks.length)return;
+ [S.blocks[i],S.blocks[j]]=[S.blocks[j],S.blocks[i]];
+ renderAll({flip:true});save();
+ const ng=$(`#blks [data-id="${id}"] .grip`);ng&&ng.focus();
+});
+
+/* přetahování (myš i dotyk) */
+let drag=null;
+$("#blks").addEventListener("pointerdown",e=>{
+ const g=e.target.closest(".grip");if(!g||e.button>0)return;
+ e.preventDefault();
+ const li=g.closest(".blk"),L=$("#blks");
+ g.setPointerCapture(e.pointerId);
+ drag={li,g,L,y0:e.clientY,s0:L.scrollTop,base:li.offsetTop,moved:false};
+ li.classList.add("drag");
+});
+$("#blks").addEventListener("pointermove",e=>{
+ if(!drag)return;
+ const {li,L}=drag;
+ const r=L.getBoundingClientRect();
+ if(e.clientY<r.top+40)L.scrollTop-=10;else if(e.clientY>r.bottom-40)L.scrollTop+=10;
+ const vis=drag.base+(e.clientY-drag.y0)+(L.scrollTop-drag.s0);
+ const mid=vis+li.offsetHeight/2;
+ let n=li.nextElementSibling,p=li.previousElementSibling;
+ const shift=(el,down)=>{
+  const ot=el.offsetTop;
+  if(down)L.insertBefore(el,li);else L.insertBefore(li,el);
+  const dy=ot-el.offsetTop;
+  if(!RM){el.style.transition="none";el.style.transform=`translateY(${dy}px)`;void el.offsetWidth;el.style.transition="transform .25s cubic-bezier(.2,.8,.2,1)";el.style.transform=""}
+  drag.moved=true;
+ };
+ if(n&&mid>n.offsetTop+n.offsetHeight/2)shift(n,true);
+ else if(p&&mid<p.offsetTop+p.offsetHeight/2)shift(p,false);
+ li.style.transform=`translateY(${vis-li.offsetTop}px)`;
+});
+function endDrag(){
+ if(!drag)return;
+ const {li,L}=drag;drag=null;
+ const order=[...L.children].map(x=>x.dataset.id);
+ S.blocks.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+ li.classList.remove("drag");
+ renderAll({flip:true});save();
+ const g=$(`#blks [data-id="${li.dataset.id}"] .grip`);g&&g.focus({preventScroll:true});
+}
+$("#blks").addEventListener("pointerup",endDrag);
+$("#blks").addEventListener("pointercancel",endDrag);
+
+/* přidávání */
+function togAdd(o){
+ const b=$("#addB"),open=o??b.getAttribute("aria-expanded")!=="true";
+ b.setAttribute("aria-expanded",open);$("#addp").classList.toggle("open",open);
+}
+$("#addB").addEventListener("click",()=>togAdd());
+function addBlock(b){
+ S.blocks.push(b);selB=b.id;renderAll({newId:b.id});save();
+ const el=$(`#blks [data-id="${b.id}"]`);el&&el.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});
+}
+$("#libl").addEventListener("click",e=>{
+ const x=e.target.closest("[data-k]");if(!x)return;
+ const l=libByK(x.dataset.k),b=mk(l);
+ /* vložit podle doporučeného pořadí */
+ const pos=LIB.indexOf(l);let at=S.blocks.length;
+ for(let i=0;i<S.blocks.length;i++){const p=LIB.findIndex(q=>q.k===S.blocks[i].k);if(p>pos){at=i;break}}
+ S.blocks.splice(at,0,b);selB=b.id;renderAll({newId:b.id,flip:true});save();
+ const el=$(`#blks [data-id="${b.id}"]`);el&&el.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});
+});
+$("#pre").addEventListener("click",e=>{const x=e.target.closest("[data-p]");if(x)addBlock({id:"b"+(uid++).toString(36),k:"c",t:x.dataset.p,h:1,c:-1,o:[],u:"",les:""})});
+$("#cust").addEventListener("submit",e=>{
+ e.preventDefault();const t=$("#custT").value.trim();if(!t){$("#custT").focus();return}
+ addBlock({id:"b"+(uid++).toString(36),k:"c",t,h:1,c:-1,o:[],u:"",les:""});$("#custT").value="";
+});
+function autoPlan(){
+ const snap=JSON.stringify(S.blocks);
+ S.blocks=propose(CAL.slots.length);selB=null;renderAll({flip:true});save();
+ $("#blks").scrollTop=0;
+ toast(`Navrženo ${S.blocks.length} témat na ${hodA(CAL.slots.length)}.`,"Vrátit",()=>{S.blocks=JSON.parse(snap);renderAll({flip:true});save()});
+}
+$("#auto").addEventListener("click",autoPlan);
+$("#clr").addEventListener("click",()=>{
+ if(!S.blocks.length)return;
+ const snap=JSON.stringify(S.blocks);S.blocks=[];selB=null;renderAll();save();
+ toast("Plán je prázdný.","Vrátit",()=>{S.blocks=JSON.parse(snap);renderAll();save()});
+});
+
+/* ---------- kapacita ---------- */
+function renderCap(){
+ const n=CAL.slots.length,sum=S.blocks.reduce((a,b)=>a+b.h,0);
+ $("#capT").textContent=`${sum} z ${hod(n)}`;
+ $("#capS").textContent=`${S.blocks.length} ${S.blocks.length===1?"téma":S.blocks.length>=2&&S.blocks.length<=4?"témata":"témat"}`;
+ const bar=$("#capbar");bar.classList.toggle("over",sum>n);
+ bar.querySelector("i").style.width=Math.min(100,n?sum/n*100:0)+"%";
+ const m=$("#capM");m.classList.toggle("warn",sum>n);
+ m.textContent=sum>n?`${cap1(hod(sum-n))} se nevejde. Uberte hodiny nebo témata.`:sum<n?`Zbývá ${hodA(n-sum)} jako rezerva.`:"Plán přesně vyplňuje školní rok.";
+}
+function updHint(){
+ const j=JAR[OKR[S.okres]][0];
+ $("#hint").textContent=`Učíte ${S.days.map(d=>WDL[d]).join(" a ")}, ${S.days.length===1?"1 hodinu":S.days.length+" hodiny"} týdně. Jarní prázdniny ${fd(j)} – ${fdy(plus(j,4))}.`;
+ $("#yS").textContent=`${hod(CAL.slots.length)} · ${odp(CAL.hol.length)}`;
+}
+
+/* ---------- rok: lupa + pravítko + karta měsíce ---------- */
+const T0=START.getTime(),TS=END.getTime()-T0+864e5;
+const pos=d=>((d.getTime()-T0)/TS*100);
+function monthIdx(d){return MON.indexOf(d.getMonth())}
+$("#tl").innerHTML=MON.map((m,i)=>`<button class="seg" role="tab" data-m="${i}" aria-selected="false"><span class="mn sn">${MS[m]}</span><span class="fn">${cap1(MN[m])}</span><span class="mc">0</span></button>`).join("");
+function renderYear(){
+ const sch=schedule(),cnt=Array(10).fill(0),fill=Array(10).fill(0);
+ CAL.slots.forEach((d,i)=>{const m=monthIdx(d);cnt[m]++;});
+ sch.forEach(x=>x.ds.forEach(d=>{if(d)fill[monthIdx(d)]++}));
+ $$("#tl .seg").forEach((b,i)=>{b.querySelector(".mc").textContent=cnt[i]+" h";b.classList.toggle("emp",!fill[i]);b.title=`${cap1(MN[MON[i]])}: ${hod(cnt[i])}, naplánováno ${fill[i]}`});
+ /* pravítko */
+ const used=new Set();sch.forEach(x=>x.ds.forEach(d=>d&&used.add(key(d))));
+ const hol=offList(OKR[S.okres]).map(([a,b])=>`<i class="ho" style="left:${pos(a)}%;width:max(3px,${pos(plus(b,1))-pos(a)}%)"></i>`).join("");
+ $("#ruler").innerHTML=`<i class="base"></i>${hol}${CAL.slots.map(d=>`<i class="dot${used.has(key(d))?" f":""}" style="left:${pos(d)+.12}%"></i>`).join("")}<i class="hl" id="hl"></i>`;
+ setMonth(selM,0,true);
+}
+function setMonth(i,dir,quiet){
+ i=Math.max(0,Math.min(9,i));const prev=selM;selM=i;
+ $$("#tl .seg").forEach((b,j)=>{const d=Math.abs(j-i);b.style.setProperty("--g",(1+3.2*0.5**d).toFixed(3));b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+ const m=MON[i],y=m>=8?2027:2028,a=new Date(y,m,1),z=new Date(y,m+1,1);
+ const hl=$("#hl");if(hl){hl.style.left=`calc(${pos(a)}% - 2px)`;hl.style.width=`calc(${pos(z<END?z:plus(END,1))-pos(a)}% + 4px)`}
+ renderMonth(quiet?0:(dir??(i>prev?1:i<prev?-1:0)));
+}
+function renderMonth(dir){
+ const m=MON[selM],y=m>=8?2027:2028,sch=schedule(),rows=[];
+ sch.forEach((x,bi)=>x.ds.forEach((d,k)=>{if(d&&d.getMonth()===m)rows.push({d,b:x.b,bi,n:x.from+k+1,k})}));
+ const taken=new Set(rows.map(r=>key(r.d)));
+ CAL.slots.forEach((d,i)=>{if(d.getMonth()===m&&!taken.has(key(d)))rows.push({d,free:1,n:i+1})});
+ /* prázdniny v měsíci (i ty, které nepadnou na den výuky) */
+ const ms=new Date(y,m,1),me=new Date(y,m+1,0);
+ for(const [a,b,n] of offList(OKR[S.okres])){
+  if(b<ms||a>me)continue;
+  const s=a<ms?ms:a,e=b>me?me:b;
+  const hits=CAL.hol.filter(h=>h.d>=s&&h.d<=e).length;
+  rows.push({d:s,e,hol:n,hits});
+ }
+ rows.sort((p,q)=>p.d-q.d||(p.hol?-1:1));
+ const plan=rows.filter(r=>r.b).length,free=rows.filter(r=>r.free).length,lost=CAL.hol.filter(h=>h.d.getMonth()===m).length;
+ const c=$("#mcard");
+ c.innerHTML=`<div class="mh"><span class="mico">${MS[m]}</span><div><b>${cap1(MN[m])} ${y}</b><small>${hod(plan+free)}${free?`, ${free} volných`:""}${lost?` · ${odp(lost)}`:""}</small></div><div class="phnav"><button class="pnb" data-mv="-1" aria-label="Předchozí měsíc" ${selM===0?"disabled":""}>‹</button><button class="pnb" data-mv="1" aria-label="Další měsíc" ${selM===9?"disabled":""}>›</button></div></div>
+ <ul class="mrows">${rows.length?rows.map((r,i)=>r.hol?`<li class="mr hol" style="--i:${i}"><span class="d">${r.e&&key(r.e)!==key(r.d)?fd(r.d)+" – "+fd(r.e):WD[r.d.getDay()]+" "+fd(r.d)}</span><span>${esc(r.hol)}${r.hits?` · ${odp(r.hits)}`:""}</span></li>`
+  :r.free?`<li class="mr free" style="--i:${i}"><span class="d">${WD[r.d.getDay()]} ${fd(r.d)}</span><span class="n">#${r.n}</span><span>volná hodina</span></li>`
+  :`<li class="mr${r.b.id===selB?" hl":""}" style="--i:${i}" data-b="${r.b.id}" tabindex="0"><span class="d">${WD[r.d.getDay()]} ${fd(r.d)}</span><span class="n">#${r.n}</span><span>${esc(r.b.t)}${r.b.h>1?` <span style="color:var(--mute)">(${r.k+1}/${r.b.h})</span>`:""}</span></li>`).join(""):`<li class="mr free" style="--i:0"><span class="d">–</span><span class="n"></span><span>Žádná hodina</span></li>`}</ul>`;
+ c.classList.remove("sw","swl");
+ if(dir){void c.offsetWidth;c.classList.add(dir>0?"sw":"swl")}
+}
+$("#tl").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)setMonth(+b.dataset.m)});
+$("#tl").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setMonth(selM+(e.key==="ArrowRight"?1:-1));$$("#tl .seg")[selM].focus()}});
+$("#mcard").addEventListener("click",e=>{
+ const n=e.target.closest("[data-mv]");if(n){setMonth(selM+ +n.dataset.mv);return}
+ const r=e.target.closest("[data-b]");if(r)selectBlock(r.dataset.b,true);
+});
+$("#mcard").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("[data-b]");if(r)selectBlock(r.dataset.b,true)}});
+function selectBlock(id,fromCal){
+ selB=selB===id&&!fromCal?null:id;
+ for(const li of $$("#blks .blk"))li.classList.toggle("on",li.dataset.id===selB);
+ const x=schedule().find(s=>s.b.id===id);
+ if(fromCal){const li=$(`#blks [data-id="${id}"]`);if(li){li.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash")}}
+ const d=x&&x.ds.find(Boolean);
+ if(selB&&d&&monthIdx(d)!==selM&&!fromCal)setMonth(monthIdx(d));else renderMonth(0);
+}
+
+/* ---------- pokrytí RVP ---------- */
+const CIRC=2*Math.PI*33;
+function renderCov(){
+ const sch=schedule(),cov=new Set();
+ sch.forEach(x=>{if(x.fit>0)x.b.o.forEach(o=>cov.add(o))});
+ const n=CODES.filter(o=>cov.has(o)).length,miss=CODES.filter(o=>!cov.has(o));
+ const box=$("#covc");
+ if(!box.dataset.init){
+  box.innerHTML=`<div class="covh"><svg class="donut" viewBox="0 0 76 76" aria-hidden="true"><circle class="dbg" cx="38" cy="38" r="33"/><circle class="dfg" cx="38" cy="38" r="33" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="${CIRC.toFixed(1)}"/></svg><div><b id="covN"></b><span>Počítají se jen témata, která se vejdou do roku.</span></div></div><div class="cels">${CEL.map((c,i)=>`<div class="cel"><span>${esc(c)}</span><span class="mini"><i id="cm${i}" style="width:0"></i></span><span class="ac" id="ca${i}"></span></div>`).join("")}</div><div class="miss" id="miss"></div>`;
+  box.dataset.init=1;
+ }
+ $("#covN").textContent=`${n} z ${CODES.length} výstupů`;
+ requestAnimationFrame(()=>{box.querySelector(".dfg").style.strokeDashoffset=(CIRC*(1-n/CODES.length)).toFixed(1)});
+ CEL.forEach((c,i)=>{const all=CODES.filter(o=>celOf(o)===i),k=all.filter(o=>cov.has(o)).length;$("#cm"+i).style.width=k/all.length*100+"%";$("#ca"+i).textContent=k+"/"+all.length});
+ const ms=$("#miss");ms.classList.toggle("ok",!miss.length);
+ ms.innerHTML=miss.length?`<span>Chybí výstupy. Kliknutím přidáte téma, které je pokrývá:</span><span class="ol">${miss.map(o=>`<button class="mch" data-o="${o}" title="${esc(OUT[o])}">${o}<b>+</b></button>`).join("")}</span>`:`Plán pokrývá všechny výstupy RVP pro 2. stupeň.`;
+}
+$("#covc").addEventListener("click",e=>{
+ const b=e.target.closest("[data-o]");if(!b)return;const o=b.dataset.o;
+ const have=new Set(S.blocks.map(x=>x.k));
+ const l=LIB.find(q=>q.o.includes(o)&&!have.has(q.k));
+ if(l){togAdd(true);const c=$(`#libl [data-k="${l.k}"]`);if(c){c.classList.remove("hl");void c.offsetWidth;c.classList.add("hl");c.focus({preventScroll:true});c.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}}
+ else{const x=schedule().find(s=>s.b.o.includes(o));if(x){selectBlock(x.b.id,true);toast("Téma s tímto výstupem je v plánu, ale nevejde se do roku.")}}
+});
+
+/* ---------- toast ---------- */
+let tT;
+function toast(msg,lab,fn){
+ const t=$("#toast");t.querySelector("span").textContent=msg;const b=t.querySelector("button");b.textContent=lab||"";b.onclick=()=>{fn&&fn();t.classList.remove("on")};
+ t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),lab?6000:3000);
+}
+
+/* ---------- export ---------- */
+function rowsOut(){
+ return schedule().map((x,i)=>{
+  const ds=x.ds.filter(Boolean),ms=[...new Set(ds.map(d=>MN[d.getMonth()]))];
+  return {i:i+1,t:x.b.t,h:x.b.h,mon:ms.length?ms.length>1?ms[0]+" – "+ms[ms.length-1]:ms[0]:"nevejde se",dat:ds.length?(ds.length>1?fd(ds[0])+" – "+fd(ds[ds.length-1]):fd(ds[0])):"",o:x.b.o.map(o=>[o,OUT[o]||""]),u:x.b.u||"",c:x.b.c<0?"":CEL[x.b.c],ds:x.ds};
+ });
+}
+function metaLine(){
+ const j=JAR[OKR[S.okres]][0];
+ return `6. ročník · školní rok 2027/2028 · ${S.days.length} h týdně (${S.days.map(d=>WDL[d]).join(", ")}) · jarní prázdniny ${fd(j)} – ${fdy(plus(j,4))} (${S.okres})`;
+}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc=new TextEncoder();
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){
+ const parts=[],cd=[];let off=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ const dt=new Date(),tm=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1),dd=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+ for(const [name,str] of files){
+  const nm=enc.encode(name),data=typeof str==="string"?enc.encode(str):str,c=crc32(data);
+  const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dd),...u32(c),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0)]);
+  parts.push(lh,nm,data);
+  cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dd),...u32(c),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+  off+=lh.length+nm.length+data.length;
+ }
+ const cdl=cd.reduce((a,b)=>a+b.length,0);
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),...u16(0)]);
+ const all=[...parts,...cd,end],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}
+ return out;
+}
+function buildDocx(){
+ const R=rowsOut(),sum=R.reduce((a,r)=>a+r.h,0);
+ const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b?"<w:b/>":""}${o.col?`<w:color w:val="${o.col}"/>`:""}<w:sz w:val="${o.sz||18}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+ const par=(runs,o={})=>`<w:p><w:pPr>${o.bb?`<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="138A43"/></w:pBdr>`:""}<w:spacing w:before="${o.bf||0}" w:after="${o.af??0}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:""}</w:pPr>${runs}</w:p>`;
+ const W=[1900,3300,4200,3700,800,1100];
+ const cell=(i,ps,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/><w:tcBorders>${o.h?`<w:bottom w:val="single" w:sz="12" w:color="138A43"/>`:o.f?`<w:top w:val="single" w:sz="8" w:color="000000"/>`:`<w:bottom w:val="single" w:sz="4" w:color="999999"/>`}</w:tcBorders></w:tcPr>${ps}</w:tc>`;
+ const hdr=["Období","Téma","Očekávané výstupy RVP","Učivo","Hodin","Poznámka"];
+ let rows=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${hdr.map((h,i)=>cell(i,par(run(h,{b:1}),{jc:i===4?"center":""}),{h:1})).join("")}</w:tr>`;
+ for(const r of R){
+  rows+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${[
+   par(run(r.mon,{b:1}))+(r.dat?par(run(r.dat,{sz:16,col:"444444"})):""),
+   par(run(r.i+". "+r.t,{b:1}))+(r.c?par(run(r.c,{sz:16,col:"444444"})):""),
+   r.o.length?r.o.map(([c,t])=>par(run(c+" ",{b:1,sz:16})+run(t,{sz:16}),{af:40})).join(""):par(run("–",{sz:16})),
+   par(run(r.u||"–",{sz:16})),
+   par(run(String(r.h)),{jc:"center"}),
+   par("")
+  ].map((p,i)=>cell(i,p)).join("")}</w:tr>`;
+ }
+ rows+=`<w:tr>${[par(run("Celkem",{b:1})),par(""),par(""),par(""),par(run(String(sum),{b:1}),{jc:"center"}),par("")].map((p,i)=>cell(i,p,{f:1})).join("")}</w:tr>`;
+ const body=par(run("Tematický plán: Informatika",{b:1,sz:32}),{bb:1,af:80})+par(run(metaLine(),{sz:18}),{af:40})+par(run("Vyučující: ______________________     Třída: __________     Schváleno dne: __________",{sz:18}),{af:160})
+  +`<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${rows}</w:tbl>`
+  +par(run("Výstupy RVP ZV uvedeny zkráceně, závazné znění je v aktuálním RVP. Termíny prázdnin podle vyhlášky č. 16/2005 Sb. Vytvořeno na informatikajednoduse.cz.",{sz:14,col:"444444"}),{bf:160});
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="18"/><w:lang w:val="cs-CZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="252" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
+ return zip([
+  ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+  ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+  ["word/_rels/document.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ["word/document.xml",doc],["word/styles.xml",styles]
+ ]);
+}
+function buildXlsx(){
+ const R=rowsOut();
+ const col=n=>{let s="";n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26}return s};
+ const sc=(r,c,v,s)=>`<c r="${col(c)}${r}" t="inlineStr"${s?` s="${s}"`:""}><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+ const nc=(r,c,v,s)=>`<c r="${col(c)}${r}"${s?` s="${s}"`:""}><v>${v}</v></c>`;
+ const serial=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1899,11,30))/864e5);
+ /* list 1 */
+ let r1=`<row r="1" ht="24" customHeight="1">${sc(1,0,"Tematický plán: Informatika",3)}</row><row r="2">${sc(2,0,metaLine())}</row><row r="3">${sc(3,0,"Vyučující:")}${sc(3,3,"Třída:")}</row>`;
+ r1+=`<row r="5">${["Č.","Období","Data","Téma","Celek RVP","Očekávané výstupy RVP","Učivo","Hodin","Poznámka"].map((h,i)=>sc(5,i,h,1)).join("")}</row>`;
+ let rn=6;
+ for(const r of R){r1+=`<row r="${rn}">${nc(rn,0,r.i,4)}${sc(rn,1,r.mon,2)}${sc(rn,2,r.dat,2)}${sc(rn,3,r.t,6)}${sc(rn,4,r.c,2)}${sc(rn,5,r.o.map(([c,t])=>c+" "+t).join("\n"),2)}${sc(rn,6,r.u,2)}${nc(rn,7,r.h,4)}${sc(rn,8,"",2)}</row>`;rn++}
+ r1+=`<row r="${rn}">${sc(rn,3,"Celkem",5)}<c r="H${rn}" s="7"><f>SUM(H6:H${rn-1})</f></c></row>`;
+ r1+=`<row r="${rn+1}">${sc(rn+1,3,"Hodin ve školním roce")}${nc(rn+1,7,CAL.slots.length,4)}</row><row r="${rn+2}">${sc(rn+2,3,"Rezerva (záporná = nevejde se)")}<c r="H${rn+2}" s="4"><f>H${rn+1}-H${rn}</f></c></row>`;
+ const s1=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${[5,16,14,34,18,52,40,7,22].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${r1}</sheetData><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`;
+ /* list 2: kalendář */
+ let r2=`<row r="1">${["Hodina č.","Datum","Den","Téma","Část","Probráno"].map((h,i)=>sc(1,i,h,1)).join("")}</row>`;let k=2;
+ const sch=schedule();
+ CAL.slots.forEach((d,i)=>{
+  const x=sch.find(s=>i>=s.from&&i<s.to);
+  r2+=`<row r="${k}">${nc(k,0,i+1,4)}${nc(k,1,serial(d),8)}${sc(k,2,WDL[d.getDay()],2)}${sc(k,3,x?x.b.t:"volná hodina",2)}${sc(k,4,x&&x.b.h>1?(i-x.from+1)+"/"+x.b.h:"",4)}${sc(k,5,"",9)}</row>`;k++;
+ });
+ for(const h of CAL.hol){r2+=`<row r="${k}">${sc(k,0,"–",4)}${nc(k,1,serial(h.d),8)}${sc(k,2,WDL[h.d.getDay()],2)}${sc(k,3,"Odpadá: "+h.n,10)}</row>`;k++}
+ const s2=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${[10,13,11,44,8,12].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${r2}</sheetData><autoFilter ref="A1:F${k-1}"/><dataValidations count="1"><dataValidation type="list" allowBlank="1" sqref="F2:F${k-1}"><formula1>"ano,ne"</formula1></dataValidation></dataValidations><pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/></worksheet>`;
+ const st=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="d. m. yyyy"/></numFmts><fonts count="4"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="14"/><name val="Arial"/></font><font><i/><sz val="10"/><color rgb="FF666666"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="3"><border/><border><bottom style="medium"><color rgb="FF138A43"/></bottom></border><border><top style="thin"><color rgb="FF000000"/></top></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="bottom" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ return zip([
+  ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+  ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Tematický plán" sheetId="1" r:id="rId1"/><sheet name="Kalendář hodin" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">'Kalendář hodin'!$A$1:$F$${k-1}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+  ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ["xl/worksheets/sheet1.xml",s1],["xl/worksheets/sheet2.xml",s2],["xl/styles.xml",st]
+ ]);
+}
+function buildPrint(){
+ const R=rowsOut(),sum=R.reduce((a,r)=>a+r.h,0);
+ $("#print").innerHTML=`<h1>Tematický plán: Informatika</h1><p class="pm">${esc(metaLine())}</p><p class="pm">Vyučující: ______________________ &nbsp;&nbsp; Třída: __________ &nbsp;&nbsp; Schváleno dne: __________</p>
+ <table><colgroup><col style="width:13%"><col style="width:22%"><col style="width:29%"><col style="width:22%"><col style="width:6%"><col style="width:8%"></colgroup><thead><tr><th>Období</th><th>Téma</th><th>Očekávané výstupy RVP</th><th>Učivo</th><th class="h">Hodin</th><th>Poznámka</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${esc(r.mon)}</b><br>${esc(r.dat)}</td><td><b>${r.i}. ${esc(r.t)}</b>${r.c?`<br>${esc(r.c)}`:""}</td><td>${r.o.length?r.o.map(([c,t])=>`<span class="o"><b>${c}</b> ${esc(t)}</span>`).join(""):"–"}</td><td>${esc(r.u||"–")}</td><td class="h">${r.h}</td><td></td></tr>`).join("")}</tbody><tfoot><tr><td>Celkem</td><td></td><td></td><td></td><td class="h">${sum}</td><td></td></tr></tfoot></table>
+ <p class="small">Výstupy RVP ZV uvedeny zkráceně, závazné znění je v aktuálním RVP. Termíny prázdnin podle vyhlášky č. 16/2005 Sb. Vytvořeno na informatikajednoduse.cz.</p>`;
+}
+addEventListener("beforeprint",buildPrint);
+function download(bytes,name,type){
+ const url=URL.createObjectURL(new Blob([bytes],{type}));
+ const a=document.createElement("a");a.href=url;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500);
+}
+const DOC=lab=>`<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><path d="M26 2v10h10" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><rect x="0" y="27" width="30" height="13" rx="3" fill="var(--ink)"/><text x="15" y="36.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="9" fill="var(--bg)">${lab}</text></svg>`;
+const PRN=`<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="10" y="6" width="20" height="12" rx="1.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><rect x="3" y="17" width="34" height="18" rx="4" fill="var(--ink)"/><circle cx="31" cy="23" r="2" fill="var(--p)"/><rect x="10" y="28" width="20" height="15" rx="1.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><path d="M14 33h12M14 38h8" stroke="var(--ink)" stroke-width="2"/></svg>`;
+const DL=`<svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+$("#expg").innerHTML=[["docx","Upravit ve Wordu","DOCX, tabulka na šířku",DOC("DOC")],["xlsx","Tabulka v Excelu","XLSX, plán a kalendář hodin",DOC("XLS")],["print","Tisk nebo PDF","V tisku zvolte Uložit jako PDF",PRN]].map(([k,n,s,ic])=>`<button class="mat" data-x="${k}"><span class="mic">${ic}</span><span class="mtx"><b>${n}</b><small>${s}</small></span><span class="mdl" aria-hidden="true">${DL}</span></button>`).join("");
+$("#expg").addEventListener("click",e=>{
+ const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x;
+ if(!S.blocks.length){toast("Plán je prázdný. Nejdřív ho navrhněte.");return}
+ if(x==="print"){buildPrint();window.print();return}
+ try{
+  if(x==="docx")download(buildDocx(),"tematicky-plan-informatika-6-rocnik.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  else download(buildXlsx(),"tematicky-plan-informatika-6-rocnik.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  b.classList.add("done");setTimeout(()=>b.classList.remove("done"),1600);
+ }catch(err){toast("Stažení se nepovedlo. Zkuste Tisk nebo PDF.")}
+});
+
+/* ---------- start ---------- */
+setDays();
+{const t=new Date(),i=monthIdx(t);if(t>=START&&t<=END&&i>=0)selM=i}
+renderAll();
+window.__plan={S,buildDocx,buildXlsx,buildPrint,schedule,CAL:()=>CAL,propose,setMonth};
+
+/* podnavigace: jezdící pilulka */
+function pill(){const a=$(".subnav [aria-current=page]"),p=$(".subnav .pill");if(a&&p){p.style.left=a.offsetLeft+"px";p.style.width=a.offsetWidth+"px"}}
+pill();addEventListener("resize",pill);
+$(".subnav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||a.getAttribute("aria-current"))return;const p=$(".subnav .pill");p.style.left=a.offsetLeft+"px";p.style.width=a.offsetWidth+"px"});
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

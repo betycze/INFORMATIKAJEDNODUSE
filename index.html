@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs" data-brand="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informatika jednoduše</title>
+<meta name="claude:search" content="Náhled webu Informatika jednoduše: výukový web o informatice pro žáky základních a středních škol a jejich učitele. Konec nadpisu se plynule střídá. Obsahuje témata, interaktivní cvičení (síla hesla, podvodné odkazy, binární čísla, Python, práce s AI) sekci pro učitele a sekci O webu s citátem Komenského. Čistý moderní vzhled; zelený branding s logem terminálového kurzoru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="index.html" aria-label="Informatika jednoduše, domů">
+   <svg viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#121212"/>
+    <g class="m-a"><path d="M9 13l7 7-7 7" fill="none" stroke="#2fd16f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="25" width="12" height="3.6" rx="1.8" fill="var(--a)"/></g>
+   </svg>
+   <b>informatika<br><span>jednoduše</span></b>
+  </a>
+  <nav aria-label="Hlavní">
+   <a href="index.html#temata">Témata</a><a href="cviceni.html">Cvičení</a><a href="ucitele.html">Pro učitele</a><a href="index.html#o-webu">O webu</a>
+  </nav>
+  <span class="xp" id="xp" title="Body za správné odpovědi v tomto prohlížeči">0 XP</span>
+ </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <div class="wrap">
+  <h1 class="rot" aria-label="Informatika, kterou použiješ hned zítra"><span class="rot-a" aria-hidden="true">Informatika,</span><span class="rot-b" id="rotB" aria-hidden="true"><span class="ph on">kterou použiješ hned zítra<i class="cur"></i></span></span></h1>
+  <p class="lead">Krátká vysvětlení a hlavně cvičení z praxe: hesla, podvodné zprávy, programování, umělá inteligence. Pro žáky, studenty i učitele. Zdarma a bez registrace.</p>
+  <div class="tool" role="group" aria-labelledby="pwt">
+   <div>
+    <label for="pw" id="pwt">Zkus si to: jak rychle by šlo tvoje heslo prolomit?</label>
+    <div class="pwbox"><input id="pw" type="password" value="Kocicka2009" autocomplete="off" spellcheck="false"><button type="button" id="eye" aria-label="Zobrazit heslo" aria-pressed="false" title="Zobrazit heslo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+    <ul class="checks" id="checks"></ul>
+    <p class="sample" style="margin-top:14px">Nic se neodesílá, počítá se jen ve tvém prohlížeči. Své skutečné heslo sem stejně nepiš.</p>
+   </div>
+   <div class="res" aria-live="polite">
+    <small>Počítač zkoušející 10 miliard pokusů za sekundu by ho uhodl za</small>
+    <div class="big" id="time">…</div>
+    <div class="meter"><i id="bar"></i></div>
+    <p class="tip" id="tip"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="temata">
+ <div class="wrap">
+  <div class="head"><h2>Témata</h2><p>Každé téma má krátký výklad, příklady z běžného života a cvičení, které si hned vyzkoušíš.</p></div>
+  <div class="grid" id="topics"></div>
+ </div>
+</section>
+
+<section class="band ex" id="cviceni">
+ <div class="wrap">
+  <div class="head"><h2>Cvičení</h2><p>Krátké interaktivní úlohy z praxe. Za každou správnou odpověď 10 XP.</p></div>
+  <div class="grid" id="exTeaser"></div>
+  <a class="btn" href="cviceni.html" style="display:inline-block;margin-top:24px;text-decoration:none">Všechna cvičení</a>
+ </div>
+</section>
+
+<section class="band" id="ucitele">
+ <div class="wrap teach">
+  <div>
+   <h2>Pro učitele</h2>
+   <p style="margin-top:14px;color:var(--mute)">Hotové hodiny na 45 minut, které můžete rovnou použít ve výuce informatiky nebo digitálních kompetencí. Žáci pracují na svých telefonech, bez účtů.</p>
+   <div class="feat">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><p><b>Metodika ke každé hodině</b><br>Cíle, průběh po minutách, otázky do diskuse a řešení.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p><b>Cvičení na telefonu</b><br>Pošlete žákům odkaz, cvičení fungují i na pomalém připojení.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><p><b>Přehled třídy</b> <span class="soon">připravujeme</span><br>Kdo co zvládl a kde třída chybuje nejčastěji.</p></div>
+   </div>
+   <a class="btn" href="ucitele.html" style="display:inline-block;margin-top:24px;text-decoration:none">Vše pro učitele a vazba na RVP</a>
+  </div>
+  <article class="lesson" aria-label="Ukázka hodiny">
+   <header><b class="disp" style="font-size:20px">Ukázková hodina: Nenech se nachytat</b><span>45 min · 8. třída až 2. ročník SŠ</span></header>
+   <ol>
+    <li><span>0–5</span><p><b>Rozcvička.</b> Kdo z vás dostal SMS o nedoručeném balíku? Co v ní bylo?</p></li>
+    <li><span>5–15</span><p><b>Jak číst odkaz.</b> Kde je ve webové adrese skutečná doména a proč na začátku adresy nezáleží.</p></li>
+    <li><span>15–30</span><p><b>Cvičení ve dvojicích.</b> Podvodné odkazy na webu, pak výměna nejzáludnějšího příkladu.</p></li>
+    <li><span>30–40</span><p><b>Vlastní podvod.</b> Skupiny vymyslí phishingovou zprávu, ostatní hledají varovné znaky.</p></li>
+    <li><span>40–45</span><p><b>Shrnutí.</b> Tři pravidla, která si žáci napíšou do telefonu.</p></li>
+   </ol>
+  </article>
+ </div>
+</section>
+<section class="band about" id="o-webu">
+ <div class="wrap">
+  <div class="about-top">
+   <div>
+    <h2>Ahoj, vítej na Informatice jednoduše</h2>
+    <p class="about-lead">Tyhle stránky vznikly proto, aby byla informatika pohodlná, přehledná a hlavně pochopitelná. Jak toho docílit? Odpověď je stará skoro čtyři sta let.</p>
+    <p>Chceme, aby tě informatika bavila. Věříme, že nejlépe si pamatujeme to, co jsme sami zažili. Proto tu najdeš hlavně zážitky: cvičení, ve kterých si věci vyzkoušíš na vlastní kůži, a k nim nové informace, které ti opravdu k něčemu budou.</p>
+   </div>
+   <figure class="quote">
+    <blockquote>Škola má být hrou.</blockquote>
+    <figcaption>Jan Amos Komenský, <i>Schola ludus</i><br><span>A to samé chceme dělat i s informatikou.</span></figcaption>
+   </figure>
+  </div>
+  <div class="pillars">
+   <div><b class="disp">Hrou</b><p>Kvízy, body a malé výzvy místo biflování.</p></div>
+   <div><b class="disp">Prakticky</b><p>Každé téma končí něčím, co využiješ hned.</p></div>
+   <div><b class="disp">Přehledně</b><p>Krátké lekce, jasný jazyk, žádná zbytečná teorie navíc.</p></div>
+  </div>
+  <h3 style="margin:40px 0 16px">Pro koho tu jsme</h3>
+  <div class="who">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/></svg><b>Nadšenci</b><p>Všichni, kdo chtějí pochopit, jak věci kolem počítačů fungují.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"/><path d="M8 8h6"/></svg><b>Žáci základních škol</b><p>Základy bezpečnosti, internetu a programování srozumitelně a s nadhledem.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><b>Studenti a maturanti</b><p>Látka pro střední školy a příprava na maturitu z informatiky.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Učitelé</b><p>Hotové podklady a cvičení pro kvalitní přípravu hodin. <a href="ucitele.html">Více pro učitele</a></p></div>
+  </div>
+  <article class="dev" aria-labelledby="devName">
+   <div class="ava" aria-hidden="true"><span class="mono">RH</span><i></i></div>
+   <div class="devtx">
+    <h3 id="devName">Radek Hrubý</h3>
+    <p class="role">Autor a vývojář webu · student učitelství informatiky a geografie na Přírodovědecké fakultě Jihočeské univerzity</p>
+    <p>Zdravím všechny příznivce Informatiky jednoduše! Tenhle web jsem udělal z jednoho prostého důvodu: ve svém okolí jsem viděl, že informatika je pro spoustu lidí naprostým terorem, a to hned z několika důvodů.</p>
+    <p>Jako budoucímu učiteli mi tenhle projekt dává obrovský smysl. Pro nás učitele, pro naše žáky i pro všechny, kdo jsou do informatiky zapálení.</p>
+    <p>Věřím, že společným úsilím a třeba i díky tomuto projektu můžeme informatiku učit perspektivně a s rozumem.</p>
+    <p class="sig">Radek <span aria-hidden="true">:)</span></p>
+   </div>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="kontakt">
+ <div class="wrap">
+  <div class="cta" style="grid-column:1/-1">
+   <h2 style="color:var(--bg);max-width:20ch">Začni prvním cvičením, zabere to dvě minuty.</h2>
+   <a class="btn" href="cviceni.html" style="text-decoration:none">Jdu na cvičení</a>
+  </div>
+  <div><b class="disp" style="font-size:22px">informatika jednoduše</b><p style="margin-top:8px">Web o informatice pro nadšence, žáky základních a středních škol a jejich učitele. Prakticky, srozumitelně, zdarma.</p></div>
+  <div><b>Obsah</b><p><a href="#temata">Témata</a><br><a href="cviceni.html">Cvičení</a><br><a href="ucitele.html">Pro učitele</a><br><a href="#o-webu">O webu</a></p></div>
+  <div><b>Kontakt</b><p>informatikajednoduse.cz<br>ahoj@informatikajednoduse.cz<br><span style="font-size:13px">(ukázkový kontakt)</span></p></div>
+ </div>
+</footer>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+
+/* rotating headline: all phrases stacked in one grid cell, so the box keeps the height of the tallest; only opacity/transform animate */
+const phrases=["kterou použiješ hned zítra","která baví","které konečně rozumíš","bez biflování","pro život, ne jen na test","kterou zvládneš i ty"];
+{
+ const box=$("#rotB"),h=document.querySelector(".rot");
+ box.innerHTML=phrases.map((p,i)=>`<span class="ph${i?"":" on"}">${esc(p)}<i class="cur"></i></span>`).join("");
+ const els=[...box.children];let i=0;
+ setInterval(()=>{
+  if(document.hidden)return;
+  const cur=els[i];i=(i+1)%els.length;const nx=els[i];
+  cur.classList.remove("on");cur.classList.add("off");
+  nx.classList.remove("off");nx.classList.add("on");
+  setTimeout(()=>cur.classList.remove("off"),700);
+  h.setAttribute("aria-label","Informatika, "+phrases[i]);
+ },2800);
+}
+
+/* XP */
+let xp=store.get("ij-xp",0);
+const showXp=()=>{$("#xp").textContent=xp+" XP"};
+const addXp=n=>{xp+=n;store.set("ij-xp",xp);showXp()};
+showXp();
+
+/* password tester */
+const common=["heslo","password","qwerty","123456","admin","kocicka","pejsek","letmein","iloveyou","monkey","dragon","prague","praha","sparta","slavia","abc","jmeno","asdf"];
+const fmt=s=>{
+ if(s<1)return "okamžitě";
+ const u=[[31536e6,"tisíciletí"],[31536e3,"let"],[86400,"dní"],[3600,"hodin"],[60,"minut"],[1,"sekund"]];
+ if(s>4.3e17)return "déle než existuje vesmír";
+ for(const [d,n] of u)if(s>=d){const v=Math.round(s/d);return (v>999?v.toLocaleString("cs-CZ"):v)+" "+n}
+};
+const checkPw=()=>{
+ const p=$("#pw").value;
+ const low=/[a-zá-ž]/.test(p),up=/[A-ZÁ-Ž]/.test(p),dig=/\d/.test(p),sym=/[^A-Za-z0-9á-žÁ-Ž]/.test(p);
+ const pool=(low?26:0)+(up?26:0)+(dig?10:0)+(sym?33:0)||1;
+ const lp=p.toLowerCase();
+ const word=common.filter(w=>lp.includes(w)).sort((a,b)=>b.length-a.length)[0];
+ let rest=p.length-(word?word.length:0);
+ const year=/(19|20)\d\d/.test(p);if(year)rest-=3;
+ let log=Math.max(rest,0)*Math.log10(pool)+(word?4:0)+(year?2:0);
+ if(!p.length)log=0;
+ const secs=Math.pow(10,log)/2/1e10;
+ $("#time").textContent=p.length?fmt(secs):"zadej heslo";
+ const score=Math.min(1,log/20);
+ const bar=$("#bar");bar.style.width=Math.max(4,score*100)+"%";
+ bar.style.background=score<.5?"var(--bad)":score<.75?"#e8a400":"var(--ok)";
+ const items=[[p.length>=12,"Aspoň 12 znaků ("+p.length+")"],[low&&up,"Malá i velká písmena"],[dig,"Číslice"],[sym,"Speciální znak nebo mezera"],[!word&&!year,"Žádné běžné slovo ani rok"]];
+ $("#checks").innerHTML=items.map(([ok,t])=>`<li class="${ok?"on":""}">${esc(t)}</li>`).join("");
+ $("#tip").textContent=word||year?`Útočníci zkoušejí nejdřív slovníky slov a letopočty. „${word||"rok narození"}“ tvoje heslo výrazně oslabuje.`:p.length<12?"Délka pomáhá nejvíc: zkus větu ze čtyř náhodných slov, např. „tramvaj zelený kopec 47“.":"Dobře. Teď ho použij jen na jednom webu a ulož do správce hesel.";
+};
+$("#pw").addEventListener("input",checkPw);checkPw();
+$("#eye").addEventListener("click",()=>{const i=$("#pw"),e=$("#eye"),show=i.type==="password";i.type=show?"text":"password";e.setAttribute("aria-pressed",show);const l=show?"Skrýt heslo":"Zobrazit heslo";e.setAttribute("aria-label",l);e.title=l;i.focus()});
+
+/* topics */
+const ic={
+ lock:'<rect x="9" y="20" width="26" height="18" rx="4"/><path d="M15 20v-6a7 7 0 0 1 14 0v6"/><circle cx="22" cy="29" r="2.5" fill="currentColor"/>',
+ globe:'<circle cx="22" cy="22" r="15"/><path d="M7 22h30M22 7c5 5 5 25 0 30M22 7c-5 5-5 25 0 30"/>',
+ code:'<path d="M15 14l-8 8 8 8M29 14l8 8-8 8M25 10l-6 24"/>',
+ ai:'<rect x="11" y="11" width="22" height="22" rx="5"/><path d="M17 4v7M27 4v7M17 33v7M27 33v7M4 17h7M4 27h7M33 17h7M33 27h7"/><path d="M17 27l3-10 3 10M18 24h4M27 17v10"/>',
+ foot:'<path d="M15 8c4 0 6 5 6 10s-2 8-6 8-5-4-5-8 1-10 5-10zM29 18c4 0 5 5 5 9s-2 7-5 7-5-3-5-7 1-9 5-9z"/><path d="M12 31h8M26 39h7"/>',
+ table:'<rect x="7" y="9" width="30" height="26" rx="3"/><path d="M7 17h30M7 26h30M17 9v26"/>',
+ bin:'<path d="M9 9v12M16 9h4v12h-4zM9 27h4v12H9zM20 27v12M27 9v12M33 9h4v12h-4z"/>',
+ chip:'<rect x="12" y="12" width="20" height="20" rx="3"/><rect x="18" y="18" width="8" height="8"/><path d="M17 5v7M27 5v7M17 32v7M27 32v7M5 17h7M5 27h7M32 17h7M32 27h7"/>'
+};
+const topics=[
+ ["lock","Bezpečnost a hesla","Hesla, dvoufázové ověření, podvodné zprávy a jak poznat falešný web.","Nastavíš si správce hesel a odhalíš phishing.",["ZŠ","SŠ"],"heslo"],
+ ["globe","Jak funguje internet","Co se stane, když napíšeš adresu do prohlížeče. Domény, IP adresy, Wi-Fi.","Přečteš webovou adresu a poznáš, kam opravdu vede.",["ZŠ","SŠ"],"odkazy"],
+ ["code","Programování v Pythonu","Od první proměnné po malé užitečné skripty. Bez instalace, rovnou v prohlížeči.","Napíšeš skript, který ti spočítá průměr známek.",["SŠ"],"python"],
+ ["ai","Umělá inteligence","Jak fungují chatboty, kde se pletou a jak s nimi pracovat chytře a poctivě.","Napíšeš dobrý prompt a ověříš si odpověď.",["ZŠ","SŠ"],"ai"],
+ ["bin","Data a jak je počítač ukládá","Bity, bajty, binární čísla, barvy a obrázky jako čísla.","Převedeš číslo do dvojkové soustavy zpaměti.",["ZŠ","SŠ"],"binar"],
+ ["foot","Digitální stopa","Co o tobě ví aplikace, co zůstane na internetu a jak to uklidit.","Projdeš si nastavení soukromí na svém telefonu.",["ZŠ","SŠ"],null],
+ ["table","Tabulky a práce s daty","Vzorce, grafy a třídění v tabulkovém editoru na skutečných datech.","Uděláš si rozpočet na brigádu nebo výlet.",["SŠ"],null],
+ ["chip","Hardware a sítě","Z čeho se skládá počítač, jak vybrat notebook, domácí síť a router.","Zjistíš, proč ti doma seká Wi-Fi.",["SŠ"],null]
+];
+$("#topics").innerHTML=topics.map(([i,t,d,pr,lv,ex])=>`<article class="card"><svg viewBox="0 0 44 44" fill="none" stroke="var(--pt)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><p class="prax"><b>Prakticky:</b> ${pr}</p><div class="tags">${lv.map(l=>`<span class="tag">${l}</span>`).join("")}${ex?`<a class="tag go" href="${ex==="heslo"?"#top":"cviceni.html#"+ex}" data-go="${ex}">Vyzkoušet cvičení</a>`:`<span class="tag">Připravujeme</span>`}</div></article>`).join("");
+$("#topics").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a&&a.dataset.go==="heslo"){e.preventDefault();$("#top").scrollIntoView();$("#pw").focus()}});
+const exT=[["odkazy","Podvodné odkazy","Poznáš, kam odkaz z SMS opravdu vede?","6 otázek"],["binar","Binární čísla","Rozsviť bity a slož zadané číslo.","neomezeně"],["python","Co vypíše Python?","Přečti kód a odhadni výsledek.","4 otázky"],["ai","Chytře s AI","Prompty, ověřování a soukromí.","4 otázky"]];
+$("#exTeaser").innerHTML=exT.map(([k,t,d,n])=>`<a class="card" href="cviceni.html#${k}" style="text-decoration:none;color:inherit"><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag">${n}</span><span class="tag go">Spustit</span></div></a>`).join("");
+
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

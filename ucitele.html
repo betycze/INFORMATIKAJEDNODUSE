@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="cs" data-brand="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro učitele · Informatika jednoduše</title>
+<meta name="claude:search" content="Stránka pro učitele webu Informatika jednoduše. Učitel si vyfiltruje hotové 45minutové hodiny informatiky podle stupně školy a tematického celku RVP, otevře průběh hodiny po minutách a zkopíruje odkaz na cvičení pro žáky. Obsahuje mapu pokrytí očekávaných výstupů RVP ZV a popis, co učitelé na webu dostanou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+.nav nav a[aria-current=page]{color:var(--pt);box-shadow:inset 0 -3px 0 var(--p)}
+.finder{margin-top:32px;background:var(--bg);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 10px 0 color-mix(in srgb,var(--p) 70%,black);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.flt{padding:clamp(18px,2.5vw,28px);border-bottom:1px solid var(--line);grid-column:1/-1;display:flex;gap:14px 28px;flex-wrap:wrap}
+.flt fieldset{border:0;padding:0;margin:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flt legend{font-weight:700;font-size:15px;margin-bottom:6px;float:left;width:100%}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:500;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{max-height:560px;overflow:auto;border-right:1px solid var(--line)}
+.li{display:grid;gap:4px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px clamp(16px,2vw,24px);color:var(--ink)}
+.li:hover{background:var(--soft)}
+.li[aria-selected=true]{background:var(--ptint);box-shadow:inset 4px 0 0 var(--p)}
+.li b{font-size:17px}
+.li small{color:var(--mute);font-size:13px}
+.codes{display:flex;gap:4px;flex-wrap:wrap}
+.code{font:500 13px "JetBrains Mono",monospace;background:var(--soft);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.li[aria-selected=true] .code{background:var(--bg)}
+.st{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.st.ok{background:var(--ptint);color:var(--pt)}.st.wip{background:var(--soft);color:var(--mute)}
+.det{padding:clamp(18px,2.5vw,32px);display:grid;gap:0;align-content:start}
+.det>*+*{margin-top:14px}
+.det>.col{margin-top:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),margin-top .45s cubic-bezier(.2,.8,.2,1)}
+.det>.col>div{overflow:hidden;min-height:0}
+.det>.col.open{grid-template-rows:1fr;margin-top:18px}
+.det>.col+.dsc,.det>.col+.col{margin-top:14px}
+.det>.col.open+.dsc{margin-top:22px}
+.pin{opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.col.open .pin{opacity:1;transform:none;transition-delay:.08s}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tl{display:flex;gap:6px;height:48px}
+.seg{flex:var(--g,1) 1 0;min-width:40px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;overflow:hidden;white-space:nowrap;font:700 15px "JetBrains Mono",monospace;transition:flex-grow .5s cubic-bezier(.4,0,.2,1),background-color .3s,color .3s}
+.seg:hover{background:var(--ptint)}
+.seg[aria-selected=true]{background:var(--ink);color:var(--bg);justify-content:flex-start}
+.seg .nm{font:700 14px Inter,sans-serif;max-width:0;opacity:0;overflow:hidden;text-overflow:ellipsis;transition:max-width .5s cubic-bezier(.4,0,.2,1),opacity .25s}
+.seg[aria-selected=true] .nm{max-width:260px;opacity:1;transition-delay:0s,.15s}
+.seg[aria-selected=true] .sn{background:var(--p);color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;flex:none}
+.ruler{position:relative;height:6px;margin-top:10px;background:var(--soft);border-radius:3px}
+.ruler i{position:absolute;top:0;bottom:0;border-right:2px solid var(--bg)}
+.ruler .hl{position:absolute;top:-2px;bottom:-2px;background:var(--p);border-radius:4px;transition:left .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1)}
+@media(prefers-reduced-motion:reduce){.seg,.seg .nm,.ruler .hl{transition:none}}
+.tlax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+#hlt{color:var(--pt);font-weight:700}
+.phc{margin-top:12px;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;display:grid;gap:12px}
+.phc.sw{animation:phsw .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes phsw{from{opacity:0;transform:translateX(12px)}}
+.phh{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.phn{width:40px;height:40px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center;font:700 18px var(--disp),sans-serif}
+.phh b{display:block;font-size:17px}.phh small{color:var(--mute);font-size:13px}
+.phnav{display:flex;gap:6px}
+.pnb{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1}
+.pnb:hover:not(:disabled){border-color:var(--ink)}.pnb:disabled{opacity:.35;cursor:default}
+.phb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.phb div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.phb small{font-weight:700;font-size:13px;color:var(--pt)}
+.phb p{font-size:15px}
+@media(prefers-reduced-motion:reduce){.det>.col,.pin,.seg{transition:none}.phc.sw{animation:none}}
+.det h3{font-size:26px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.outs{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.outs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px}
+.plan{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plan li span{font:700 14px "JetBrains Mono",monospace;color:var(--pt);white-space:nowrap}
+.empty{padding:28px;color:var(--mute)}
+.dhead{display:grid;gap:12px}
+.matbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 10px 8px 12px;font-weight:700;min-height:44px;transition:background-color .2s,color .2s,transform .15s}
+.matbtn svg{width:22px;height:22px}
+.matbtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.matbtn .hand{transform-box:view-box;transform-origin:12px 12px;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.matbtn:hover:not(:disabled) .hand{transform:rotate(45deg)}
+.matbtn[aria-expanded=true] .hand{transform:rotate(360deg)}
+.matbtn .arr{transform-box:fill-box;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.matbtn:hover:not(:disabled) .arr{transform:translateY(1.5px)}
+.matbtn[aria-expanded=true] .arr{transform:scaleY(-1)}
+.matbtn[aria-expanded=true]:hover .arr{transform:scaleY(-1) translateY(1.5px)}
+@media(prefers-reduced-motion:reduce){.matbtn .hand,.matbtn .arr{transition:none}}
+.matbtn:active:not(:disabled){transform:scale(.96)}
+.matbtn:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.matbtn:disabled .cnt{background:var(--line);color:var(--mute)}
+.cnt{background:var(--p);color:#fff;border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.matp{border:2px solid var(--ink);border-radius:16px;padding:12px;display:grid;gap:8px;transform-origin:top right;background:var(--bg)}
+@keyframes mopen{from{opacity:0;transform:translateY(-8px) scale(.96);clip-path:inset(0 0 100% 0 round 16px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 16px)}}
+@keyframes mclose{to{opacity:0;transform:translateY(-6px) scale(.98)}}
+.matg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.mat{display:grid;grid-template-columns:40px minmax(0,1fr) 32px;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;transition:background-color .2s,transform .2s}
+.col.open .mat{animation:mitem .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(80ms + var(--i)*55ms)}
+@keyframes mitem{from{opacity:0;transform:translateY(10px)}}
+.mat:hover{background:var(--ptint);transform:translateY(-2px)}
+.mic svg{width:40px;height:48px;display:block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mat:hover .mic svg{transform:rotate(-6deg) scale(1.06)}
+.mtx b{display:block;font-size:15px}.mtx small{color:var(--mute);font-size:13px}
+.mdl{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--pt);font-weight:700;transition:background-color .2s,color .2s}
+.mdl svg{width:18px;height:18px}
+.mat:hover .mdl{background:var(--p);color:#fff}
+.mat:hover .mdl svg{animation:nudge .6s ease infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.mat.print{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.col.open .mat,.mat:hover .mdl svg{animation:none}.mat,.mic svg{transition:none}}
+
+.det.in{animation:pin .4s cubic-bezier(.2,.8,.2,1) both}
+.list.in .li{animation:pin .35s cubic-bezier(.2,.8,.2,1) both}
+.list.in .li:nth-child(2){animation-delay:.03s}.list.in .li:nth-child(3){animation-delay:.06s}.list.in .li:nth-child(4){animation-delay:.09s}.list.in .li:nth-child(5){animation-delay:.12s}.list.in .li:nth-child(n+6){animation-delay:.15s}
+.li{transition:background .2s,box-shadow .2s}
+@keyframes pin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.det.in,.list.in .li{animation:none}}
+.note{font-size:13px;color:var(--mute)}
+.toast{font-size:14px;font-weight:700;color:var(--ok);min-height:1.2em}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gets div{border-top:4px solid var(--p);padding-top:14px;display:grid;gap:6px;align-content:start}
+.gets svg{width:30px;height:30px;color:var(--pt)}
+.gets p{color:var(--mute);font-size:15px}
+.rvp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rvp-txt p{margin-top:14px;max-width:60ch}
+.facts{margin-top:20px}
+.acch.fh{grid-template-columns:minmax(0,1fr) 22px}
+.cov{background:var(--bg);border-radius:18px;overflow:hidden;align-self:start}
+.covh{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.covh b{font-size:28px;display:block}
+.covh span{display:block;color:var(--mute);font-size:14px}
+.lg{display:flex!important;flex-wrap:wrap;gap:4px 12px;margin-top:6px;align-items:center;font-size:13px!important}
+.lg i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block;margin-right:-6px}
+.lg i.y{background:var(--p)}.lg i.w{background:var(--a)}
+.donut{width:84px;height:84px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:10}
+.dbg{stroke:var(--soft)}.dwip{stroke:var(--a);stroke-linecap:round}
+.dfg{stroke:var(--p);stroke-linecap:round;stroke-dashoffset:var(--C,214);transition:stroke-dashoffset 1.1s cubic-bezier(.3,.8,.2,1)}
+.cov:not(.seen) .dfg{stroke-dashoffset:214}
+.cov.seen .dfg{stroke-dashoffset:var(--to)}
+.acc{border-bottom:1px solid var(--line)}
+.acc:last-child{border:0}
+.acch{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 70px auto 22px;gap:12px;align-items:center;background:none;border:0;color:var(--ink);padding:14px 20px;text-align:left;min-height:52px;transition:background-color .2s}
+.acch:hover{background:var(--soft)}
+.an{font-weight:700;font-size:15px}
+.mini{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--p);border-radius:3px}
+.ac{font-size:13px;color:var(--mute)}
+.chev{width:22px;height:22px;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.acc.open .chev{transform:rotate(180deg)}
+.accb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.accb>div{overflow:hidden;min-height:0}
+.acc.open .accb{grid-template-rows:1fr}
+.accb ul{list-style:none;margin:0;padding:0 20px 14px;display:grid;gap:8px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .4s}
+.acc.open .accb ul{opacity:1;transform:none;transition-delay:.1s}
+.accb li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);border-left:4px solid var(--line);font-size:14px}
+.accb li.y{border-left-color:var(--p)}.accb li.w{border-left-color:var(--a)}
+.ol{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.lch{border:0;background:var(--bg);color:var(--pt);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px;min-height:30px}
+.lch:hover{background:var(--p);color:#fff}
+@media(prefers-reduced-motion:reduce){.dfg,.accb,.accb ul,.chev{transition:none}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--bg);border-radius:16px;padding:22px;display:grid;gap:8px;align-content:start}
+.steps b{font:700 21px var(--disp),sans-serif}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.finder,.rvp{grid-template-columns:minmax(0,1fr)}.list{max-height:340px;border-right:0;border-bottom:1px solid var(--line)}.gets,.steps{grid-template-columns:minmax(0,1fr)}}
+.subnav{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:color-mix(in srgb,#000 18%,transparent);margin-bottom:22px;position:relative}
+.subnav a{position:relative;z-index:1;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:99px;display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+.subnav a svg{width:18px;height:18px}
+.subnav a[aria-current=page]{color:var(--pt)}
+.subnav .pill{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:99px;background:var(--bg);transition:left .45s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.4,0,.2,1)}
+.subnav a:not([aria-current=page]):hover{background:color-mix(in srgb,#fff 14%,transparent)}
+@media(prefers-reduced-motion:reduce){.subnav .pill{transition:none}}
+
+.gets a.more{font-weight:700;font-size:15px;text-decoration:none}
+.gets a.more:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="index.html" aria-label="Informatika jednoduše, domů">
+   <svg viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#121212"/>
+    <g><path d="M9 13l7 7-7 7" fill="none" stroke="#2fd16f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="25" width="12" height="3.6" rx="1.8" fill="var(--a)"/></g>
+   </svg>
+   <b>informatika<br><span>jednoduše</span></b>
+  </a>
+  <nav aria-label="Hlavní">
+   <a href="index.html#temata">Témata</a><a href="cviceni.html">Cvičení</a><a href="ucitele.html" aria-current="page">Pro učitele</a><a href="index.html#o-webu">O webu</a>
+  </nav>
+  <span class="xp" id="xp" title="Body za správné odpovědi v tomto prohlížeči">0 XP</span>
+ </div>
+</header>
+
+<main>
+<section class="band hero">
+ <div class="wrap">
+  <nav class="subnav" aria-label="Pro učitele">
+   <span class="pill" aria-hidden="true"></span>
+   <a href="ucitele.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Katalog hodin</a>
+   <a href="plan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Tematický plán</a>
+  </nav>
+  <h1>Hodiny informatiky připravené podle RVP</h1>
+  <p class="lead">Vyberte stupeň a tematický celek. Ke každé hodině máte průběh po minutách, očekávané výstupy z RVP, které hodina rozvíjí, a odkaz na cvičení, který pošlete žákům.</p>
+  <div class="finder">
+   <div class="flt">
+    <fieldset id="fSt"><legend>Stupeň</legend></fieldset>
+    <fieldset id="fCel"><legend>Tematický celek RVP</legend></fieldset>
+   </div>
+   <div class="list" id="list" role="listbox" aria-label="Hodiny"></div>
+   <div class="det" id="det" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="co-dostanete">
+ <div class="wrap">
+  <div class="head"><h2>Co tu jako učitel dostanete</h2><p>Všechno zdarma a bez registrace. Hodinu si otevřete na počítači, žáci cvičí na svých telefonech.</p></div>
+  <div class="gets">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>Hotové přípravy na 45 minut</b><p>Cíl hodiny, průběh po minutách, otázky do diskuse a řešení. Použijete je tak, jak jsou, nebo si je upravíte.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><b>Vazba na očekávané výstupy</b><p>U každé hodiny vidíte kódy výstupů RVP. Snadno je přepíšete do třídní knihy nebo tematického plánu.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Interaktivní cvičení pro žáky</b><p>Jeden odkaz, žádné účty. Žák hned vidí, jestli odpověděl správně a proč.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><b>Pracovní listy</b><p>K tisku i do online učebny, s klíčem řešení. Najdete je u hotových hodin pod tlačítkem Materiály.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><b>Tematický plán na celý rok</b><p>Rozložení témat do školního roku s prázdninami a pokrytím RVP. Stáhnete ho do Wordu nebo Excelu.</p><a class="more" href="plan.html">Otevřít plánovač →</a></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Přehled třídy</b> <span class="soon">připravujeme</span><p>Kdo cvičení dokončil a ve kterých otázkách třída chybuje nejčastěji.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ex" id="rvp">
+ <div class="wrap rvp">
+  <div class="rvp-txt">
+   <h2>Postavené na RVP, ne vedle něj</h2>
+   <p>Každou hodinu navrhujeme od očekávaného výstupu, ne od zajímavého tématu. Nejdřív si řekneme, co má žák po hodině umět podle RVP, a teprve pak vymýšlíme cvičení z praxe, na kterém si to vyzkouší.</p>
+   <p>Vpravo vidíte, které výstupy pro 2. stupeň ZŠ už naše hodiny pokrývají a kde ještě něco chybí. Mapa se počítá přímo z hodin v katalogu nahoře.</p>
+   <div class="facts cov" id="facts"><div class="acc"><button class="acch fh" aria-expanded="false"><span class="an">Základní školy</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accb"><div><ul><li class="y" style="display:block">Vycházíme z RVP ZV s informatikou ve čtyřech tematických celcích. Nový RVP ZV je povinný od září 2027 pro 1. a 6. ročníky a hodiny na něj budeme postupně převádět.</li></ul></div></div></div><div class="acc"><button class="acch fh" aria-expanded="false"><span class="an">Gymnázia</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accb"><div><ul><li class="y" style="display:block">Informatika podle revidovaného RVP G je povinná od 1. 9. 2025. Hodiny pro SŠ řadíme do jeho celků: data, algoritmizace a programování, informační systémy a digitální technologie.</li></ul></div></div></div></div>
+   <p class="note" style="margin-top:14px">Výstupy uvádíme zkráceně. Závazné znění je vždy v aktuálním RVP na edu.gov.cz.</p>
+  </div>
+  <div class="cov" id="cov"></div>
+ </div>
+</section>
+
+<section class="band" id="jak">
+ <div class="wrap">
+  <div class="head"><h2>Jak s tím pracovat ve třídě</h2></div>
+  <div class="steps" style="background:none">
+   <div style="background:var(--soft)"><b>1. Vyberte hodinu</b><p>Podle ročníku a celku, který zrovna probíráte. Kódy výstupů si zkopírujete do přípravy.</p></div>
+   <div style="background:var(--soft)"><b>2. Pošlete žákům odkaz</b><p>Promítněte ho na tabuli nebo vložte do online učebny. Cvičení běží na mobilu i na školním počítači.</p></div>
+   <div style="background:var(--soft)"><b>3. Proberte výsledky</b><p>Na konci hodiny se vraťte k otázkám, kde žáci chybovali. Vysvětlení k nim najdete přímo ve cvičení.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="kontakt">
+ <div class="wrap">
+  <div class="cta" style="grid-column:1/-1">
+   <h2 style="color:var(--bg);max-width:24ch">Učíte informatiku? Řekněte nám, co vám chybí.</h2>
+   <p style="max-width:44ch">Píšeme hodiny podle toho, co učitelé opravdu potřebují. Napište na ucitele@informatikajednoduse.cz <span style="font-size:13px">(ukázková adresa)</span>.</p>
+  </div>
+  <div><b class="disp" style="font-size:22px">informatika jednoduše</b><p style="margin-top:8px">Web o informatice pro nadšence, žáky základních a středních škol a jejich učitele. Prakticky, srozumitelně, zdarma.</p></div>
+  <div><b>Obsah</b><p><a href="index.html#temata">Témata</a><br><a href="cviceni.html">Cvičení</a><br><a href="ucitele.html">Pro učitele</a><br><a href="index.html#o-webu">O webu</a></p></div>
+  <div><b>Kontakt</b><p>informatikajednoduse.cz<br>ahoj@informatikajednoduse.cz<br><span style="font-size:13px">(ukázkový kontakt)</span></p></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{$("#xp").textContent=(JSON.parse(localStorage.getItem("ij-xp"))||0)+" XP"}catch(e){}
+
+/* RVP ZV informatika: expected outcomes, shortened (2. stupeň + 1. stupeň) */
+const CEL=["Data, informace a modelování","Algoritmizace a programování","Informační systémy","Digitální technologie"];
+const OUT={
+ "I-9-1-01":"Získá z dat informace, interpretuje je a odhalí chyby v cizích interpretacích.",
+ "I-9-1-02":"Navrhuje a porovnává způsoby kódování dat pro uložení a přenos.",
+ "I-9-1-03":"Vymezí problém a modeluje situaci grafem nebo schématem.",
+ "I-9-1-04":"Posoudí, zda model obsahuje potřebná data, a opraví chybu v modelu.",
+ "I-9-2-01":"Po přečtení algoritmu vysvětlí postup a určí, jaký problém řeší.",
+ "I-9-2-02":"Rozdělí problém na části a navrhne kroky řešení.",
+ "I-9-2-03":"Vybere a zdůvodní vhodný algoritmus, navrhne více variant.",
+ "I-9-2-05":"Vytvoří přehledný program, vyzkouší ho a opraví chyby.",
+ "I-9-2-06":"Ověří správnost postupu, najde a opraví chybu.",
+ "I-9-3-01":"Vysvětlí účel informačních systémů, jejich prvky a rizika užívání.",
+ "I-9-3-02":"Nastaví zobrazení, řazení a filtrování dat v tabulce.",
+ "I-9-3-03":"Navrhne tabulku pro evidenci dat a pravidla práce se záznamy.",
+ "I-9-3-04":"Evidenci vyzkouší, zhodnotí a navrhne úpravu.",
+ "I-9-4-01":"Popíše, jak funguje počítač, a diskutuje o trendech technologií.",
+ "I-9-4-02":"Ukládá a spravuje data ve vhodném formátu.",
+ "I-9-4-03":"Vybere způsob připojení do sítě a popíše vlastnosti sítí.",
+ "I-9-4-04":"Řeší typické závady a chybové stavy počítače.",
+ "I-9-4-05":"Omezí riziko ztráty či zneužití dat, diskutuje limity zabezpečení.",
+ "I-5-2-01":"Sestavuje a testuje symbolické zápisy postupů.",
+ "I-5-2-02":"Popíše jednoduchý problém a navrhne kroky řešení.",
+ "I-5-4-02":"Propojí digitální zařízení a uvede související rizika.",
+ "I-5-4-03":"Dodržuje bezpečnostní pravidla při práci s technologiemi."
+};
+const ST=[["zs1","1. stupeň ZŠ"],["zs2","2. stupeň ZŠ"],["ss","SŠ a gymnázia"]];
+const L=[
+ {t:"Nenech se nachytat",d:"Phishing, podvodné SMS a jak číst webovou adresu.",st:["zs2","ss"],c:3,o:["I-9-4-05","I-9-3-01"],ex:"odkazy",ok:1,files:"nenech-se-nachytat",ph:[["0", "5", "Motivace", "Promítne nebo přečte SMS o doplatku 29 Kč za zásilku (zpráva A z pracovního listu). Zeptá se: Kdo už podobnou zprávu dostal? Co byste udělali?", "Hlasují zvednutím ruky, dva až tři žáci sdílí vlastní zkušenost.", "projektor"], ["5", "13", "Výklad: jak číst adresu", "Na tabuli rozebere adresu https://login.seznam.cz.secure-prihlaseni.net/ucet na protokol, subdoménu, doménu a cestu. Zavede pravidlo prvního lomítka a ukáže záměnu znaků (paypa1 místo paypal).", "Zapíší si pravidlo do pracovního listu (rámeček nad úlohou 1).", "tabule, pracovní list"], ["13", "23", "Procvičení ve dvojicích", "Pošle žáky na online cvičení Podvodné odkazy. Obchází třídu a ptá se, podle čeho dvojice rozhodla.", "Ve dvojicích řeší 6 otázek online. Kdo skončí dřív, pokračuje úlohou 1 v pracovním listu.", "telefony, pracovní list"], ["23", "28", "Varovné znaky", "Společně se třídou sestaví na tabuli seznam varovných znaků podle toho, co žáci ve cvičení viděli. Doplní, co chybí.", "Navrhují znaky: naléhavost, malá platba, podivná adresa, žádost o heslo nebo kartu, neosobní oslovení, chyby v textu.", "tabule"], ["28", "38", "Detektivové", "Rozdělí třídu do skupin po 3–4. Hlídá čas a po 6 minutách vyvolá skupiny k prezentaci.", "Ve skupině řeší úlohu 2: u tří zpráv rozhodnou podvod, nebo ne, a zakroužkují varovné znaky. Každá skupina za 1 minutu představí jednu zprávu.", "pracovní list"], ["38", "42", "Co když už jsem klikl", "Projde se třídou postup, co dělat po kliknutí nebo zadání údajů. Zdůrazní, že se za to nikdo nemusí stydět.", "Doplňují postup a ptají se.", "tabule"], ["42", "45", "Reflexe", "Zadá výstupní lístek. Lístky vybere a podle nich začne příští hodinu.", "Na pracovní list (úloha 3) napíšou tři pravidla, která si z hodiny odnesou.", "pracovní list"]],p:[["0–5", "Motivace: Promítne nebo přečte SMS o doplatku 29 Kč za zásilku (zpráva A z pracovního listu). Zeptá se: Kdo už podobnou zprávu dostal? Co byste udělali?"], ["5–13", "Výklad: jak číst adresu: Na tabuli rozebere adresu https://login.seznam.cz.secure-prihlaseni.net/ucet na protokol, subdoménu, doménu a cestu. Zavede pravidlo prvního lomítka a ukáže záměnu znaků (paypa1 místo paypal)."], ["13–23", "Procvičení ve dvojicích: Pošle žáky na online cvičení Podvodné odkazy. Obchází třídu a ptá se, podle čeho dvojice rozhodla."], ["23–28", "Varovné znaky: Společně se třídou sestaví na tabuli seznam varovných znaků podle toho, co žáci ve cvičení viděli. Doplní, co chybí."], ["28–38", "Detektivové: Rozdělí třídu do skupin po 3–4. Hlídá čas a po 6 minutách vyvolá skupiny k prezentaci."], ["38–42", "Co když už jsem klikl: Projde se třídou postup, co dělat po kliknutí nebo zadání údajů. Zdůrazní, že se za to nikdo nemusí stydět."], ["42–45", "Reflexe: Zadá výstupní lístek. Lístky vybere a podle nich začne příští hodinu."]]},
+ {t:"Heslo, které nikdo neuhodne",d:"Délka hesla, slovníkové útoky, heslová fráze, správce hesel a dvoufázové ověření.",st:["zs2","ss"],c:3,o:["I-9-4-05","I-9-1-02"],ex:"heslo",ok:1,files:"heslo-ktere-nikdo-neuhodne",ph:[["0", "5", "Motivace", "Napíše na tabuli nejčastější hesla na světě (123456, password, 123456789, qwerty, heslo). Zeptá se: Proč je lidé používají? Kdo má stejné heslo na víc účtech? (Nikdo nesdílí své heslo.)", "Hlasují zvednutím ruky a hledají důvody: pohodlnost, zapomnětlivost.", "tabule"], ["5", "13", "Jak útočník hádá", "Vysvětlí hrubou sílu a slovníkový útok. Na tabuli spočítá první dva řádky úlohy 1: PIN má 10⁴ kombinací, 8 malých písmen 26⁸. Zdůrazní vzorec kombinace = znaky na výběr ^ délka.", "Zapisují vzorec do rámečku v pracovním listu a s kalkulačkou dopočítají zbytek úlohy 1.", "tabule, kalkulačka, pracovní list"], ["13", "21", "Tester ve dvojicích", "Pošle dvojice na tester hesla. Připomene: zkoušíme jen vymyšlená hesla, nikdy svá skutečná.", "Zkoušejí různá vymyšlená hesla a do úlohy 2 zapíšou čtyři z nich, čas a co je oslabuje.", "telefony, pracovní list"], ["21", "29", "Heslová fráze", "Ukáže metodu: náhodně vybrat 4–5 slov (kartičky, nebo náhodná stránka v knize, první podstatné jméno). Upozorní, že citát nebo text písničky náhodný není.", "Každý si vylosuje slova, sestaví cvičnou frázi do úlohy 3 a ověří ji v testeru.", "kartičky nebo kniha, telefony"], ["29", "37", "Správce hesel a 2FA", "Ukáže správce hesel vestavěný v prohlížeči nebo telefonu a jak se zapíná dvoufázové ověření (na školním účtu, pokud to škola dovoluje, jinak na snímcích obrazovky).", "Ve dvojicích řeší úlohu 4 (pravda, nebo nepravda) a společně ji zkontrolují.", "projektor, pracovní list"], ["37", "42", "Když heslo unikne", "Projde postup při úniku hesla. Zmíní, že únik e-mailu se dá ověřit na haveibeenpwned.com.", "Doplňují postup a ptají se.", "tabule"], ["42", "45", "Reflexe", "Zadá výstupní lístek. Lístky vybere a podle nich začne příští hodinu.", "Do úlohy 5 napíšou tři věci, které si ještě dnes doma nastaví.", "pracovní list"]],p:[["0–5", "Motivace: Napíše na tabuli nejčastější hesla na světě (123456, password, 123456789, qwerty, heslo). Zeptá se: Proč je lidé používají? Kdo má stejné heslo na víc účtech? (Nikdo nesdílí své heslo.)"], ["5–13", "Jak útočník hádá: Vysvětlí hrubou sílu a slovníkový útok. Na tabuli spočítá první dva řádky úlohy 1: PIN má 10⁴ kombinací, 8 malých písmen 26⁸. Zdůrazní vzorec kombinace = znaky na výběr ^ délka."], ["13–21", "Tester ve dvojicích: Pošle dvojice na tester hesla. Připomene: zkoušíme jen vymyšlená hesla, nikdy svá skutečná."], ["21–29", "Heslová fráze: Ukáže metodu: náhodně vybrat 4–5 slov (kartičky, nebo náhodná stránka v knize, první podstatné jméno). Upozorní, že citát nebo text písničky náhodný není."], ["29–37", "Správce hesel a 2FA: Ukáže správce hesel vestavěný v prohlížeči nebo telefonu a jak se zapíná dvoufázové ověření (na školním účtu, pokud to škola dovoluje, jinak na snímcích obrazovky)."], ["37–42", "Když heslo unikne: Projde postup při úniku hesla. Zmíní, že únik e-mailu se dá ověřit na haveibeenpwned.com."], ["42–45", "Reflexe: Zadá výstupní lístek. Lístky vybere a podle nich začne příští hodinu."]]},
+ {t:"Jak počítač ukládá čísla",d:"Dvojková soustava, bity a bajty na praktických příkladech: živé bity, barvy RGB, IP adresa.",st:["zs2","ss"],c:0,o:["I-9-1-02","I-9-4-01"],ex:"binar",ok:1,files:"jak-pocitac-uklada-cisla",ph:[["0", "5", "Motivace: vypínač", "Ukáže vypínač (nebo lampičku). Zeptá se: Kolik různých stavů umí jeden vypínač? A dva vedle sebe? A tři? Výsledky píše na tabuli.", "Odhadují a zjistí, že každý další vypínač počet stavů zdvojnásobí: 2, 4, 8.", "vypínač nebo lampička, tabule"], ["5", "14", "Živé bity", "Postaví 8 dobrovolníků s kartičkami 128 až 1 vedle sebe. Kdo stojí, je 1, kdo sedí, je 0. Postupně zadá čísla 5, 13, 100 a 255.", "Třída radí, kdo má vstát. Výsledky si zapisují do úlohy 1.", "kartičky, pracovní list"], ["14", "20", "Postup převodu", "Vysvětlí oba směry: do dvojkové od největší hodnoty, která se vejde, a zpět sečtením hodnot jedniček. Ukáže převod čísla 42 krok za krokem.", "Zapisují postup do rámečku v pracovním listu.", "tabule, pracovní list"], ["20", "30", "Procvičení", "Pošle dvojice na online cvičení Binární čísla. Obchází třídu a nechává žáky nahlas popsat postup.", "Ve dvojicích složí online aspoň 5 čísel, pak řeší úlohu 2 (převod zpět).", "telefony, pracovní list"], ["30", "37", "Kolik se vejde", "Ukáže pravidlo 2ⁿ: n bitů má 2ⁿ hodnot. Vysvětlí, proč bajt končí číslem 255 a proč má barva 256 odstínů na kanál.", "Doplňují tabulku v úloze 3 a s učitelem ji kontrolují.", "tabule, pracovní list"], ["37", "42", "Kde to potkáš", "Ukáže tři příklady: IP adresu 192.168.1.1 (4 bajty), barvu v RGB a velikost fotky v MB. Zadá úlohu 4.", "Řeší úlohu 4 (pravda, nebo nepravda) a společně ji kontrolují.", "projektor, pracovní list"], ["42", "45", "Reflexe", "Zadá výstupní lístek. Lístky vybere a podle nich začne příští hodinu.", "Do úlohy 5 zapíšou své oblíbené číslo dvojkově a jednu věc, kde se potkají s bajty.", "pracovní list"]],p:[["0–5", "Motivace: vypínač: Ukáže vypínač (nebo lampičku). Zeptá se: Kolik různých stavů umí jeden vypínač? A dva vedle sebe? A tři? Výsledky píše na tabuli."], ["5–14", "Živé bity: Postaví 8 dobrovolníků s kartičkami 128 až 1 vedle sebe. Kdo stojí, je 1, kdo sedí, je 0. Postupně zadá čísla 5, 13, 100 a 255."], ["14–20", "Postup převodu: Vysvětlí oba směry: do dvojkové od největší hodnoty, která se vejde, a zpět sečtením hodnot jedniček. Ukáže převod čísla 42 krok za krokem."], ["20–30", "Procvičení: Pošle dvojice na online cvičení Binární čísla. Obchází třídu a nechává žáky nahlas popsat postup."], ["30–37", "Kolik se vejde: Ukáže pravidlo 2ⁿ: n bitů má 2ⁿ hodnot. Vysvětlí, proč bajt končí číslem 255 a proč má barva 256 odstínů na kanál."], ["37–42", "Kde to potkáš: Ukáže tři příklady: IP adresu 192.168.1.1 (4 bajty), barvu v RGB a velikost fotky v MB. Zadá úlohu 4."], ["42–45", "Reflexe: Zadá výstupní lístek. Lístky vybere a podle nich začne příští hodinu."]]},
+ {t:"Co vypíše program?",d:"Čtení cizího kódu v Pythonu, trasování proměnných a hledání chyb.",st:["ss"],c:1,o:["I-9-2-01","I-9-2-06"],ex:"python",ok:1,files:"co-vypise-program",ph:[["0", "5", "Hádanka", "Napíše na tabuli čtyři řádky: x = 2, x = x * 3, x = x + 1, print(x). Nechá třídu tipnout výsledek a teprve pak ho odhalí.", "Tipují a zdůvodňují svůj tip. Zjistí, že program běží shora dolů a proměnná si pamatuje poslední hodnotu.", "tabule"], ["5", "15", "Tabulka trasování", "Ukáže trasování cyklu z úlohy 1 krok za krokem: v každém průchodu zapíše hodnotu i a x do tabulky.", "Spolu s učitelem vyplňují úlohu 1 a sledují, kdy cyklus skončí.", "tabule, pracovní list"], ["15", "24", "Online cvičení", "Pošle dvojice na cvičení Co vypíše Python. Obchází třídu a ptá se, jak dvojice k výsledku došla.", "Ve dvojicích řeší 4 otázky. U každé chyby si přečtou vysvětlení.", "telefony"], ["24", "31", "Chytáky", "Projde chytáky, na kterých třída chybovala: range končí před n, indexy od 0, \"5\" * 2 je \"55\", // a %. Zadá úlohu 2.", "Samostatně řeší úlohu 2 a kontrolují ji ve dvojici.", "tabule, pracovní list"], ["31", "40", "Najdi chybu", "Zadá úlohu 3: tři programy, které dělají něco jiného, než mají. Po 6 minutách vyvolá dvojice s řešením.", "Ve dvojicích hledají chybu, zapíšou řádek a opravu. Kdo má počítač, opravu ověří spuštěním.", "pracovní list, volitelně počítač"], ["40", "43", "Pravda, nebo nepravda", "Rychle projde úlohu 4 se třídou hlasováním palcem nahoru nebo dolů.", "Hlasují a zdůvodňují odpovědi.", "pracovní list"], ["43", "45", "Reflexe", "Zadá výstupní lístek a vybere ho.", "Do úlohy 5 napíšou chyták, na který si příště dají pozor.", "pracovní list"]],p:[["0–5", "Hádanka: Napíše na tabuli čtyři řádky: x = 2, x = x * 3, x = x + 1, print(x). Nechá třídu tipnout výsledek a teprve pak ho odhalí."], ["5–15", "Tabulka trasování: Ukáže trasování cyklu z úlohy 1 krok za krokem: v každém průchodu zapíše hodnotu i a x do tabulky."], ["15–24", "Online cvičení: Pošle dvojice na cvičení Co vypíše Python. Obchází třídu a ptá se, jak dvojice k výsledku došla."], ["24–31", "Chytáky: Projde chytáky, na kterých třída chybovala: range končí před n, indexy od 0, \"5\" * 2 je \"55\", // a %. Zadá úlohu 2."], ["31–40", "Najdi chybu: Zadá úlohu 3: tři programy, které dělají něco jiného, než mají. Po 6 minutách vyvolá dvojice s řešením."], ["40–43", "Pravda, nebo nepravda: Rychle projde úlohu 4 se třídou hlasováním palcem nahoru nebo dolů."], ["43–45", "Reflexe: Zadá výstupní lístek a vybere ho."]]},
+ {t:"AI jako pomocník, ne podvodník",d:"Jak chatboti fungují, dobrý prompt, ověřování odpovědí, soukromí a férové použití AI.",st:["zs2","ss"],c:2,o:["I-9-3-01","I-9-1-01"],ex:"ai",ok:1,files:"ai-jako-pomocnik",ph:[["0", "7", "Najdi chybu", "Promítne předem připravenou odpověď chatbota (třeba krátký životopis známé osobnosti), ve které je jeden nenápadně špatný údaj. Zeptá se: Kdo chybu najde první?", "Čtou a hledají chybu. Diskutují, proč se dá tak snadno přehlédnout.", "projektor"], ["7", "15", "Jak AI píše", "Hraje se třídou „doplň další slovo“: řekne začátek věty a žáci doplňují nejpravděpodobnější slovo. Vysvětlí, že chatbot dělá totéž, jen s obrovským množstvím textu, a proto zní jistě, i když si vymýšlí.", "Doplňují slova a sami formulují, proč AI nemusí mít pravdu.", "tabule"], ["15", "22", "Online cvičení", "Pošle dvojice na cvičení Chytře s AI. Obchází a ptá se na zdůvodnění.", "Ve dvojicích řeší 4 otázky a čtou vysvětlení.", "telefony"], ["22", "32", "Dobrý prompt", "Zavede vzorec KDO + CO + KOLIK + JAK. Jeden špatný a jeden vylepšený prompt z úlohy 1 vyzkouší živě a výsledky porovná.", "Ve dvojicích přepisují špatné prompty v úloze 1.", "projektor, pracovní list"], ["32", "38", "Ověř si to", "Zadá úlohu 2: tři tvrzení „od AI“. Připomene, že zdroj musí být jiný než chatbot.", "Ověřují tvrzení v učebnici, encyklopedii nebo vyhledávači a zapíšou zdroj.", "učebnice, telefony, pracovní list"], ["38", "42", "Pravidla férovosti", "Projde úlohu 3 a se třídou se dohodne na třech pravidlech používání AI pro domácí úkoly. Napíše je na tabuli.", "Řeší úlohu 3 a navrhují pravidla.", "tabule, pracovní list"], ["42", "45", "Reflexe", "Zadá výstupní lístek a vybere ho.", "Do úlohy 4 napíšou pravidlo pro třídu a jednu věc, kterou do chatbota nikdy nenapíšou.", "pracovní list"]],p:[["0–7", "Najdi chybu: Promítne předem připravenou odpověď chatbota (třeba krátký životopis známé osobnosti), ve které je jeden nenápadně špatný údaj. Zeptá se: Kdo chybu najde první?"], ["7–15", "Jak AI píše: Hraje se třídou „doplň další slovo“: řekne začátek věty a žáci doplňují nejpravděpodobnější slovo. Vysvětlí, že chatbot dělá totéž, jen s obrovským množstvím textu, a proto zní jistě, i když si vymýšlí."], ["15–22", "Online cvičení: Pošle dvojice na cvičení Chytře s AI. Obchází a ptá se na zdůvodnění."], ["22–32", "Dobrý prompt: Zavede vzorec KDO + CO + KOLIK + JAK. Jeden špatný a jeden vylepšený prompt z úlohy 1 vyzkouší živě a výsledky porovná."], ["32–38", "Ověř si to: Zadá úlohu 2: tři tvrzení „od AI“. Připomene, že zdroj musí být jiný než chatbot."], ["38–42", "Pravidla férovosti: Projde úlohu 3 a se třídou se dohodne na třech pravidlech používání AI pro domácí úkoly. Napíše je na tabuli."], ["42–45", "Reflexe: Zadá výstupní lístek a vybere ho."]]},
+ {t:"Rozděl a panuj",d:"Rozklad každodenního problému na kroky, víc variant řešení.",st:["zs2"],c:1,o:["I-9-2-02","I-9-2-03"],ok:0},
+ {t:"Mapa metra jako graf",d:"Modelování trasy grafem, hledání nejkratší cesty a chyby v modelu.",st:["zs2","ss"],c:0,o:["I-9-1-03","I-9-1-04"],ok:0},
+ {t:"Evidence třídní knihovny",d:"Návrh tabulky, filtrování, řazení a pravidla pro záznamy.",st:["zs2"],c:2,o:["I-9-3-02","I-9-3-03","I-9-3-04"],ok:0},
+ {t:"Proč doma seká Wi-Fi",d:"Typy připojení, router, rušení a jednoduchá diagnostika.",st:["zs2","ss"],c:3,o:["I-9-4-03","I-9-4-04"],ok:0},
+ {t:"Robot v mřížce",d:"Žáci píšou šipkami postup pro robota a testují ho na spolužákovi.",st:["zs1"],c:1,o:["I-5-2-01","I-5-2-02"],ok:0},
+ {t:"Bezpečně s tabletem",d:"Pravidla pro práci se zařízeními a co dělat, když se něco pokazí.",st:["zs1"],c:3,o:["I-5-4-02","I-5-4-03"],ok:0}
+];
+let fs="all",fc="all",sel=0;
+$("#fSt").insertAdjacentHTML("beforeend",[["all","Vše"],...ST].map(([k,n])=>`<button class="chip" data-s="${k}">${n}</button>`).join(""));
+$("#fCel").insertAdjacentHTML("beforeend",[["all","Vše"],...CEL.map((n,i)=>[String(i),n])].map(([k,n])=>`<button class="chip" data-c="${k}">${esc(n)}</button>`).join(""));
+const vis=()=>L.map((l,i)=>[l,i]).filter(([l])=>(fs==="all"||l.st.includes(fs))&&(fc==="all"||l.c===+fc));
+const stName=k=>ST.find(x=>x[0]===k)[1];
+function render(){
+ for(const b of document.querySelectorAll("#fSt .chip"))b.setAttribute("aria-pressed",b.dataset.s===fs);
+ for(const b of document.querySelectorAll("#fCel .chip"))b.setAttribute("aria-pressed",b.dataset.c===fc);
+ const v=vis();
+ if(!v.some(([,i])=>i===sel))sel=v.length?v[0][1]:-1;
+ $("#list").innerHTML=v.length?v.map(([l,i])=>`<button class="li" role="option" data-i="${i}" aria-selected="${i===sel}"><span class="row" style="gap:8px;justify-content:space-between"><b>${esc(l.t)}</b><span class="st ${l.ok?"ok":"wip"}">${l.ok?"Hotová příprava":"Připravujeme"}</span></span><small>${l.st.map(stName).join(", ")} · ${CEL[l.c]}</small><span class="codes">${l.o.map(o=>`<span class="code">${o}</span>`).join("")}</span></button>`).join(""):`<p class="empty">Pro tuto kombinaci zatím hodinu nemáme. Zkuste jiný celek nebo nám napište, co byste potřebovali.</p>`;
+ anim($("#list"));detail();
+}
+
+const DOC=(lab)=>`<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><path d="M26 2v10h10" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><rect x="0" y="27" width="30" height="13" rx="3" fill="var(--ink)"/><text x="15" y="36.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="var(--bg)">${lab}</text><path d="M10 16h12M10 21h16" stroke="var(--p)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const PRN=`<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="10" y="6" width="20" height="12" rx="1.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><rect x="3" y="17" width="34" height="18" rx="4" fill="var(--ink)"/><circle cx="31" cy="23" r="2" fill="var(--p)"/><rect x="10" y="28" width="20" height="15" rx="1.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><path d="M14 33h12M14 38h8" stroke="var(--p)" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const MATS=[["pdf","PDF","Příprava pro učitele","Průběh, cíle, RVP a klíč · 5 stran","",DOC("PDF")],["pracovni-list.pdf","PDF","Pracovní list","Pro žáky, k tisku · 2 strany","",DOC("PDF")],["docx","DOCX","Upravit ve Wordu","Celá příprava k úpravám","",DOC("DOC")],["xlsx","XLSX","Hodnocení třídy","Excel: body, průměry, klíč","",DOC("XLS")]];
+const matBtn=()=>`<button class="matbtn" data-pan="mat" aria-expanded="false" aria-controls="pan-mat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="arr" d="M12 10v6m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Materiály<span class="cnt">${MATS.length}</span></button>`;
+const matPanel=f=>`<div class="matp"><div class="matg">${MATS.map(([ext,typ,n,x,_,ic],i)=>`<a class="mat" style="--i:${i}" href="materialy/${f}${ext.includes(".")?"-"+ext:"."+ext}" download><span class="mic">${ic}</span><span class="mtx"><b>${n}</b><small>${x}</small></span><span class="mdl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`).join("")}<a class="mat print" style="--i:${MATS.length}" href="materialy/${f}-pracovni-list.pdf" target="_blank" rel="noopener"><span class="mic">${PRN}</span><span class="mtx"><b>Vytisknout pracovní list</b><small>Otevře PDF, tisk z prohlížeče</small></span><span class="mdl" aria-hidden="true">↗</span></a></div><p class="note">Černobílé, šetří toner. Klíč řešení je na poslední straně přípravy.</p></div>`;
+function togglePan(k,open){
+ for(const b of document.querySelectorAll("#det [data-pan]")){
+  const me=b.dataset.pan===k,o=me&&(open??b.getAttribute("aria-expanded")!=="true");
+  b.setAttribute("aria-expanded",o);const c=$("#pan-"+b.dataset.pan);if(c)c.classList.toggle("open",o);
+ }
+}
+addEventListener("keydown",e=>{if(e.key==="Escape")togglePan("",false)});
+function anim(el){el.classList.remove("in");void el.offsetWidth;el.classList.add("in")}
+function phases(l){return l.ph||l.p.map(([m,x],i)=>{const [a,b]=m.split("–");return [a,b,"Fáze "+(i+1),x,"",""]})}
+function stepper(l){
+ const P=phases(l),T=+P[P.length-1][1];
+ return `<div class="tl" role="tablist" aria-label="Fáze hodiny">${P.map(([a,b,n],i)=>`<button class="seg" role="tab" data-ph="${i}" aria-selected="${i===0}" style="--g:${(1+3.8*0.55**i).toFixed(3)}" title="${esc(n)}"><span class="sn">${i+1}</span><span class="nm">${esc(n)}</span></button>`).join("")}</div><div class="ruler" aria-hidden="true">${P.map(([a,b])=>`<i style="left:${a/T*100}%;width:${(b-a)/T*100}%"></i>`).join("")}<b class="hl" id="hl" style="left:0;width:${P[0][1]/T*100}%"></b></div><div class="tlax mono"><span>0</span><span id="hlt">${P[0][0]}–${P[0][1]} min</span><span>${T} min</span></div><div class="phc" id="phc">${phCard(l,0)}</div>`;
+}
+function phCard(l,i){
+ const P=phases(l),[a,b,n,t,st,tl]=P[i];
+ return `<div class="phh"><span class="phn">${i+1}</span><div><b>${esc(n)}</b><small class="mono">${a}–${b} min · ${b-a} min</small></div><div class="phnav"><button class="pnb" data-step="-1" aria-label="Předchozí fáze" ${i===0?"disabled":""}>‹</button><button class="pnb" data-step="1" aria-label="Další fáze" ${i===P.length-1?"disabled":""}>›</button></div></div><div class="phb"><div><small>Učitel</small><p>${esc(t)}</p></div>${st?`<div><small>Žáci</small><p>${esc(st)}</p></div>`:""}</div>${tl?`<p class="note">Pomůcky: ${esc(tl)}</p>`:""}`;
+}
+let curPh=0;
+function detail(){
+ const l=L[sel];anim($("#det"));curPh=0;
+ if(!l){$("#det").innerHTML=`<p class="empty">Vyberte hodinu ze seznamu.</p>`;return}
+ const link=l.ex==="heslo"?"index.html#top":`cviceni.html#${l.ex}`;
+ $("#det").innerHTML=`<div class="dhead"><h3>${esc(l.t)}</h3><div class="dbtns">${l.ok?`<button class="matbtn" data-pan="plan" aria-expanded="false" aria-controls="pan-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="hand" d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Průběh<span class="cnt">${phases(l).length}</span></button>`:`<button class="matbtn" disabled title="Připravujeme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="hand" d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Průběh<span class="cnt">–</span></button>`}${l.files?matBtn():matBtn().replace('data-pan="mat" aria-expanded="false" aria-controls="pan-mat"','disabled title="Připravujeme"').replace(/<span class="cnt">\d+<\/span>/,'<span class="cnt">–</span>')}</div></div>
+ ${l.ok?`<div class="col" id="pan-plan"><div><div class="pin">${stepper(l)}</div></div></div>`:""}${l.files?`<div class="col" id="pan-mat"><div><div class="pin">${matPanel(l.files)}</div></div></div>`:""}
+ <p class="dsc">${esc(l.d)}</p><div class="meta"><span class="tag">45 minut</span>${l.st.map(s=>`<span class="tag">${stName(s)}</span>`).join("")}<span class="tag">${CEL[l.c]}</span></div>
+ <div class="blk"><b style="display:block;margin-bottom:8px">Očekávané výstupy RVP ZV</b><ul class="outs">${l.o.map(o=>`<li><span class="code">${o}</span><span>${esc(OUT[o])}</span></li>`).join("")}</ul>${l.st.includes("ss")?`<p class="note" style="margin-top:8px">Na gymnáziu spadá do celku ${CEL[l.c].toLowerCase()} podle RVP G.</p>`:""}</div>
+ ${l.ok?`<div class="row blk"><a class="btn" href="${link}" style="text-decoration:none">Otevřít cvičení</a><button class="btn ghost" id="cpPlan">Kopírovat přípravu</button></div><p class="toast" id="toast"></p>`:`<p class="note blk">Na této hodině pracujeme. Výstupy už víme, teď ladíme cvičení z praxe.</p>`}`;
+}
+$("#fSt").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){fs=b.dataset.s;render()}});
+$("#fCel").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){fc=b.dataset.c;render()}});
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".li");if(!b)return;sel=+b.dataset.i;for(const x of document.querySelectorAll(".li"))x.setAttribute("aria-selected",+x.dataset.i===sel);detail()});
+$("#det").addEventListener("click",async e=>{
+ const pb=e.target.closest("[data-pan]");if(pb){togglePan(pb.dataset.pan);return}
+ const sg=e.target.closest("[data-ph],[data-step]");if(sg){const l=L[sel],n=phases(l).length;curPh=sg.dataset.ph!=null?+sg.dataset.ph:Math.max(0,Math.min(n-1,curPh+ +sg.dataset.step));for(const x of document.querySelectorAll(".seg")){x.setAttribute("aria-selected",+x.dataset.ph===curPh);x.style.setProperty("--g",(1+3.8*0.55**Math.abs(+x.dataset.ph-curPh)).toFixed(3))}{const P=phases(l),T=+P[P.length-1][1],[a,b]=P[curPh];$("#hl").style.left=a/T*100+"%";$("#hl").style.width=(b-a)/T*100+"%";$("#hlt").textContent=`${a}–${b} min`}const c=$("#phc");c.innerHTML=phCard(l,curPh);c.classList.remove("sw");void c.offsetWidth;c.classList.add("sw");return}
+ if(e.target.id!=="cpPlan")return;
+ const l=L[sel];
+ const txt=`${l.t} (45 min)\n${l.d}\n\nOčekávané výstupy RVP ZV:\n${l.o.map(o=>`${o} ${OUT[o]}`).join("\n")}\n\nPrůběh:\n${l.p.map(([m,x])=>`${m} min: ${x}`).join("\n")}\n\nZdroj: informatikajednoduse.cz`;
+ try{await navigator.clipboard.writeText(txt);$("#toast").textContent="Příprava zkopírována do schránky."}catch(err){$("#toast").textContent="Kopírování se nepovedlo, označte text ručně."}
+});
+render();
+
+/* coverage map for 2. stupeň, derived from lessons: donut + accordion per celek */
+const by={};L.forEach(l=>l.o.forEach(o=>(by[o]=by[o]||[]).push(l)));
+const out9=Object.keys(OUT).filter(k=>k.startsWith("I-9"));
+const isDone=o=>by[o]&&by[o].some(l=>l.ok);
+const done=out9.filter(isDone).length,any=out9.filter(o=>by[o]).length,tot=out9.length;
+const R=34,C=2*Math.PI*R;
+$("#cov").innerHTML=`<div class="covh"><svg class="donut" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" class="dbg"/><circle cx="42" cy="42" r="${R}" class="dwip" style="stroke-dasharray:${C*any/tot} ${C}"/><circle cx="42" cy="42" r="${R}" class="dfg" style="--to:${C*(1-done/tot)};stroke-dasharray:${C}"/></svg><div><b class="disp">${done} z ${tot}</b><span>výstupů 2. stupně ZŠ má hotovou hodinu</span><span class="lg"><i class="y"></i>hotovo ${done}<i class="w"></i>připravujeme ${any-done}<i></i>chybí ${tot-any}</span></div></div>`+
+CEL.map((n,ci)=>{const os=out9.filter(o=>o.split("-")[2]==String(ci+1)),d=os.filter(isDone).length;
+ return `<div class="acc"><button class="acch" aria-expanded="false" data-acc="${ci}"><span class="an">${esc(n)}</span><span class="mini"><i style="width:${d/os.length*100}%"></i></span><span class="ac mono">${d}/${os.length}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="accb"><div><ul>${os.map(o=>{const ls=by[o]||[],y=isDone(o);return `<li class="${y?"y":ls.length?"w":""}"><span class="code">${o}</span><span class="ot">${esc(OUT[o])}</span><span class="ol">${ls.length?ls.map(l=>`<button class="lch" data-go="${L.indexOf(l)}">${esc(l.t)}</button>`).join(""):"<span class='note'>zatím nic</span>"}</span></li>`}).join("")}</ul></div></div></div>`}).join("");
+$("#cov").addEventListener("click",e=>{
+ const h=e.target.closest(".acch");
+ if(h){const open=h.getAttribute("aria-expanded")!=="true";for(const x of document.querySelectorAll("#cov .acch")){const me=x===h&&open;x.setAttribute("aria-expanded",me);x.parentElement.classList.toggle("open",me)}return}
+ const g=e.target.closest(".lch");if(g){sel=+g.dataset.go;fs="all";fc="all";render();document.querySelector(".finder").scrollIntoView({behavior:"smooth",block:"start"})}
+});
+$("#facts").addEventListener("click",e=>{const h=e.target.closest(".acch");if(!h)return;const o=h.getAttribute("aria-expanded")!=="true";h.setAttribute("aria-expanded",o);h.parentElement.classList.toggle("open",o)});
+const dIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){$("#cov").classList.add("seen");dIO.disconnect()}},{threshold:.3});dIO.observe($("#cov"));
+
+/* odkaz na konkrétní hodinu: ucitele.html#h-<slug> */
+{const slug=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const go=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith("h-"))return;const i=L.findIndex(l=>slug(l.t)===h.slice(2));if(i<0)return;fs="all";fc="all";sel=i;render();const f=document.querySelector(".finder");f&&f.scrollIntoView({block:"start"})};
+ go();addEventListener("hashchange",go);}
+/* podnavigace: jezdící pilulka */
+{const pill=()=>{const a=document.querySelector(".subnav [aria-current=page]"),p=document.querySelector(".subnav .pill");if(a&&p){p.style.left=a.offsetLeft+"px";p.style.width=a.offsetWidth+"px"}};
+ pill();addEventListener("resize",pill);
+ document.querySelector(".subnav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||a.getAttribute("aria-current"))return;const p=document.querySelector(".subnav .pill");p.style.left=a.offsetLeft+"px";p.style.width=a.offsetWidth+"px"});}
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

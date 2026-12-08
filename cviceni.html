@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="cs" data-brand="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cvičení · Informatika jednoduše</title>
+<meta name="claude:search" content="Stránka s interaktivními cvičeními webu Informatika jednoduše: podvodné odkazy, binární čísla, čtení kódu v Pythonu a práce s AI. Má vyhledávání ve stylu terminálu napříč cvičeními, tipy a otázkami. Žák odpovídá na otázky, hned vidí vysvětlení a sbírá XP body. Zelený vzhled ve stylu výukové aplikace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>.nav nav a[aria-current=page]{color:var(--pt);box-shadow:inset 0 -3px 0 var(--p)}
+.exhero{padding-bottom:clamp(20px,3vw,32px)}
+.exhero .lead{margin-top:12px}
+.exwrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start}
+.tabs{flex-direction:column;flex-wrap:nowrap;position:sticky;top:90px}
+.tabs button{border-radius:14px;text-align:left;display:grid;gap:2px;padding:12px 16px}
+.tabs button small{font-weight:500;font-size:13px;opacity:.75}
+.player{max-width:none}
+@media(max-width:800px){.exwrap{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;flex-wrap:wrap;position:static}}
+.player.in{animation:pin .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro{display:grid;gap:16px}
+.intro h2{font-size:clamp(28px,4vw,40px)}
+.kick{font-weight:700;color:var(--pt)}
+.lead2{font-size:18px;max-width:62ch}
+.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tips li{background:var(--soft);border-radius:14px;padding:14px 16px;display:grid;gap:4px;font-size:15px}
+.tips b{font-size:16px}
+.note{font-size:14px;color:var(--mute)}
+.anat{background:var(--soft);border-radius:14px;padding:16px;overflow-x:auto}
+.anat-url,.anat-lab{display:flex;white-space:nowrap}
+.anat-url{font-size:clamp(14px,2.2vw,19px)}
+.anat-url span{padding:6px 2px;border-bottom:4px solid}
+.anat-lab span{font-size:13px;padding-top:6px;color:var(--mute);white-space:normal;line-height:1.25}
+.anat .p1{border-color:var(--line)}.anat .p2{border-color:var(--bad)}.anat .p3{border-color:var(--ok);font-weight:700}.anat .p4{border-color:var(--line)}
+.anat-lab .p3{color:var(--ok);font-weight:700}
+.bdemo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:center;max-width:520px}
+.bdemo div{border:2px solid var(--line);border-radius:10px;text-align:center;padding:6px 0}
+.bdemo div.on{background:var(--p);border-color:var(--p);color:#fff}
+.bdemo b{font-size:20px;display:block}.bdemo small{font-size:13px;opacity:.8}
+.bdemo p{grid-column:1/-1;margin:4px 0 0;font-weight:500}
+pre.mini{font-size:15px}.cm{color:#8fd3a7}
+.chat{display:grid;gap:8px;max-width:560px}
+.chat p{margin:0;border-radius:14px;padding:10px 14px;font-size:15px;max-width:85%}
+.chat .me{background:var(--p);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.chat .bot{background:var(--soft);border-bottom-left-radius:4px}
+@media(prefers-reduced-motion:reduce){.player.in{animation:none}}
+/* answer feedback motion */
+.opts button{transition:border-color .25s,background-color .25s,opacity .3s,transform .15s}
+.opts button:active:not(:disabled){transform:scale(.97)}
+.opts button.ok{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.opts button.no{animation:shake .4s ease}
+.opts button.dim{opacity:.45}
+.opts button.ok::after{content:" ✓";color:var(--ok);font-weight:700}
+.opts button.no::after{content:" ✗";color:var(--bad);font-weight:700}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+#fb .why{animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+#fb .row,#bfb .row{animation:fbin .4s .12s cubic-bezier(.2,.8,.2,1) both}
+#bfb .why{animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.prog i{transition:background-color .4s}
+.prog i.d,.prog i.x{animation:seg .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes seg{0%{transform:scaleY(1)}50%{transform:scaleY(1.8)}100%{transform:scaleY(1)}}
+.url mark{animation:mk .5s ease both}
+@keyframes mk{from{background:transparent}}
+.bits button{transition:background-color .2s,border-color .2s,color .2s,transform .15s}
+.bits button:active{transform:scale(.94)}
+.bump{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.sum{transition:color .3s}.sum.hit{color:var(--ok)}
+.xp{position:relative}
+.xpfly{position:absolute;right:8px;top:-4px;font-weight:700;color:var(--pt);pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){.opts button,.prog i,.url mark,.bump,#fb .why,#fb .row,#bfb .why,#bfb .row,.xpfly{animation:none!important;transition:none}}
+
+/* search */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.srch{position:relative;margin-top:24px;max-width:760px;z-index:5}
+.sbox{position:relative;display:flex;align-items:center;gap:12px;background:#121212;border-radius:16px;padding:0 14px 0 18px;box-shadow:0 8px 0 color-mix(in srgb,var(--p) 65%,black);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.sbox:focus-within{transform:translateY(-2px);box-shadow:0 10px 0 color-mix(in srgb,var(--p) 65%,black),0 0 0 3px var(--a)}
+.prompt{color:#2fd16f;font-size:20px;font-weight:700;flex:none}
+.sbox:focus-within .prompt{animation:blink 1s steps(1) infinite}
+#q{flex:1;background:transparent;border:0;color:#f1f1ef;font:500 18px "JetBrains Mono",monospace;padding:18px 0;outline:none;min-width:0}
+#q::placeholder{color:#8a9096}
+#q::-webkit-search-cancel-button{filter:invert(1)}
+kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1px 8px;font-size:14px}
+.sbox:focus-within kbd{opacity:0}
+.scan{position:absolute;left:0;bottom:0;height:3px;width:30%;background:linear-gradient(90deg,transparent,#2fd16f,var(--a),transparent);opacity:0;pointer-events:none}
+.sbox.busy .scan{opacity:1;animation:scan .7s ease-in-out infinite}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.sres{position:absolute;left:0;right:0;top:calc(100% + 14px);background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 18px 50px rgb(0 0 0/.25);max-height:min(60vh,520px);overflow:auto;padding:8px;transform-origin:top center;animation:drop .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.sres h4{margin:10px 12px 4px;font-size:13px;color:var(--mute);font-weight:700}
+.hit{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:12px;text-decoration:none;color:inherit;cursor:pointer;animation:hitin .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes hitin{from{opacity:0;transform:translateX(-10px)}}
+.hit[aria-selected=true],.hit:hover{background:var(--ptint)}
+.hit .ic{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;color:var(--pt)}
+.hit[aria-selected=true] .ic{background:var(--p);color:#fff}
+.hit b{display:block}
+.hit span{font-size:14px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit mark{background:color-mix(in srgb,var(--a) 70%,transparent);color:inherit;border-radius:3px;padding:0 1px;animation:mk .5s ease both}
+.snone{padding:18px 14px;display:grid;gap:10px}
+.snone .chips{display:flex;gap:6px;flex-wrap:wrap}
+.snone button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:500;min-height:40px}
+.sfoot{display:flex;gap:14px;flex-wrap:wrap;padding:8px 12px 4px;border-top:1px solid var(--line);margin-top:6px;font-size:13px;color:var(--mute)}
+.flash{animation:flash 1.2s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--a)}30%{box-shadow:0 0 0 6px var(--a)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.sbox.busy .scan,.sres,.hit,.hit mark,.flash,.sbox:focus-within .prompt{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="index.html" aria-label="Informatika jednoduše, domů">
+   <svg viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#121212"/>
+    <g class="m-a"><path d="M9 13l7 7-7 7" fill="none" stroke="#2fd16f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="25" width="12" height="3.6" rx="1.8" fill="var(--a)"/></g>
+   </svg>
+   <b>informatika<br><span>jednoduše</span></b>
+  </a>
+  <nav aria-label="Hlavní">
+   <a href="index.html#temata">Témata</a><a href="cviceni.html" aria-current="page">Cvičení</a><a href="ucitele.html">Pro učitele</a><a href="index.html#o-webu">O webu</a>
+  </nav>
+  <span class="xp" id="xp" title="Body za správné odpovědi v tomto prohlížeči">0 XP</span>
+ </div>
+</header>
+
+<main id="top">
+<section class="band hero exhero">
+ <div class="wrap">
+  <h1>Cvičení</h1>
+  <p class="lead">Vyber si cvičení vlevo. Po každé odpovědi hned uvidíš, proč je správná, a za každou dobrou odpověď dostaneš 10 XP.</p>
+  <div class="srch" id="srch">
+   <label for="q" class="sr">Hledat ve cvičeních</label>
+   <div class="sbox" id="sbox">
+    <span class="prompt mono" aria-hidden="true">&gt;_</span>
+    <input id="q" type="search" placeholder="Hledej: heslo, doména, range, prompt…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">
+    <kbd class="mono" aria-hidden="true">/</kbd>
+    <i class="scan" aria-hidden="true"></i>
+   </div>
+   <div class="sres" id="sres" role="listbox" aria-label="Výsledky hledání" hidden></div>
+  </div>
+ </div>
+</section>
+<section class="band ex" id="cviceni">
+ <div class="wrap exwrap">
+  <div class="tabs" role="tablist" id="tabs" aria-label="Cvičení"></div>
+  <div class="player" id="player"></div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="kontakt">
+ <div class="wrap">
+  <div class="cta" style="grid-column:1/-1">
+   <h2 style="color:var(--bg);max-width:20ch">Hotovo? Vyzkoušej ještě tester hesel.</h2>
+   <a class="btn" href="index.html#top" style="text-decoration:none">Zkusit sílu svého hesla</a>
+  </div>
+  <div><b class="disp" style="font-size:22px">informatika jednoduše</b><p style="margin-top:8px">Web o informatice pro nadšence, žáky základních a středních škol a jejich učitele. Prakticky, srozumitelně, zdarma.</p></div>
+  <div><b>Obsah</b><p><a href="index.html#temata">Témata</a><br><a href="cviceni.html">Cvičení</a><br><a href="ucitele.html">Pro učitele</a><br><a href="index.html#o-webu">O webu</a></p></div>
+  <div><b>Kontakt</b><p>informatikajednoduse.cz<br>ahoj@informatikajednoduse.cz<br><span style="font-size:13px">(ukázkový kontakt)</span></p></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let xp=store.get("ij-xp",0);
+const showXp=()=>{$("#xp").textContent=xp+" XP"};
+const bump=el=>{el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")};
+const addXp=n=>{xp+=n;store.set("ij-xp",xp);showXp();const x=$("#xp");bump(x);const f=document.createElement("span");f.className="xpfly";f.textContent="+"+n;x.appendChild(f);setTimeout(()=>f.remove(),900)};
+showXp();
+/* exercises */
+const sets={
+ odkazy:{name:"Podvodné odkazy",items:[
+  {q:"Přišla ti SMS: „Váš účet byl zablokován, přihlaste se.“ Kam tenhle odkaz opravdu vede?",url:"https://login.seznam.cz.secure-prihlaseni.net/ucet",dom:"secure-prihlaseni.net",opts:["Na Seznam.cz","Na cizí web"],ok:1,why:"Rozhoduje to, co je těsně před první lomítkem: secure-prihlaseni.net. Všechno vlevo si útočník může napsat, jak chce."},
+  {q:"Sledování balíku. Je odkaz v pořádku?",url:"https://www.ceskaposta.cz/sledovani-zasilek",dom:"ceskaposta.cz",opts:["Ano, je to Česká pošta","Ne, je podvodný"],ok:0,why:"Doména ceskaposta.cz patří České poště. I tak je bezpečnější napsat adresu ručně než klikat na odkaz z SMS."},
+  {q:"„Doplaťte 29 Kč za doručení zásilky.“",url:"https://ceska-posta-doruceni.top/platba?id=8812",dom:"ceska-posta-doruceni.top",opts:["Vypadá to oficiálně","Podvod"],ok:1,why:"Pomlčky, slovo „doručení“ a koncovka .top. Typický podvod s malou platbou, který chce číslo tvé karty."},
+  {q:"Kam vede tento odkaz?",url:"https://paypa1.com/cz/prihlaseni",dom:"paypa1.com",opts:["Na PayPal","Na napodobeninu"],ok:1,why:"Místo malého L je tam číslice 1. Útočníci registrují domény, které vypadají skoro stejně."},
+  {q:"Instagram ti nabízí modrou fajfku zdarma:",url:"https://www.instagram.com.verify-badge.info/form",dom:"verify-badge.info",opts:["Je to Instagram","Je to cizí web"],ok:1,why:"Skutečná doména je verify-badge.info. „instagram.com“ je jen začátek dlouhé adresy, aby tě zmátl."},
+  {q:"Přihlášení ke Google účtu:",url:"https://accounts.google.com/signin",dom:"google.com",opts:["Bezpečné","Podvodné"],ok:0,why:"accounts je subdoména domény google.com. Tohle je skutečná přihlašovací stránka Googlu."}
+ ]},
+ binar:{name:"Binární čísla",binary:true},
+ python:{name:"Co vypíše Python?",items:[
+  {q:"Co program vypíše?",code:"x = 3\nfor i in range(4):\n    x = x + i\nprint(x)",opts:["7","9","10","13"],ok:1,why:"range(4) dává 0, 1, 2, 3. Jejich součet je 6, takže 3 + 6 = 9."},
+  {q:"Co program vypíše?",code:'slova = ["kočka", "pes", "hroch"]\nprint(len(slova[2]))',opts:["3","5","2","Chybu"],ok:1,why:"Indexy začínají od nuly, slova[2] je „hroch“ a to má 5 písmen."},
+  {q:"Co program vypíše?",code:'a = "5"\nb = 2\nprint(a * b)',opts:["10","55","7","Chybu"],ok:1,why:"a je text, ne číslo. Text krát 2 znamená zopakovat ho dvakrát: „55“."},
+  {q:"Co program vypíše?",code:"n = 10\nwhile n > 1:\n    n = n // 2\nprint(n)",opts:["0","1","2","5"],ok:1,why:"// je celočíselné dělení: 10, 5, 2, 1. U jedničky cyklus skončí."}
+ ]},
+ ai:{name:"Chytře s AI",items:[
+  {q:"Potřebuješ se naučit na test z dějepisu. Který prompt dá lepší výsledek?",opts:["„shrň husity“","„Shrň husitské války do 6 bodů pro 1. ročník SŠ, s letopočty a hlavními osobnostmi, a na konci mi polož 3 kontrolní otázky.“"],ok:1,why:"Dobrý prompt říká, pro koho, v jakém rozsahu a v jaké podobě. A nechat se z látky vyzkoušet je lepší než ji jen přečíst."},
+  {q:"Chatbot ti napsal přesné datum a citát slavné osobnosti do referátu. Co uděláš?",opts:["Použiju to, AI to ví","Ověřím to v učebnici nebo encyklopedii"],ok:1,why:"Jazykové modely umí znít jistě, i když si údaj vymyslí. Fakta a citace vždy ověř v jiném zdroji."},
+  {q:"Co do veřejného chatbota nepatří?",opts:["Text básně na rozbor","Rodné číslo a hesla","Otázka na vzorec z fyziky"],ok:1,why:"Co napíšeš, může služba ukládat a používat. Osobní údaje, hesla a cizí soukromé informace tam nevkládej."},
+  {q:"Učitel povolil AI na úkol, ale chce vědět, jak jsi ji použil. Co je férové?",opts:["Napsat, k čemu jsem AI použil","Tvářit se, že je to celé moje"],ok:0,why:"Přiznat použití AI je stejné jako uvést zdroj. Kde AI povolená není, ji nepoužívej."}
+ ]}
+};
+const intro={
+ odkazy:{lead:"Podvodníci posílají SMS a e-maily s odkazy, které vypadají jako banka, pošta nebo sociální síť. Naučíš se přečíst adresu tak, abys poznal(a), kam opravdu vede.",len:"6 otázek, asi 3 minuty",
+  pic:`<div class="anat" aria-label="Rozbor webové adresy"><div class="anat-url mono"><span class="p1">https://</span><span class="p2">login.seznam.cz.</span><span class="p3">secure-prihlaseni.net</span><span class="p4">/ucet</span></div><div class="anat-lab"><span class="p1">protokol</span><span class="p2">cokoliv, klidně lež</span><span class="p3">skutečná doména</span><span class="p4">stránka na webu</span></div></div>`,
+  tips:[["Hledej první lomítko","Skutečná doména je to, co stojí těsně před ním, zprava doleva. Všechno vlevo si útočník napíše, jak chce."],["Pozor na záměny znaků","Číslice 1 místo písmene l, 0 místo o, rn místo m. Na mobilu to skoro nejde poznat."],["Podezřelé koncovky a pomlčky","Adresy jako ceska-posta-doruceni.top nebo .info, které se tváří oficiálně."],["Tlak na čas a malá platba","„Do 24 hodin“, „doplaťte 29 Kč“. Malá částka má jen získat číslo tvé karty."],["Když váháš, neklikej","Napiš adresu služby ručně nebo otevři její oficiální aplikaci."]]},
+ binar:{lead:"Počítač zná jen dva stavy: proud teče, nebo neteče. Z nul a jedniček ale složí jakékoli číslo, písmeno i barvu. Vyzkoušíš si, jak na to.",len:"bez omezení, každé číslo +10 XP",
+  pic:`<div class="bdemo" aria-label="Příklad: 13 je 00001101">${[128,64,32,16,8,4,2,1].map(n=>`<div class="${[8,4,1].includes(n)?"on":""}"><b class="mono">${[8,4,1].includes(n)?1:0}</b><small>${n}</small></div>`).join("")}<p>8 + 4 + 1 = <b>13</b></p></div>`,
+  tips:[["Každý bit má svou hodnotu","Zprava 1, 2, 4, 8 a dál vždy dvakrát víc. Osm bitů je jeden bajt."],["Sčítej rozsvícené","Číslo je součet hodnot bitů, které jsou na 1."],["Začni od největšího","Najdi největší hodnotu, která se do čísla vejde, odečti ji a pokračuj se zbytkem."],["Největší číslo z 8 bitů","Je 255, když svítí všechny. Proto má barva na monitoru 256 odstínů na kanál."]]},
+ python:{lead:"Programátor víc času kód čte než píše. Uvidíš krátké programy v Pythonu a tvým úkolem bude odhadnout, co vypíšou, bez spouštění.",len:"4 otázky, asi 3 minuty",
+  pic:`<pre class="mini"><code>for i in range(3):\n    print(i)\n<span class="cm"># vypíše 0, 1, 2 (ne 3!)</span></code></pre>`,
+  tips:[["range(n) začíná nulou","range(4) dává 0, 1, 2, 3. Čtyři čísla, ale poslední je 3."],["Indexy taky od nuly","První prvek seznamu je seznam[0]."],["Text není číslo","\"5\" v uvozovkách je text. \"5\" * 2 je \"55\", ne 10."],["// dělí beze zbytku","10 // 3 je 3. Zbytek dostaneš pomocí %."],["Trasuj na papír","Zapisuj si hodnotu proměnných po každém kroku cyklu."]]},
+ ai:{lead:"Chatboti umí pomoct s učením, ale taky přesvědčivě lhát. Naučíš se psát dobré prompty a poznat, kdy AI věřit a co jí neříkat.",len:"4 otázky, asi 2 minuty",
+  pic:`<div class="chat"><p class="me">shrň husity</p><p class="bot">Husité byli… <i>(obecné a dlouhé)</i></p><p class="me">Shrň husitské války do 6 bodů pro 1. ročník SŠ, s letopočty.</p><p class="bot">1. 1419 první pražská defenestrace…</p></div>`,
+  tips:[["Řekni kdo, kolik a jak","Pro koho to je, jak dlouhé to má být a v jaké podobě (body, tabulka, otázky)."],["Fakta si ověř","Data, jména a citáty zkontroluj v učebnici nebo encyklopedii. AI si je umí vymyslet."],["Nic osobního","Rodné číslo, hesla, adresy a cizí fotky do chatbota nepatří."],["Buď férový","Kde je AI povolená, přiznej, k čemu jsi ji použil(a)."]]}
+};
+const order=["odkazy","binar","python","ai"];
+let cur=null,st=null;
+const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",python:"Čtení kódu",ai:"Prompty a soukromí"};
+$("#tabs").innerHTML=order.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${sets[k].name}<small>${sub[k]}</small></button>`).join("");
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openEx(b.dataset.k)});
+const P=$("#player");
+function openEx(k,skip){
+ cur=k;store.set("ij-ex",k);if(location.hash!=="#"+k)try{history.replaceState(null,"","#"+k)}catch(e){}
+ for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.k===k);
+ if(intro[k]&&!skip){showIntro(k);return}
+ startEx(k);
+}
+function startEx(k){
+ if(sets[k].binary){newBin();return}
+ st={i:0,res:[]};renderQ();
+}
+function swap(html){
+ P.classList.remove("in");void P.offsetWidth;P.innerHTML=html;P.classList.add("in");
+}
+function showIntro(k){
+ const n=intro[k];
+ swap(`<div class="intro"><p class="kick">Než začneš</p><h2>${esc(sets[k].name)}</h2><p class="lead2">${esc(n.lead)}</p>${n.pic}<ul class="tips">${n.tips.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ul><div class="row"><button class="btn" id="go">Začít cvičení</button><span class="note">${esc(n.len)}</span></div></div>`);
+ $("#go").focus({preventScroll:true});
+}
+function renderQ(){
+ const s=sets[cur],it=s.items[st.i];
+ const prog=`<div class="prog">${s.items.map((_,j)=>`<i class="${st.res[j]===true?"d":st.res[j]===false?"x":""}"></i>`).join("")}</div>`;
+ if(st.i>=s.items.length){
+  const good=st.res.filter(Boolean).length;
+  swap(prog+`<p class="big">${good} z ${s.items.length}</p><p>${good===s.items.length?"Perfektní, tohle máš v malíku.":good>=s.items.length/2?"Dobrá práce. Projdi si vysvětlení u chyb a zkus to znovu.":"Nevadí, od toho cvičení je. Zkus to ještě jednou."}</p><div class="row"><button class="btn" id="again">Znovu</button><button class="btn ghost" id="toIntro">Zpět na úvod</button>${order.filter(k=>k!==cur).slice(0,1).map(k=>`<button class="btn ghost" data-next="${k}">Další: ${sets[k].name}</button>`).join("")}</div>`);
+  return;
+ }
+ let url="";
+ if(it.url){const u=esc(it.url),d=esc(it.dom);url=`<div class="url" id="url">${u}</div>`}
+ swap(prog+`<p class="q">${esc(it.q)}</p>${it.code?`<pre><code>${esc(it.code)}</code></pre>`:""}${url}<div class="opts">${it.opts.map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`);
+}
+function hl(){
+ const it=sets[cur].items[st.i],el=$("#url");if(!el)return;
+ const host=it.url.split("/")[2],at=it.url.indexOf(host)+host.length-it.dom.length;
+ el.innerHTML=esc(it.url.slice(0,at))+"<mark>"+esc(it.dom)+"</mark>"+esc(it.url.slice(at+it.dom.length));
+}
+P.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="go"){startEx(cur);return}
+ if(b.id==="again"){openEx(cur,true);return}
+ if(b.id==="toIntro"){showIntro(cur);return}
+ if(b.dataset.next){openEx(b.dataset.next);return}
+ if(b.id==="nx"){st.i++;renderQ();return}
+ if(b.dataset.o!=null){
+  const it=sets[cur].items[st.i],o=+b.dataset.o,good=o===it.ok;
+  P.querySelector(".opts").classList.add("done");
+  for(const x of P.querySelectorAll(".opts button")){x.disabled=true;if(+x.dataset.o===it.ok)x.classList.add("ok");else if(x!==b)x.classList.add("dim")}
+  if(!good)b.classList.add("no");else addXp(10);
+  st.res[st.i]=good;hl();
+  const pr=P.querySelectorAll(".prog i")[st.i];pr.className=good?"d":"x";
+  $("#fb").innerHTML=`<div class="why"><b>${good?"Správně! +10 XP":"Tentokrát ne."}</b>${esc(it.why)}</div><div class="row" style="margin-top:14px"><button class="btn" id="nx">${st.i+1<sets[cur].items.length?"Pokračovat":"Výsledek"}</button></div>`;
+  $("#nx").focus({preventScroll:true});
+ }
+ if(b.dataset.bit!=null){bin.on[+b.dataset.bit]^=1;drawBin()}
+ if(b.id==="newbin")newBin();
+});
+const bin={t:0,on:[],done:false};
+function newBin(){bin.t=1+Math.floor(Math.random()*255);bin.on=[0,0,0,0,0,0,0,0];bin.done=false;
+ swap(`<p class="q">Rozsviť správné bity, aby vyšlo číslo <span class="mono" style="color:var(--pt)">${bin.t}</span></p><div class="bits" id="bits"></div><div class="row" style="justify-content:space-between"><div><small style="color:var(--mute)">Zatím máš</small><div class="sum" id="sum">0</div></div><button class="btn ghost" id="newbin">Jiné číslo</button></div><div id="bfb"><p class="sample">Každý bit má hodnotu dvakrát větší než ten vpravo od něj. Začni od největšího, který se do čísla vejde.</p></div>`);
+ drawBin()}
+function drawBin(){
+ const v=[128,64,32,16,8,4,2,1];
+ const bb=$("#bits");
+ if(bb.children.length!==8)bb.innerHTML=v.map((n,j)=>`<button data-bit="${j}" aria-label="bit ${n}"><b>0</b><small>${n}</small></button>`).join("");
+ [...bb.children].forEach((el,j)=>{const on=!!bin.on[j];if(el.classList.contains("on")!==on){el.classList.toggle("on",on);bump(el)}el.setAttribute("aria-pressed",on);el.querySelector("b").textContent=bin.on[j]});
+ const s=v.reduce((a,n,j)=>a+(bin.on[j]?n:0),0);
+ const se=$("#sum");if(se.textContent!==String(s)){se.textContent=s;bump(se)}
+ se.classList.toggle("hit",s===bin.t);
+ if(s===bin.t&&!bin.done){bin.done=true;addXp(10);$("#bfb").innerHTML=`<div class="why"><b>Přesně tak! +10 XP</b>${bin.t} ve dvojkové soustavě je <span class="mono">${bin.on.join("")}</span>.</div><div class="row" style="margin-top:14px"><button class="btn" id="newbin">Další číslo</button></div>`}
+}
+const fromHash=()=>{const k=location.hash.slice(1);if(sets[k]&&k!==cur)openEx(k)};
+addEventListener("hashchange",fromHash);
+const h0=location.hash.slice(1);openEx(sets[h0]?h0:store.get("ij-ex","odkazy"));
+/* search */
+{
+const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const idx=[];
+order.forEach(k=>{
+ const S=sets[k];
+ idx.push({k,type:"ex",t:S.name,sub:sub[k]+(intro[k]?" · "+intro[k].lead:""),ic:">_"});
+ if(intro[k])intro[k].tips.forEach(([t,x])=>idx.push({k,type:"tip",t,sub:x,ic:"?"}));
+ (S.items||[]).forEach((it,i)=>idx.push({k,i,type:"q",t:it.q,sub:[it.url,it.code,it.opts.join(" · "),it.why].filter(Boolean).join(" · "),ic:String(i+1)}));
+});
+idx.push({type:"link",href:"index.html#top",t:"Tester síly hesla",sub:"Za jak dlouho by šlo prolomit heslo · délka, slovníkový útok, správce hesel",ic:"**"});
+idx.forEach(r=>{r.nt=norm(r.t);r.ns=norm(r.sub)});
+const Q=$("#q"),R=$("#sres"),B=$("#sbox");
+let hits=[],act=0,timer=0;
+const mark=(txt,terms)=>{
+ const n=norm(txt);let ranges=[];
+ terms.forEach(w=>{let p=0;while((p=n.indexOf(w,p))>-1){ranges.push([p,p+w.length]);p+=w.length}});
+ ranges.sort((a,b)=>a[0]-b[0]);let out="",last=0;
+ for(const [a,b] of ranges){if(a<last)continue;out+=esc(txt.slice(last,a))+"<mark>"+esc(txt.slice(a,b))+"</mark>";last=b}
+ return out+esc(txt.slice(last));
+};
+const snip=(txt,terms)=>{const n=norm(txt),p=Math.min(...terms.map(w=>{const i=n.indexOf(w);return i<0?1e9:i}));if(p===1e9||p<40)return txt;return "…"+txt.slice(p-30)};
+const labels={ex:"Cvičení",tip:"Tipy z úvodu",q:"Otázky",link:"Na webu"};
+function search(){
+ const raw=Q.value.trim(),terms=norm(raw).split(/\s+/).filter(Boolean);
+ if(!terms.length){close();return}
+ hits=idx.map(r=>{let sc=0;for(const w of terms){const a=r.nt.indexOf(w),b=r.ns.indexOf(w);if(a<0&&b<0)return null;sc+=(a>-1?(a===0?6:4):0)+(b>-1?1:0)}if(r.type==="ex")sc+=2;return {r,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,12).map(x=>x.r);
+ act=0;
+ const groups=["ex","link","tip","q"];let n=0,html="";
+ if(!hits.length){html=`<div class="snone"><b>Nic jsem nenašel pro „${esc(raw)}“.</b><span class="note">Zkus třeba:</span><div class="chips">${["heslo","doména","bit","range","prompt"].map(w=>`<button data-w="${w}">${w}</button>`).join("")}</div></div>`}
+ else{hits=groups.flatMap(g=>hits.filter(h=>h.type===g));
+  groups.forEach(g=>{const hs=hits.filter(h=>h.type===g);if(!hs.length)return;html+=`<h4>${labels[g]}</h4>`+hs.map(h=>{const i=n++;return `<div class="hit" role="option" id="h${i}" data-n="${i}" aria-selected="${i===0}" style="--i:${i}"><span class="ic">${esc(h.ic)}</span><div><b>${mark(h.t,terms)}</b><span>${h.k&&h.type!=="ex"?esc(sets[h.k].name)+" · ":""}${mark(snip(h.sub,terms),terms)}</span></div></div>`}).join("")});
+  html+=`<div class="sfoot"><span>↑ ↓ výběr</span><span>Enter otevřít</span><span>Esc zavřít</span></div>`}
+ R.innerHTML=html;R.hidden=false;Q.setAttribute("aria-expanded","true");
+ R.style.animation="none";void R.offsetWidth;R.style.animation="";
+}
+function close(){R.hidden=true;Q.setAttribute("aria-expanded","false");B.classList.remove("busy")}
+function go(h){
+ close();Q.blur();
+ if(h.type==="link"){location.href=h.href;return}
+ if(h.type==="q"){openEx(h.k,true);st={i:h.i,res:[]};renderQ()}
+ else if(h.type==="tip"){openEx(h.k);setTimeout(()=>{const li=[...P.querySelectorAll(".tips li")].find(x=>x.querySelector("b").textContent===h.t);if(li){li.classList.add("flash")}},50)}
+ else openEx(h.k);
+ $("#cviceni").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+const setAct=i=>{act=(i+hits.length)%hits.length;R.querySelectorAll(".hit").forEach(el=>el.setAttribute("aria-selected",+el.dataset.n===act));const el=$("#h"+act);if(el){el.scrollIntoView({block:"nearest"});Q.setAttribute("aria-activedescendant","h"+act)}};
+Q.addEventListener("input",()=>{B.classList.add("busy");clearTimeout(timer);timer=setTimeout(()=>{search();setTimeout(()=>B.classList.remove("busy"),350)},220)});
+Q.addEventListener("focus",()=>{if(Q.value.trim())search()});
+Q.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){close();return}
+ if(R.hidden||!hits.length)return;
+ if(e.key==="ArrowDown"){e.preventDefault();setAct(act+1)}
+ else if(e.key==="ArrowUp"){e.preventDefault();setAct(act-1)}
+ else if(e.key==="Enter"){e.preventDefault();go(hits[act])}
+});
+R.addEventListener("mousedown",e=>e.preventDefault());
+R.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w){Q.value=w.dataset.w;search();Q.focus();return}const h=e.target.closest(".hit");if(h)go(hits[+h.dataset.n])});
+Q.addEventListener("blur",()=>setTimeout(close,120));
+addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();Q.focus()}});
+}
+
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
