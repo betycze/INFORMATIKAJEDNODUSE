@@ -108,6 +108,23 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 .flash{animation:flash 1.2s ease}
 @keyframes flash{0%{box-shadow:0 0 0 0 var(--a)}30%{box-shadow:0 0 0 6px var(--a)}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.sbox.busy .scan,.sres,.hit,.hit mark,.flash,.sbox:focus-within .prompt{animation:none}}
+/* načítací obrazovka */
+.ldr{min-height:340px;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center}
+.ldl{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 24px -10px rgb(0 0 0/.45);animation:ldin .35s cubic-bezier(.3,1.5,.5,1) both}
+.ldchev{stroke-dasharray:1;stroke-dashoffset:1;animation:lddraw .38s .08s cubic-bezier(.4,0,.2,1) forwards,ldnudge .9s .5s ease-in-out infinite}
+.ldcur{animation:blink .7s steps(1) infinite}
+@keyframes ldin{from{opacity:0;transform:scale(.7)}}
+@keyframes lddraw{to{stroke-dashoffset:0}}
+@keyframes ldnudge{50%{transform:translateX(2.5px)}}
+.ldtx{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.ldp{color:var(--pt);font-weight:700}
+.ldty{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--a);animation:ldtype .45s .12s steps(var(--n)) forwards}
+@keyframes ldtype{to{width:calc(var(--n)*1ch)}}
+.ldn{font-size:14px;color:var(--mute)}
+.ldbar{width:180px;height:4px;border-radius:2px;background:var(--soft);overflow:hidden}
+.ldbar i{display:block;height:100%;width:100%;background:var(--p);border-radius:2px;transform-origin:left;animation:ldfill linear forwards}
+@keyframes ldfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.ldl,.ldchev,.ldcur,.ldty,.ldbar i{animation:none!important}.ldchev{stroke-dashoffset:0}.ldty{width:auto;border:0}}
 /* rozděl a panuj: mise */
 .mmap{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:m}
 .mmap li{position:relative}
@@ -363,11 +380,21 @@ const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",rozdel:"Pů
 $("#tabs").innerHTML=order.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${sets[k].name}<small>${sub[k]}</small></button>`).join("");
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openEx(b.dataset.k)});
 const P=$("#player");
-function openEx(k,skip){
+/* načítací obrazovka mezi cvičeními ve stylu loga >_ */
+let ldT=0;
+const LD_MS=matchMedia("(prefers-reduced-motion: reduce)").matches?120:720;
+function loader(k){
+ return `<div class="ldr" role="status" aria-live="polite"><svg class="ldl" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#121212"/><path class="ldchev" d="M9 13l7 7-7 7" fill="none" stroke="#2fd16f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><rect class="ldcur" x="19" y="25" width="12" height="3.6" rx="1.8" fill="var(--a)"/></svg><p class="ldtx mono"><span class="ldp">&gt;_</span> <span class="ldty" style="--n:${("cviceni/"+k).length}">cviceni/${k}</span></p><p class="ldn">Načítám: ${esc(sets[k].name)}</p><div class="ldbar" aria-hidden="true"><i style="animation-duration:${LD_MS}ms"></i></div></div>`;
+}
+function openEx(k,skip,after){
+ const switching=k!==cur;
  cur=k;store.set("ij-ex",k);if(location.hash!=="#"+k)try{history.replaceState(null,"","#"+k)}catch(e){}
  for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.k===k);
- if(intro[k]&&!skip){showIntro(k);return}
- startEx(k);
+ const run=()=>{if(intro[k]&&!skip)showIntro(k);else startEx(k);if(after)after()};
+ const t=++ldT;
+ if(!switching){run();return}
+ swap(loader(k));
+ setTimeout(()=>{if(t===ldT)run()},LD_MS);
 }
 function startEx(k){
  if(sets[k].binary){newBin();return}
@@ -772,8 +799,8 @@ function close(){R.hidden=true;Q.setAttribute("aria-expanded","false");B.classLi
 function go(h){
  close();Q.blur();
  if(h.type==="link"){location.href=h.href;return}
- if(h.type==="q"){openEx(h.k,true);st={i:h.i,res:[]};renderQ()}
- else if(h.type==="tip"){openEx(h.k);setTimeout(()=>{const li=[...P.querySelectorAll(".tips li")].find(x=>x.querySelector("b").textContent===h.t);if(li){li.classList.add("flash")}},50)}
+ if(h.type==="q"){openEx(h.k,true,()=>{st={i:h.i,res:[]};renderQ()})}
+ else if(h.type==="tip"){openEx(h.k,false,()=>setTimeout(()=>{const li=[...P.querySelectorAll(".tips li")].find(x=>x.querySelector("b").textContent===h.t);if(li){li.classList.add("flash")}},50))}
  else openEx(h.k);
  $("#cviceni").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
