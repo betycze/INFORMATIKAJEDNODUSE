@@ -502,9 +502,19 @@ function startEx(k){
  st={i:0,res:[]};renderQ();
 }
 function swap(html){
+ const h0=P.offsetHeight,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ clearTimeout(swT);P.style.transition="";P.style.height="";
  P.classList.remove("in");void P.offsetWidth;P.innerHTML=html;P.classList.add("in");
  P.classList.add("fresh");
+ const hh=(document.querySelector("header")||{offsetHeight:0}).offsetHeight,top=P.getBoundingClientRect().top;
+ if(top<hh+8)scrollTo({top:scrollY+top-hh-16,behavior:rm?"auto":"smooth"});
+ const h1=P.offsetHeight;
+ if(rm||!h0||Math.abs(h1-h0)<4)return;
+ P.style.overflow="clip";P.style.height=h0+"px";void P.offsetWidth;
+ P.style.transition="height .45s cubic-bezier(.2,.8,.2,1)";P.style.height=h1+"px";
+ swT=setTimeout(()=>{P.style.transition="";P.style.height="";P.style.overflow=""},480);
 }
+let swT=0;
 P.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(Math.abs(e.movementX)+Math.abs(e.movementY))>2)P.classList.remove("fresh")});
 function showIntro(k){
  const n=intro[k];
