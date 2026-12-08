@@ -300,6 +300,58 @@ html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:non
 .halv{display:flex;gap:4px;align-items:flex-end;height:64px;max-width:420px}
 .halv i{flex:1;background:var(--p);border-radius:6px 6px 2px 2px;position:relative}
 .halv i b{position:absolute;bottom:4px;left:0;right:0;text-align:center;color:#fff;font:700 12px "JetBrains Mono",monospace;font-style:normal}
+/* digitální stopa */
+.mmap.m3c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bks.b2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fpw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fpw>div{background:var(--soft);border-radius:14px;padding:14px 16px;border-top:4px solid var(--p)}
+.fpw>div.pas{border-top-color:var(--a)}
+.fpw b{display:block;font-size:16px}.fpw small{color:var(--mute);font-size:13px}
+.fpw ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fpw li{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:500}
+@media(max-width:640px){.fpw,.bks.b2{grid-template-columns:minmax(0,1fr)}}
+.dtw{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:start}
+.prof{border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.phead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid var(--line)}
+.phead small{display:block;color:var(--mute);font-size:13px}.phead>div{min-width:0}
+.pav{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.ppub{margin-left:auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--a);color:#111;white-space:nowrap}
+.posts{display:grid;max-height:520px;overflow:auto;overscroll-behavior:contain}
+.post2{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;animation:fbin .45s calc(var(--i)*60ms) cubic-bezier(.2,.8,.2,1) both}
+.post2:last-child{border-bottom:0}
+.post2 p{margin:0;font-size:15px;line-height:1.55}
+.post2>small{color:var(--mute);font-size:12px}
+.ph{height:74px;border-radius:12px;background:repeating-linear-gradient(135deg,var(--soft) 0 10px,color-mix(in srgb,var(--line) 55%,var(--soft)) 10px 11px);display:grid;place-items:center;text-align:center;padding:0 12px}
+.ph span{font-size:12px;color:var(--mute);font-style:italic}
+.w{cursor:pointer;border-radius:4px;transition:background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.w:hover{background:var(--soft)}
+.w.got,.w.got:hover{background:none;cursor:default}
+.cl.got{background:var(--a);color:#111;font-weight:600;border-radius:4px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:wgot .5s ease both}
+@keyframes wgot{from{background:transparent}}
+.pfb{font-size:14px;animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+.w.nope{animation:wnope .45s ease}
+@keyframes wnope{30%{background:color-mix(in srgb,var(--bad) 22%,transparent)}100%{background:transparent}}
+.w.hintw{animation:whint 1.6s ease}
+@keyframes whint{20%,60%{box-shadow:0 0 0 2px var(--a)}100%{box-shadow:none}}
+.dos{position:sticky;top:90px;background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:10px}
+.dhead{display:flex;justify-content:space-between;align-items:center}.dhead span{font:700 15px "JetBrains Mono",monospace}
+.dos ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dos li{display:grid;gap:1px;background:var(--bg);border-radius:10px;padding:7px 10px;border-left:4px solid var(--line);transition:border-color .3s}
+.dos li span{font-size:12px;color:var(--mute)}
+.dos li b{font-size:14px;color:var(--mute);font-weight:500}
+.dos li.got{border-left-color:var(--p);animation:fbin .4s cubic-bezier(.2,.8,.2,1)}
+.dos li.got b{color:var(--ink);font-weight:700}
+@media(max-width:760px){.dtw{grid-template-columns:minmax(0,1fr)}.dos{position:static;order:-1}.dos ul{grid-template-columns:repeat(2,minmax(0,1fr))}.posts{max-height:none}.ppub{font-size:11px;padding:2px 7px}.phead small{font-size:12px}}
+.fix{margin-top:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.fix ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14px}
+.sit{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px;font-size:19px;font-weight:700;animation:cardin .45s cubic-bezier(.2,.8,.2,1) both}
+.todo{display:grid;gap:6px;background:var(--soft);border-radius:16px;padding:14px}
+.todo button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;min-height:44px;transition:color .2s}
+.todo button i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
+.todo button.on{color:var(--mute);text-decoration:line-through}
+.todo button.on i{background:var(--p);border-color:var(--p)}
+.todo button.on i::after{content:"✓";color:#fff;font-size:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.post2,.w,.dos li,.sit{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.rin,.rmk,.beam,.pan,.coin,.chain span,.card2,.bk,.glog li,.done2 li,.wlog li,.sumg div{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -379,6 +431,7 @@ const sets={
  ]},
  binar:{name:"Binární čísla",binary:true},
  rozdel:{name:"Rozděl a panuj",mission:true},
+ stopa:{name:"Digitální stopa",ds:true},
  python:{name:"Co vypíše Python?",items:[
   {q:"Co program vypíše?",code:"x = 3\nfor i in range(4):\n    x = x + i\nprint(x)",opts:["7","9","10","13"],ok:1,why:"range(4) dává 0, 1, 2, 3. Jejich součet je 6, takže 3 + 6 = 9."},
   {q:"Co program vypíše?",code:'slova = ["kočka", "pes", "hroch"]\nprint(len(slova[2]))',opts:["3","5","2","Chybu"],ok:1,why:"Indexy začínají od nuly, slova[2] je „hroch“ a to má 5 písmen."},
@@ -402,6 +455,9 @@ const intro={
  rozdel:{lead:"Velký problém je těžký, rozdělený na malé kousky je snadný. Takhle hledá počítač v milionech záznamů, takhle programátoři staví hry. Projdeš čtyři mise: hádání čísla, třídní výlet, falešnou minci na vahách a kvíz.",len:"4 mise, asi 15 minut, až 110 XP",
   pic:`<div class="halv" aria-label="Půlení: 100, 50, 25, 12, 6, 3, 1">${[100,50,25,12,6,3,1].map(n=>`<i style="height:${16+Math.log2(n+1)*7}px"><b>${n}</b></i>`).join("")}</div><p class="note">Hádání čísla od 1 do 100: každý dobrý tip vyřadí polovinu. Stačí 7 tipů.</p>`,
   tips:[["Půl na půl","Když jsou data seřazená, podívej se doprostřed a polovinu rovnou vyřaď."],["Rozlož na části","Velký úkol rozděl na části, které jdou řešit zvlášť, a ty na kroky ve správném pořadí."],["Hledej lepší dělení","Stejný problém jde rozdělit různě. Zkus víc variant a porovnej, která je rychlejší."]]},
+ stopa:{lead:"Digitální stopa je všechno, co po tobě na internetu zůstane. Část zanecháváš vědomě, když něco zveřejníš. Další část o tobě sbírají aplikace a weby, aniž bys cokoli napsal(a). Stopa se špatně maže: smazaný příspěvek už může mít někdo uložený.",len:"3 mise, asi 10 minut, až 110 XP",
+  pic:`<div class="fpw"><div><b>Aktivní stopa</b><small>Co zveřejníš sám nebo sama</small><ul><li>příspěvky a fotky</li><li>komentáře a lajky</li><li>údaje v profilu</li><li>recenze</li><li>zprávy ve skupinách</li></ul></div><div class="pas"><b>Pasivní stopa</b><small>Co se o tobě sbírá samo</small><ul><li>poloha telefonu</li><li>historie hledání</li><li>cookies a reklamy</li><li>IP adresa</li><li>fotky, kde tě označí jiní</li></ul></div></div>`,
+  tips:[["Internet nezapomíná","Smazat jde jen tvoje kopie. Screenshot, přeposlání nebo archiv webu zůstanou."],["Skládačka","Jeden detail nic neprozradí. Logo školy, zastávka a čas odjezdu dohromady už ano."],["Billboard před školou","Dívá se i budoucí škola, zaměstnavatel nebo podvodník. Než něco zveřejníš, zeptej se: Vadilo by mi to na billboardu před školou?"]]},
  python:{lead:"Programátor víc času kód čte než píše. Uvidíš krátké programy v Pythonu a tvým úkolem bude odhadnout, co vypíšou, bez spouštění.",len:"4 otázky, asi 3 minuty",
   pic:`<pre class="mini"><code>for i in range(3):\n    print(i)\n<span class="cm"># vypíše 0, 1, 2 (ne 3!)</span></code></pre>`,
   tips:[["range(n) začíná nulou","range(4) dává 0, 1, 2, 3. Čtyři čísla, ale poslední je 3."],["Indexy taky od nuly","První prvek seznamu je seznam[0]."],["Text není číslo","\"5\" v uvozovkách je text. \"5\" * 2 je \"55\", ne 10."],["// dělí beze zbytku","10 // 3 je 3. Zbytek dostaneš pomocí %."],["Trasuj na papír","Zapisuj si hodnotu proměnných po každém kroku cyklu."]]},
@@ -409,9 +465,9 @@ const intro={
   pic:`<div class="chat"><p class="me">shrň husity</p><p class="bot">Husité byli… <i>(obecné a dlouhé)</i></p><p class="me">Shrň husitské války do 6 bodů pro 1. ročník SŠ, s letopočty.</p><p class="bot">1. 1419 první pražská defenestrace…</p></div>`,
   tips:[["Řekni kdo, kolik a jak","Pro koho to je, jak dlouhé to má být a v jaké podobě (body, tabulka, otázky)."],["Fakta si ověř","Data, jména a citáty zkontroluj v učebnici nebo encyklopedii. AI si je umí vymyslet."],["Nic osobního","Rodné číslo, hesla, adresy a cizí fotky do chatbota nepatří."],["Buď férový","Kde je AI povolená, přiznej, k čemu jsi ji použil(a)."]]}
 };
-const order=["odkazy","binar","rozdel","python","ai"];
+const order=["odkazy","stopa","binar","rozdel","python","ai"];
 let cur=null,st=null;
-const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",rozdel:"Půlení a rozklad problému",python:"Čtení kódu",ai:"Prompty a soukromí"};
+const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",rozdel:"Půlení a rozklad problému",stopa:"Co o tobě zůstane na internetu",python:"Čtení kódu",ai:"Prompty a soukromí"};
 $("#tabs").innerHTML=order.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${sets[k].name}<small>${sub[k]}</small></button>`).join("");
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openEx(b.dataset.k)});
 const P=$("#player");
@@ -434,6 +490,7 @@ function openEx(k,skip,after){
 function startEx(k){
  if(sets[k].binary){newBin();return}
  if(sets[k].mission){RZ.start();return}
+ if(sets[k].ds){DS.start();return}
  st={i:0,res:[]};renderQ();
 }
 function swap(html){
@@ -464,6 +521,7 @@ function hl(){
 P.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.r!=null){RZ.act(b);return}
+ if(b.dataset.d!=null){DS.act(b);return}
  if(b.id==="go"){startEx(cur);return}
  if(b.id==="again"){openEx(cur,true);return}
  if(b.id==="toIntro"){showIntro(cur);return}
@@ -849,6 +907,168 @@ const RZ=(()=>{
  }
  P.addEventListener("submit",e=>{if(e.target.id==="gform"){e.preventDefault();guess()}});
  return {start,act,open,state:()=>({st,g,co,tr,qz})};
+})();
+/* Digitální stopa: tři mise */
+const DS=(()=>{
+ const st=store.get("ij-stopa",{done:[0,0,0]});if(!Array.isArray(st.done)||st.done.length!==3)st.done=[0,0,0];
+ const save=()=>store.set("ij-stopa",st);
+ const NM=["Aktivní, nebo pasivní","Detektiv","Sdílet, nebo ne?"];
+ let lv=0,sr=null,dt=null,qz=null;
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const map=()=>`<ol class="mmap m3c" aria-label="Mise">${NM.map((n,i)=>`<li><button data-d="lv" data-l="${i}" class="${st.done[i]?"done":""}${i===lv?" now":""}" ${i===lv?'aria-current="step"':""} title="Mise ${i+1}: ${n}"><span class="mn">${st.done[i]?"✓":i+1}</span><span class="ml">${n}</span></button></li>`).join("")}</ol>`;
+ const head=(k,h,p)=>`<div class="mhead"><p class="kick">${k}</p><h3>${h}</h3>${p?`<p>${p}</p>`:""}</div>`;
+ function finish(i,x){
+  if(!st.done[i]){st.done[i]=1;save();if(x)addXp(x)}
+  const b=P.querySelector(`.mmap [data-l="${i}"]`);if(b){b.classList.add("done");b.querySelector(".mn").textContent="✓";bump(b)}
+ }
+ const nextBtn=i=>{const n=st.done.findIndex((d,j)=>!d&&j!==i);return n<0?`<button class="btn" data-d="sum">Shrnutí</button>`:`<button class="btn" data-d="lv" data-l="${n}">Mise ${n+1}: ${NM[n]}</button>`};
+ function start(){const i=st.done.indexOf(0);if(i<0){summary();return}open(i)}
+ function open(i){lv=i;[m1,m2,m3][i]()}
+
+ /* ---------- mise 1: aktivní, nebo pasivní ---------- */
+ const PARTS=[["Aktivní stopa","Zanecháš ji sám nebo sama, vědomě."],["Pasivní stopa","Vzniká bez tvého přičinění, často na pozadí."]];
+ const CARDS=[
+  ["Napíšeš komentář pod video",0,"Komentář píšeš sám (sama) a vědomě. Zůstane pod videem s tvým jménem."],
+  ["Mapy v telefonu si pamatují, kde všude jsi byl(a)",1,"Historie polohy se ukládá na pozadí, i když nic nepíšeš. Dá se vypnout v nastavení."],
+  ["Přidáš fotku z výletu na Instagram",0,"Fotku zveřejňuješ ty. Na fotce může být víc, než si myslíš: místo, čas, lidé."],
+  ["E-shop ti ukazuje reklamu na boty, které sis včera prohlížel(a)",1,"Cookies zaznamenaly, co sis prohlížel(a), a reklamní síť si to pamatuje i na jiných webech."],
+  ["Vyplníš v profilu školu a datum narození",0,"Údaje v profilu zadáváš ty. Kdo je uvidí, záleží na nastavení soukromí."],
+  ["Kamarád tě označí na fotce z oslavy",1,"Tuhle stopu o tobě zanechal někdo jiný. Je tvoje, ale neovlivníš ji. Proto se ptej, než někoho označíš."],
+  ["Vyhledávač si ukládá všechno, co hledáš",1,"Historie hledání vzniká automaticky. Řekne o tobě víc než leccos, co zveřejníš."],
+  ["Dáš lajk příspěvku",0,"I lajk je tvoje volba a často je veřejný. Z lajků se dá poznat, co tě zajímá a co si myslíš."]
+ ];
+ function m1(){
+  sr={deck:shuf(CARDS.map((c,i)=>i)),pos:0,err:0,busy:false};
+  swap(map()+head("Mise 1 · třídění","Aktivní, nebo pasivní?","Některou stopu zanecháváš vědomě, jinou za tebe sbírají aplikace a weby. Pošli každou kartu do správné hromádky.")+
+  `<div class="deckw"><div id="cardw"></div><div class="bks b2" id="bks">${PARTS.map(([n,s],i)=>`<button class="bk" data-d="put" data-p="${i}"><b>${n}</b><small>${s}</small><ul></ul></button>`).join("")}</div><div id="tfb" aria-live="polite"></div></div>`);
+  card();
+ }
+ function card(){
+  const w=$("#cardw");if(sr.pos>=sr.deck.length){m1done();return}
+  const c=CARDS[sr.deck[sr.pos]];
+  w.innerHTML=`<div class="card2 in" id="card2"><span class="cnum">${sr.pos+1}/${CARDS.length}</span><span>${esc(c[0])}</span></div>`;
+ }
+ function put(b){
+  if(sr.busy||sr.pos>=sr.deck.length)return;const p=+b.dataset.p,c=CARDS[sr.deck[sr.pos]],cd=$("#card2");
+  if(p!==c[1]){sr.err++;cd.classList.remove("in","no");void cd.offsetWidth;cd.classList.add("no");$("#tfb").innerHTML=`<div class="why miss"><b>Spíš ne.</b>Zeptej se: udělal(a) jsem to já, nebo se to stalo samo, bez mého kliknutí?</div>`;return}
+  sr.busy=true;$("#tfb").innerHTML=`<div class="why"><b>Ano.</b>${esc(c[2])}</div>`;
+  cd.classList.remove("in","no");cd.classList.add("out");
+  b.classList.remove("bkhit");void b.offsetWidth;b.classList.add("bkhit");
+  b.querySelector("ul").insertAdjacentHTML("beforeend",`<li>${esc(c[0])}</li>`);
+  setTimeout(()=>{sr.busy=false;sr.pos++;card()},RMx?0:300);
+ }
+ function m1done(){
+  const first=!st.done[0];finish(0,20);
+  $("#bks").querySelectorAll("button").forEach(x=>x.disabled=true);
+  $("#tfb").innerHTML=`<div class="why"><b>Hotovo${sr.err?`, ${sr.err}× vedle`:" bez chyby"}!${first?" +20 XP":""}</b>Pasivní stopa je zrádná, protože o ní nevíš. Část jde vypnout: historii polohy, personalizované reklamy, oprávnění aplikací. Aktivní stopu máš v rukou ty.</div><div class="row" style="margin-top:14px">${nextBtn(0)}<button class="tbtn" data-d="m1">Zkusit znovu</button></div>`;
+ }
+
+ /* ---------- mise 2: detektiv ---------- */
+ const CL={
+  skola:["Škola","ZŠ Lipová","Logo na mikině a fotka před vchodem. Teď víš, kde ho najdeš každý všední den."],
+  trasa:["Kdy odchází z domu","7:15, zastávka Dlouhá","Pravidelný čas a místo. Kdokoli ví, kde Kuba každé ráno stojí."],
+  adresa:["Kde bydlí","u zastávky Dlouhá, výhled na kostel","Výhled z balkonu plus zastávka. Na mapě se to dohledá za minutu."],
+  narozky:["Datum narození","15. března, 14 let","Datum narození je častá kontrolní otázka a součást mnoha hesel."],
+  pes:["Jméno psa","Bertík","„Jak se jmenuje tvůj první mazlíček?“ je klasická otázka pro obnovení hesla."],
+  dovolena:["Kdy nebude doma","od soboty týden pryč","Celá rodina pryč a byt prázdný. Tohle zajímá zloděje."]
+ };
+ const POSTS=[
+  {t:"před 2 dny",x:"Konečně nová mikina [[skola|se znakem ZŠ Lipová]] a hned první fotka před vchodem 😎",ph:"foto: Kuba v nové mikině před školou",l:48},
+  {t:"před 5 dny",x:"Kdo jde v pátek na skatepark? Beru nový prkno 🛹",l:21},
+  {t:"před týdnem",x:"Každý ráno stejná rutina, [[trasa|bus v 7:15 ze zastávky Dlouhá]] a hurá do lavice 😴",l:33},
+  {t:"před 2 týdny",x:"Tohle je [[pes|Bertík]], nejlepší pes na světě. Nikdy ho nedám ❤️",ph:"foto: hnědý pes na gauči",l:112},
+  {t:"před 3 týdny",x:"Západ slunce z našeho balkonu, [[adresa|přímo naproti kostelu u zastávky Dlouhá]]. Nejlepší výhled ve městě",ph:"foto: kostel při západu slunce",l:57},
+  {t:"před měsícem",x:"Zítra mi bude čtrnáct!! [[narozky|15. března]] slavím, kdo přijde? 🎂",l:64},
+  {t:"před měsícem",x:"Ten novej díl byl fakt slabej, čekal jsem víc 😐",l:9},
+  {t:"dnes",x:"Balíme! [[dovolena|Od soboty jsme celá rodina týden v Chorvatsku]], Bertíka hlídá babička 🌊",l:40}
+ ];
+ const words=x=>{let h="",re=/\[\[(\w+)\|([^\]]+)\]\]|([^\[]+)/g,m;
+  while(m=re.exec(x)){const c=m[1]||"",txt=m[2]||m[3];const ws=txt.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<span class="w"${c?` data-c="${c}"`:""}>${esc(w)}</span>`).join("");h+=c?`<span class="cl" data-cl="${c}">${ws}</span>`:ws}return h};
+ function m2(){
+  dt={found:[],miss:0,end:false};
+  swap(map()+head("Mise 2 · detektiv","Co o Kubovi zjistí cizí člověk?","Kuba má veřejný profil. Žádný příspěvek nevypadá nebezpečně. Klikej na slova, která něco prozrazují, a skládej spis. Najdi všech šest stop.")+
+  `<div class="dtw"><div class="prof"><div class="phead"><span class="pav" aria-hidden="true">K</span><div><b>kuba.jede</b><small>Kuba · 13 let · skate · 7.B</small></div><span class="ppub">Veřejný profil</span></div><div class="posts">${POSTS.map((p,i)=>`<article class="post2" style="--i:${i}"><p>${words(p.x)}</p>${p.ph?`<div class="ph" aria-hidden="true"><span>${esc(p.ph)}</span></div>`:""}<small>${p.t} · ♥ ${p.l}</small></article>`).join("")}</div></div>
+  <aside class="dos" aria-live="polite"><div class="dhead"><b>Spis: Kuba</b><span id="dcnt">0/6</span></div><ul id="dlist">${Object.entries(CL).map(([k,[n]])=>`<li data-k="${k}"><span>${n}</span><b>?</b></li>`).join("")}</ul><div class="row" style="gap:8px"><button class="tbtn" data-d="hint">Nápověda</button><span class="note" id="dmiss"></span></div></aside></div><div id="dfb"></div>`);
+ }
+ function word(el){
+  if(!dt||dt.end)return;const c=el.dataset.c;
+  if(!c){dt.miss++;el.classList.remove("nope");void el.offsetWidth;el.classList.add("nope");$("#dmiss").textContent=`Vedle: ${dt.miss}`;return}
+  if(dt.found.includes(c))return;reveal(c);
+ }
+ function reveal(c){
+  dt.found.push(c);
+  const cl=P.querySelector(`.cl[data-cl="${c}"]`);cl.classList.add("got");P.querySelectorAll(`.w[data-c="${c}"]`).forEach(w=>w.classList.add("got"));
+  P.querySelectorAll(".pfb").forEach(x=>x.remove());
+  const li=$(`#dlist [data-k="${c}"]`);li.classList.add("got");li.querySelector("b").textContent=CL[c][1];li.title=CL[c][2];
+  li.parentNode.appendChild(li);li.parentNode.insertBefore(li,li.parentNode.querySelector("li:not(.got)"));
+  const n=$("#dcnt");n.textContent=dt.found.length+"/6";bump(n);
+  cl.closest(".post2").insertAdjacentHTML("beforeend",`<div class="why pfb"><b>${CL[c][0]}: ${CL[c][1]}</b>${CL[c][2]}</div>`);
+  if(dt.found.length===6)setTimeout(m2done,RMx?0:700);
+ }
+ function hint(){if(!dt||dt.end)return;const c=Object.keys(CL).find(k=>!dt.found.includes(k));if(!c)return;dt.hints=(dt.hints||0)+1;
+  const ws=P.querySelectorAll(`.w[data-c="${c}"]`);ws.forEach(w=>{w.classList.remove("hintw");void w.offsetWidth;w.classList.add("hintw")});ws[0].closest(".post2").scrollIntoView({block:"nearest",behavior:RMx?"auto":"smooth"})}
+ function m2done(){
+  dt.end=true;const first=!st.done[1];finish(1,30);P.querySelectorAll(".pfb").forEach(x=>x.remove());
+  $("#dfb").innerHTML=`<div class="why"><b>Spis je kompletní.${first?" +30 XP":""}</b>Z osmi obyčejných příspěvků teď cizí člověk ví, kde Kuba bydlí, kdy ráno odchází, do jaké školy chodí a kdy bude byt prázdný. Žádný příspěvek sám nevadil. Nebezpečná je až <strong>skládačka</strong>.</div>
+  <div class="fix"><b>Jak by to šlo bezpečněji</b><ul><li>Profil nastavit jako soukromý, jen pro kamarády.</li><li>Fotky z dovolené dávat až po návratu.</li><li>Nefotit se u školy a u domu tak, aby šlo místo poznat.</li><li>Jméno psa ani datum narození nepoužívat v hesle a jako odpověď na kontrolní otázku.</li></ul></div><div class="row" style="margin-top:14px">${nextBtn(1)}<button class="tbtn" data-d="m2">Zkusit znovu</button></div>`;
+  $("#dfb").scrollIntoView({block:"nearest",behavior:RMx?"auto":"smooth"});
+ }
+
+ /* ---------- mise 3: sdílet, nebo ne ---------- */
+ const OP=["Sdílet","Upravit, pak sdílet","Nesdílet"];
+ const Q=[
+  {q:"Fotka tvého výkresu, který vyhrál školní soutěž.",ok:0,why:"Nic citlivého neprozrazuje a je to úspěch, kterým se můžeš pochlubit."},
+  {q:"Selfie s palubní vstupenkou do letadla, je vidět tvoje jméno a čárový kód.",ok:1,why:"Z kódu na vstupence jde přečíst rezervace a někdy ji i změnit. Jméno a kód zakryj, nebo vstupenku na fotku vůbec nedávej."},
+  {q:"Vtipná fotka spolužáka, jak spí v autobuse s otevřenou pusou.",ok:2,why:"Je to jeho digitální stopa, ne tvoje. Bez jeho souhlasu ji nesdílej, ani „jen do skupiny“."},
+  {q:"Story: „Celá rodina na horách, vracíme se v neděli!“",ok:1,why:"Fotky z hor klidně sdílej, ale až po návratu. Teď prozrazuješ, že je doma prázdno."},
+  {q:"Fotka nového občanského průkazu, protože se ti povedla fotka.",ok:2,why:"Údaje z dokladu stačí k podvodům na tvoje jméno. Doklady se nesdílí nikdy, ani částečně zakryté."},
+  {q:"Naštvaný komentář pod videem, se kterým nesouhlasíš, plný urážek.",ok:1,why:"Nesouhlasit je v pořádku, urážet ne. Napiš to věcně. Komentář s tvým jménem tam může zůstat roky a uvidí ho třeba i budoucí škola."}
+ ];
+ function m3(){qz={i:0,res:[]};q3()}
+ function q3(){
+  const it=Q[qz.i],prog=`<div class="prog">${Q.map((_,j)=>`<i class="${qz.res[j]===true?"d":qz.res[j]===false?"x":""}"></i>`).join("")}</div>`;
+  if(!it){
+   const good=qz.res.filter(Boolean).length;finish(2,0);
+   swap(map()+head("Mise 3 · výsledek",`${good} z ${Q.length}`,"")+prog+`<div class="why"><b>${good>=5?"Výborně, sdílíš s rozmyslem.":good>=3?"Dobrá práce.":"Nevadí, vysvětlení ti pomůžou."}</b>Než něco zveřejníš, zeptej se: Vadilo by mi, kdyby to viselo na billboardu před školou? A je to vůbec moje, abych to sdílel(a)?</div><div class="row">${nextBtn(2)}<button class="tbtn" data-d="m3">Zkusit znovu</button></div>`);
+   return;
+  }
+  swap(map()+head(`Mise 3 · situace ${qz.i+1} z ${Q.length}`,"Sdílet, nebo ne?","")+prog+`<div class="sit">${esc(it.q)}</div><div class="opts o3">${OP.map((o,j)=>`<button data-d="qa" data-o="${j}">${o}</button>`).join("")}</div><div id="fb"></div>`);
+ }
+ function qa(b){
+  const it=Q[qz.i],o=+b.dataset.o,good=o===it.ok;
+  P.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.o===it.ok)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
+  if(!good)b.classList.add("no");else addXp(10);
+  qz.res[qz.i]=good;P.querySelectorAll(".prog i")[qz.i].className=good?"d":"x";
+  $("#fb").innerHTML=`<div class="why"><b>${good?"Správně! +10 XP":"Lepší je: "+OP[it.ok]+"."}</b>${esc(it.why)}</div><div class="row" style="margin-top:14px"><button class="btn" data-d="qn">${qz.i+1<Q.length?"Pokračovat":"Výsledek"}</button></div>`;
+  $("#fb .btn").focus({preventScroll:true});
+ }
+
+ /* ---------- shrnutí ---------- */
+ const TODO=["Vygoogli své jméno a podívej se, co najdeš.","Nastav profily na sociálních sítích jako soukromé.","Vypni historii polohy a projdi oprávnění aplikací.","Smaž účty, které už nepoužíváš.","Než někoho označíš na fotce, zeptej se ho."];
+ function summary(){
+  lv=-1;const dn=store.get("ij-stopa-todo",[]);
+  swap(map()+head("Hotovo","Svoji stopu máš pod kontrolou","Tři věci, které si z toho odnes:")+
+  `<div class="sumg">${[["Stopu nechává každý","Aktivní zanecháváš ty, pasivní sbírají aplikace a weby. Nulová stopa neexistuje, ale jde zmenšit."],["Skládačka","Jeden příspěvek nic neprozradí. Pět obyčejných dohromady řekne, kde bydlíš a kdy nejsi doma."],["Billboard před školou","Než něco zveřejníš, představ si to na billboardu. A cizí fotky sdílej jen se souhlasem."]].map(([t,x],i)=>`<div style="--i:${i}"><b>${t}</b><span>${x}</span></div>`).join("")}</div>
+  <div class="todo"><b>Úklid stopy: odškrtni, co máš hotové</b>${TODO.map((t,i)=>`<button data-d="todo" data-i="${i}" aria-pressed="${!!dn[i]}" class="${dn[i]?"on":""}"><i aria-hidden="true"></i>${t}</button>`).join("")}</div>
+  <div class="row">${(()=>{const n=order[order.indexOf("stopa")+1];return n?`<button class="btn" data-next="${n}">Další cvičení: ${sets[n].name}</button>`:""})()}<button class="tbtn" data-d="again2">Projít mise znovu</button></div>`);
+ }
+
+ function act(b){
+  const r=b.dataset.d;
+  if(r==="lv"){open(+b.dataset.l);return}
+  if(r==="sum"){summary();return}
+  if(r==="put"){put(b);return}
+  if(r==="m1"){m1();return}
+  if(r==="m2"){m2();return}
+  if(r==="m3"){m3();return}
+  if(r==="hint"){hint();return}
+  if(r==="qa"){qa(b);return}
+  if(r==="qn"){qz.i++;q3();return}
+  if(r==="todo"){const dn=store.get("ij-stopa-todo",[]),i=+b.dataset.i;dn[i]=!dn[i];store.set("ij-stopa-todo",dn);b.classList.toggle("on",dn[i]);b.setAttribute("aria-pressed",dn[i]);bump(b);return}
+  if(r==="again2"){st.done=[0,0,0];save();open(0);return}
+ }
+ P.addEventListener("click",e=>{const w=e.target.closest(".w");if(w&&cur==="stopa")word(w)});
+ return {start,act,open,state:()=>({st,sr,dt,qz})};
 })();
 const fromHash=()=>{const k=location.hash.slice(1);if(sets[k]&&k!==cur)openEx(k)};
 addEventListener("hashchange",fromHash);

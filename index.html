@@ -218,13 +218,13 @@ const topics=[
  ["code","Programování v Pythonu","Od první proměnné po malé užitečné skripty. Bez instalace, rovnou v prohlížeči.","Napíšeš skript, který ti spočítá průměr známek.",["SŠ"],"python"],
  ["ai","Umělá inteligence","Jak fungují chatboty, kde se pletou a jak s nimi pracovat chytře a poctivě.","Napíšeš dobrý prompt a ověříš si odpověď.",["ZŠ","SŠ"],"ai"],
  ["bin","Data a jak je počítač ukládá","Bity, bajty, binární čísla, barvy a obrázky jako čísla.","Převedeš číslo do dvojkové soustavy zpaměti.",["ZŠ","SŠ"],"binar"],
- ["foot","Digitální stopa","Co o tobě ví aplikace, co zůstane na internetu a jak to uklidit.","Projdeš si nastavení soukromí na svém telefonu.",["ZŠ","SŠ"],null],
+ ["foot","Digitální stopa","Co o tobě ví aplikace, co zůstane na internetu a jak to uklidit.","Projdeš si nastavení soukromí na svém telefonu.",["ZŠ","SŠ"],"stopa"],
  ["table","Tabulky a práce s daty","Vzorce, grafy a třídění v tabulkovém editoru na skutečných datech.","Uděláš si rozpočet na brigádu nebo výlet.",["SŠ"],null],
  ["chip","Hardware a sítě","Z čeho se skládá počítač, jak vybrat notebook, domácí síť a router.","Zjistíš, proč ti doma seká Wi-Fi.",["SŠ"],null]
 ];
 $("#topics").innerHTML=topics.map(([i,t,d,pr,lv,ex])=>`<article class="card"><svg viewBox="0 0 44 44" fill="none" stroke="var(--pt)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><p class="prax"><b>Prakticky:</b> ${pr}</p><div class="tags">${lv.map(l=>`<span class="tag">${l}</span>`).join("")}${ex?`<a class="tag go" href="${ex==="heslo"?"#top":"cviceni.html#"+ex}" data-go="${ex}">Vyzkoušet cvičení</a>`:`<span class="tag">Připravujeme</span>`}</div></article>`).join("");
 $("#topics").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a&&a.dataset.go==="heslo"){e.preventDefault();$("#top").scrollIntoView();$("#pw").focus()}});
-const exT=[["odkazy","Podvodné odkazy","Poznáš, kam odkaz z SMS opravdu vede?","6 otázek"],["binar","Binární čísla","Rozsviť bity a slož zadané číslo.","neomezeně"],["rozdel","Rozděl a panuj","Uhodni číslo půlením a najdi falešnou minci na vahách.","4 mise"],["python","Co vypíše Python?","Přečti kód a odhadni výsledek.","4 otázky"],["ai","Chytře s AI","Prompty, ověřování a soukromí.","4 otázky"]];
+const exT=[["odkazy","Podvodné odkazy","Poznáš, kam odkaz z SMS opravdu vede?","6 otázek"],["stopa","Digitální stopa","Najdi, co o sobě Kuba prozradil, a nauč se sdílet s rozmyslem.","3 mise"],["binar","Binární čísla","Rozsviť bity, nebo zapiš celé číslo ve třech obtížnostech.","3 obtížnosti"],["rozdel","Rozděl a panuj","Uhodni číslo půlením a najdi falešnou minci na vahách.","4 mise"],["python","Co vypíše Python?","Přečti kód a odhadni výsledek.","4 otázky"],["ai","Chytře s AI","Prompty, ověřování a soukromí.","4 otázky"]];
 $("#exTeaser").innerHTML=exT.map(([k,t,d,n])=>`<a class="card" href="cviceni.html#${k}" style="text-decoration:none;color:inherit"><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag">${n}</span><span class="tag go">Spustit</span></div></a>`).join("");
 
 }
