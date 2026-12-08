@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cvičení · Informatika jednoduše</title>
-<meta name="claude:search" content="Stránka s interaktivními cvičeními webu Informatika jednoduše: podvodné odkazy, binární čísla, čtení kódu v Pythonu a práce s AI. Má vyhledávání ve stylu terminálu napříč cvičeními, tipy a otázkami. Žák odpovídá na otázky, hned vidí vysvětlení a sbírá XP body. Zelený vzhled ve stylu výukové aplikace.">
+<meta name="claude:search" content="Stránka s interaktivními cvičeními webu Informatika jednoduše: podvodné odkazy, binární čísla, rozděl a panuj (půlení, rozklad problému, falešná mince), čtení kódu v Pythonu a práce s AI. Má vyhledávání ve stylu terminálu napříč cvičeními, tipy a otázkami. Žák odpovídá na otázky, hned vidí vysvětlení a sbírá XP body. Zelený vzhled ve stylu výukové aplikace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -108,6 +108,125 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 .flash{animation:flash 1.2s ease}
 @keyframes flash{0%{box-shadow:0 0 0 0 var(--a)}30%{box-shadow:0 0 0 6px var(--a)}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.sbox.busy .scan,.sres,.hit,.hit mark,.flash,.sbox:focus-within .prompt{animation:none}}
+/* rozděl a panuj: mise */
+.mmap{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:m}
+.mmap li{position:relative}
+.mmap li+li::before{content:"";position:absolute;left:-6px;top:21px;width:6px;height:2px;background:var(--line)}
+.mmap button{width:100%;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 10px 6px 6px;min-height:44px;text-align:left;font-size:14px;font-weight:700;transition:border-color .25s,background-color .25s,transform .15s}
+.mmap button:hover{border-color:var(--ink)}
+.mmap button:active{transform:scale(.97)}
+.mmap .mn{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;transition:background-color .3s,color .3s}
+.mmap .done .mn{background:var(--p);color:#fff}
+.mmap .cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.mmap .cur .mn{background:var(--a);color:#111}
+.mmap .ml{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.mmap .ml{display:none}.mmap button{justify-content:center;padding:6px}}
+.mhead{display:grid;gap:6px}
+.mhead h3{font-size:clamp(22px,3vw,28px)}
+.mhead p:not(.kick){color:var(--mute);max-width:64ch}
+.tbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;min-height:48px;transition:border-color .2s,background-color .2s,transform .15s}
+.tbtn:hover{border-color:var(--ink)}.tbtn:active{transform:scale(.96)}
+
+/* mise 1: číselná osa */
+.rng{position:relative;height:30px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--soft) 0 6px,color-mix(in srgb,var(--line) 60%,var(--soft)) 6px 7px);overflow:hidden}
+.rin{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--p);border-radius:8px;transition:left .7s cubic-bezier(.3,.9,.2,1),width .7s cubic-bezier(.3,.9,.2,1)}
+.rmk{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:var(--a);box-shadow:0 0 0 2px #111;opacity:0;transition:left .45s cubic-bezier(.3,.9,.2,1),opacity .3s}
+.rmk.on{opacity:1}
+.rlab{display:grid;grid-template-columns:1fr auto 1fr;font:500 14px "JetBrains Mono",monospace;color:var(--mute);margin-top:6px}
+.rlab span:last-child{text-align:right}
+.rlab b{color:var(--ink);font-size:18px}
+#rleft{text-align:center}
+.gform{display:flex;gap:8px;flex-wrap:wrap}
+.gform input{flex:1 1 140px;max-width:220px;font:700 22px "JetBrains Mono",monospace;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.gform input:focus{border-color:var(--p);outline:none}
+.gstat{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.gstat b{color:var(--ink);font-family:"JetBrains Mono",monospace}
+.glog{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.glog li{display:grid;grid-template-columns:3.2em 4.6em minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+.glog li b{font:700 17px "JetBrains Mono",monospace}
+.glog .up{color:var(--pt);font-weight:700}.glog .dn{color:var(--bad);font-weight:700}
+.glog .gq{color:var(--mute)}
+.glog .gq.good{color:var(--ok);font-weight:700}
+.chain{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.chain span{display:grid;place-items:end center;min-width:34px;border-radius:8px 8px 4px 4px;background:var(--p);color:#fff;font:700 13px "JetBrains Mono",monospace;padding:4px 6px;animation:grow .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*90ms);transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.1);opacity:0}}
+.pred{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--p) 25%,transparent)}
+
+/* mise 2: rozklad */
+.deckw{display:grid;gap:14px}
+.card2{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px;font-size:19px;font-weight:700;display:flex;gap:14px;align-items:center;min-height:78px}
+.card2 .cnum{flex:none;font:500 13px "JetBrains Mono",monospace;opacity:.7}
+.card2.in{animation:cardin .45s cubic-bezier(.2,.8,.2,1) both}
+.card2.out{animation:cardout .32s ease-in forwards}
+.card2.no{animation:shake .4s ease}
+@keyframes cardin{from{opacity:0;transform:translateY(-14px) rotate(-1.5deg)}}
+@keyframes cardout{to{opacity:0;transform:translateY(24px) scale(.94)}}
+.bks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bk{display:grid;gap:6px;align-content:start;text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;min-height:120px;transition:border-color .2s,background-color .2s,transform .15s}
+.bk:hover:not(:disabled){border-color:var(--p);background:var(--ptint)}
+.bk:active:not(:disabled){transform:scale(.98)}
+.bk b{font-size:16px}
+.bk small{color:var(--mute);font-size:13px}
+.bk ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.bk li{font-size:13px;background:var(--soft);border-radius:8px;padding:4px 8px;animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+.bk.bkhit{animation:pop .45s cubic-bezier(.3,1.6,.5,1);border-color:var(--ok)}
+.bk:disabled{cursor:default}
+@media(max-width:640px){.bks{grid-template-columns:minmax(0,1fr)}.bk{min-height:0}}
+.ordw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.ordw{grid-template-columns:minmax(0,1fr)}}
+.ordw h4{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.pool,.done2{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.pool button{width:100%;text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:500;min-height:48px;transition:border-color .2s,opacity .3s}
+.pool button:hover{border-color:var(--p)}
+.pool button.no{animation:shake .4s ease;border-color:var(--bad)}
+.done2{counter-reset:o;min-height:60px;border:2px dashed var(--line);border-radius:14px;padding:8px}
+.done2 li{counter-increment:o;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;background:var(--ptint);border-radius:10px;padding:8px 10px;font-size:15px;animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+.done2 li::before{content:counter(o);width:28px;height:28px;border-radius:8px;background:var(--p);color:#fff;display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace}
+.done2:empty::after{content:"Sem se řadí kroky.";color:var(--mute);font-size:14px;padding:8px}
+.tree{display:grid;gap:8px;justify-items:start;margin-top:8px}
+.tree .tr0{background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px;font-weight:700}
+.tree .tr1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.tree .tr1 div{border-left:3px solid var(--p);padding:4px 10px;font-size:13px;background:var(--bg);border-radius:0 8px 8px 0}
+.tree .tr1 b{display:block;font-size:14px}
+@media(max-width:640px){.tree .tr1{grid-template-columns:minmax(0,1fr)}}
+
+/* mise 3: váhy */
+.bal{position:relative;height:214px;max-width:560px;margin:4px auto 0;width:100%}
+.bal .post{position:absolute;left:50%;top:40px;bottom:8px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
+.bal .foot{position:absolute;left:50%;bottom:4px;width:120px;margin-left:-60px;height:6px;background:var(--ink);border-radius:3px}
+.beam{position:absolute;left:18%;right:18%;top:37px;height:6px;background:var(--ink);border-radius:3px;transform:rotate(var(--rot,0deg));transition:transform .9s cubic-bezier(.3,1.5,.4,1)}
+.beam::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--a);border:3px solid var(--ink);box-sizing:border-box}
+.pan{position:absolute;top:40px;width:min(34%,190px);transform:translate(-50%,var(--py,0px));transition:transform .9s cubic-bezier(.3,1.5,.4,1);display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-end;min-height:118px;padding:62px 6px 8px;border-bottom:5px solid var(--ink);border-radius:0 0 50% 50%/0 0 22px 22px}
+.pan::before,.pan::after{content:"";position:absolute;top:0;height:64px;border-left:2px solid var(--ink);transform-origin:top}
+.pan::before{left:50%;transform:rotate(28deg)}.pan::after{left:50%;transform:rotate(-28deg)}
+.pan.l{left:18%}.pan.r{left:82%}
+.pan small{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--soft);border-radius:16px;padding:14px;margin-top:46px;min-height:76px;position:relative}
+.tray::before{content:"Stůl";position:absolute;left:12px;top:6px;font-size:12px;color:var(--mute);font-weight:700}
+.coin{width:46px;height:46px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff3b8,var(--a) 45%,#c9a21a);color:#3a2c00;font:700 16px var(--disp),sans-serif;box-shadow:inset 0 -3px 0 rgb(0 0 0/.18),0 2px 0 rgb(0 0 0/.15);display:grid;place-items:center;position:relative;transition:transform .2s,filter .3s,opacity .3s;animation:cin .35s cubic-bezier(.3,1.5,.5,1) both}
+.coin:hover:not(:disabled){transform:translateY(-3px)}
+.coin:active:not(:disabled){transform:scale(.92)}
+@keyframes cin{from{transform:scale(.4);opacity:0}}
+.coin.ok{filter:grayscale(1);opacity:.55}
+.coin.ok::after{content:"✓";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font:700 11px Inter,sans-serif;display:grid;place-items:center}
+.coin.fake{box-shadow:0 0 0 4px var(--bad);animation:float 1.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.coin:disabled{cursor:default}
+.wlog{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wlog li{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;animation:fbin .4s cubic-bezier(.2,.8,.2,1) both}
+.wlog b{font-family:"JetBrains Mono",monospace}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.cmp div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.cmp b{display:block;font-family:"JetBrains Mono",monospace;font-size:15px;margin-bottom:2px}
+@media(max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.sumg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sumg div{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:4px;border-top:4px solid var(--p);animation:fbin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*100ms)}
+.sumg b{font-size:16px}.sumg span{font-size:14px;color:var(--mute)}
+@media(max-width:640px){.sumg{grid-template-columns:minmax(0,1fr)}}
+.halv{display:flex;gap:4px;align-items:flex-end;height:64px;max-width:420px}
+.halv i{flex:1;background:var(--p);border-radius:6px 6px 2px 2px;position:relative}
+.halv i b{position:absolute;bottom:4px;left:0;right:0;text-align:center;color:#fff;font:700 12px "JetBrains Mono",monospace;font-style:normal}
+@media(prefers-reduced-motion:reduce){.rin,.rmk,.beam,.pan,.coin,.chain span,.card2,.bk,.glog li,.done2 li,.wlog li,.sumg div{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -136,7 +255,7 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
    <label for="q" class="sr">Hledat ve cvičeních</label>
    <div class="sbox" id="sbox">
     <span class="prompt mono" aria-hidden="true">&gt;_</span>
-    <input id="q" type="search" placeholder="Hledej: heslo, doména, range, prompt…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">
+    <input id="q" type="search" placeholder="Hledej: heslo, půlení, range, prompt…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">
     <kbd class="mono" aria-hidden="true">/</kbd>
     <i class="scan" aria-hidden="true"></i>
    </div>
@@ -185,6 +304,7 @@ const sets={
   {q:"Přihlášení ke Google účtu:",url:"https://accounts.google.com/signin",dom:"google.com",opts:["Bezpečné","Podvodné"],ok:0,why:"accounts je subdoména domény google.com. Tohle je skutečná přihlašovací stránka Googlu."}
  ]},
  binar:{name:"Binární čísla",binary:true},
+ rozdel:{name:"Rozděl a panuj",mission:true},
  python:{name:"Co vypíše Python?",items:[
   {q:"Co program vypíše?",code:"x = 3\nfor i in range(4):\n    x = x + i\nprint(x)",opts:["7","9","10","13"],ok:1,why:"range(4) dává 0, 1, 2, 3. Jejich součet je 6, takže 3 + 6 = 9."},
   {q:"Co program vypíše?",code:'slova = ["kočka", "pes", "hroch"]\nprint(len(slova[2]))',opts:["3","5","2","Chybu"],ok:1,why:"Indexy začínají od nuly, slova[2] je „hroch“ a to má 5 písmen."},
@@ -205,6 +325,9 @@ const intro={
  binar:{lead:"Počítač zná jen dva stavy: proud teče, nebo neteče. Z nul a jedniček ale složí jakékoli číslo, písmeno i barvu. Vyzkoušíš si, jak na to.",len:"bez omezení, každé číslo +10 XP",
   pic:`<div class="bdemo" aria-label="Příklad: 13 je 00001101">${[128,64,32,16,8,4,2,1].map(n=>`<div class="${[8,4,1].includes(n)?"on":""}"><b class="mono">${[8,4,1].includes(n)?1:0}</b><small>${n}</small></div>`).join("")}<p>8 + 4 + 1 = <b>13</b></p></div>`,
   tips:[["Každý bit má svou hodnotu","Zprava 1, 2, 4, 8 a dál vždy dvakrát víc. Osm bitů je jeden bajt."],["Sčítej rozsvícené","Číslo je součet hodnot bitů, které jsou na 1."],["Začni od největšího","Najdi největší hodnotu, která se do čísla vejde, odečti ji a pokračuj se zbytkem."],["Největší číslo z 8 bitů","Je 255, když svítí všechny. Proto má barva na monitoru 256 odstínů na kanál."]]},
+ rozdel:{lead:"Velký problém je těžký, rozdělený na malé kousky je snadný. Takhle hledá počítač v milionech záznamů, takhle programátoři staví hry. Projdeš čtyři mise: hádání čísla, třídní výlet, falešnou minci na vahách a kvíz.",len:"4 mise, asi 15 minut, až 110 XP",
+  pic:`<div class="halv" aria-label="Půlení: 100, 50, 25, 12, 6, 3, 1">${[100,50,25,12,6,3,1].map(n=>`<i style="height:${16+Math.log2(n+1)*7}px"><b>${n}</b></i>`).join("")}</div><p class="note">Hádání čísla od 1 do 100: každý dobrý tip vyřadí polovinu. Stačí 7 tipů.</p>`,
+  tips:[["Půl na půl","Když jsou data seřazená, podívej se doprostřed a polovinu rovnou vyřaď."],["Rozlož na části","Velký úkol rozděl na části, které jdou řešit zvlášť, a ty na kroky ve správném pořadí."],["Hledej lepší dělení","Stejný problém jde rozdělit různě. Zkus víc variant a porovnej, která je rychlejší."]]},
  python:{lead:"Programátor víc času kód čte než píše. Uvidíš krátké programy v Pythonu a tvým úkolem bude odhadnout, co vypíšou, bez spouštění.",len:"4 otázky, asi 3 minuty",
   pic:`<pre class="mini"><code>for i in range(3):\n    print(i)\n<span class="cm"># vypíše 0, 1, 2 (ne 3!)</span></code></pre>`,
   tips:[["range(n) začíná nulou","range(4) dává 0, 1, 2, 3. Čtyři čísla, ale poslední je 3."],["Indexy taky od nuly","První prvek seznamu je seznam[0]."],["Text není číslo","\"5\" v uvozovkách je text. \"5\" * 2 je \"55\", ne 10."],["// dělí beze zbytku","10 // 3 je 3. Zbytek dostaneš pomocí %."],["Trasuj na papír","Zapisuj si hodnotu proměnných po každém kroku cyklu."]]},
@@ -212,9 +335,9 @@ const intro={
   pic:`<div class="chat"><p class="me">shrň husity</p><p class="bot">Husité byli… <i>(obecné a dlouhé)</i></p><p class="me">Shrň husitské války do 6 bodů pro 1. ročník SŠ, s letopočty.</p><p class="bot">1. 1419 první pražská defenestrace…</p></div>`,
   tips:[["Řekni kdo, kolik a jak","Pro koho to je, jak dlouhé to má být a v jaké podobě (body, tabulka, otázky)."],["Fakta si ověř","Data, jména a citáty zkontroluj v učebnici nebo encyklopedii. AI si je umí vymyslet."],["Nic osobního","Rodné číslo, hesla, adresy a cizí fotky do chatbota nepatří."],["Buď férový","Kde je AI povolená, přiznej, k čemu jsi ji použil(a)."]]}
 };
-const order=["odkazy","binar","python","ai"];
+const order=["odkazy","binar","rozdel","python","ai"];
 let cur=null,st=null;
-const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",python:"Čtení kódu",ai:"Prompty a soukromí"};
+const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",rozdel:"Půlení a rozklad problému",python:"Čtení kódu",ai:"Prompty a soukromí"};
 $("#tabs").innerHTML=order.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${sets[k].name}<small>${sub[k]}</small></button>`).join("");
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openEx(b.dataset.k)});
 const P=$("#player");
@@ -226,6 +349,7 @@ function openEx(k,skip){
 }
 function startEx(k){
  if(sets[k].binary){newBin();return}
+ if(sets[k].mission){RZ.start();return}
  st={i:0,res:[]};renderQ();
 }
 function swap(html){
@@ -255,6 +379,7 @@ function hl(){
 }
 P.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.r!=null){RZ.act(b);return}
  if(b.id==="go"){startEx(cur);return}
  if(b.id==="again"){openEx(cur,true);return}
  if(b.id==="toIntro"){showIntro(cur);return}
@@ -287,6 +412,260 @@ function drawBin(){
  se.classList.toggle("hit",s===bin.t);
  if(s===bin.t&&!bin.done){bin.done=true;addXp(10);$("#bfb").innerHTML=`<div class="why"><b>Přesně tak! +10 XP</b>${bin.t} ve dvojkové soustavě je <span class="mono">${bin.on.join("")}</span>.</div><div class="row" style="margin-top:14px"><button class="btn" id="newbin">Další číslo</button></div>`}
 }
+const RMx=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Rozděl a panuj: čtyři mise */
+const RZ=(()=>{
+ const st=store.get("ij-rozdel",{done:[0,0,0,0]});if(!Array.isArray(st.done)||st.done.length!==4)st.done=[0,0,0,0];
+ const save=()=>store.set("ij-rozdel",st);
+ const NM=["Myslím si číslo","Třídní výlet","Falešná mince","Kde se to hodí"];
+ let lv=0,g=null,tr=null,co=null,qz=null;
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const map=()=>`<ol class="mmap" aria-label="Mise">${NM.map((n,i)=>`<li><button data-r="lv" data-l="${i}" class="${st.done[i]?"done":""}${i===lv?" cur":""}" ${i===lv?'aria-current="step"':""} title="Mise ${i+1}: ${n}"><span class="mn">${st.done[i]?"✓":i+1}</span><span class="ml">${n}</span></button></li>`).join("")}</ol>`;
+ const head=(k,h,p)=>`<div class="mhead"><p class="kick">${k}</p><h3>${h}</h3>${p?`<p>${p}</p>`:""}</div>`;
+ function finish(i,x){
+  if(!st.done[i]){st.done[i]=1;save();if(x)addXp(x)}
+  const b=P.querySelector(`.mmap [data-l="${i}"]`);if(b){b.classList.add("done");b.querySelector(".mn").textContent="✓";bump(b)}
+ }
+ const nextBtn=i=>{const n=st.done.findIndex((d,j)=>!d&&j!==i);return n<0?`<button class="btn" data-r="sum">Shrnutí mise</button>`:`<button class="btn" data-r="lv" data-l="${n}">Mise ${n+1}: ${NM[n]}</button>`};
+ function start(){const i=st.done.indexOf(0);if(i<0){summary();return}open(i)}
+ function open(i){lv=i;[m1,m2,m3,m4][i]()}
+
+ /* ---------- mise 1: hádání čísla ---------- */
+ const chain=m=>{const a=[m];while(m>1){m=Math.floor(m/2);a.push(m)}return a};
+ function m1(round){
+  round=round?1:0;const max=round?1000:100,lim=round?10:0;
+  g={lo:1,hi:max,max,lim,round,t:1+Math.floor(Math.random()*max),n:0,end:false};
+  swap(map()+head(`Mise 1 · ${round?"výzva":"rozcvička"}`,`Myslím si číslo od 1 do ${max}`,round?"Teď máš jen 10 pokusů. Náhodným tipováním to nedáš, půlením ano.":"Tipni si. Po každém tipu ti řeknu, jestli je moje číslo větší, nebo menší. Zelený pruh ukazuje, kde ještě může být.")+
+  `<div><div class="rng" aria-hidden="true"><i class="rin" id="rin"></i><i class="rmk" id="rmk"></i></div><div class="rlab"><span id="rlo">1</span><span id="rleft"><b>${max}</b> možností</span><span id="rhi">${max}</span></div></div>
+  <form class="gform" id="gform"><input id="gin" type="number" inputmode="numeric" min="1" max="${max}" placeholder="Tvůj tip" aria-label="Tvůj tip"><button class="btn" type="submit">Tipnout</button><button type="button" class="tbtn" data-r="mid">Kde je prostředek?</button></form>
+  <div class="gstat"><span>Pokus <b id="gn">0</b>${lim?` z ${lim}`:""}</span></div><ol class="glog" id="glog" aria-live="polite"></ol><div id="gfb"></div>`);
+  setTimeout(()=>{const i=$("#gin");i&&i.focus({preventScroll:true})},60);
+ }
+ function rngUpd(v){
+  const w=(g.hi-g.lo+1)/g.max*100;$("#rin").style.left=(g.lo-1)/g.max*100+"%";$("#rin").style.width=w+"%";
+  $("#rlo").textContent=g.lo;$("#rhi").textContent=g.hi;const n=g.hi-g.lo+1;
+  $("#rleft").innerHTML=`<b>${n}</b> ${n===1?"možnost":n<5?"možnosti":"možností"}`;bump($("#rleft"));
+  if(v!=null){const m=$("#rmk");m.style.left=(v-.5)/g.max*100+"%";m.classList.add("on")}
+ }
+ function guess(){
+  if(g.end)return;const inp=$("#gin"),v=Number(inp.value);
+  if(!Number.isInteger(v)||v<1||v>g.max){$("#gfb").innerHTML=`<div class="why"><b>Zadej celé číslo od 1 do ${g.max}.</b></div>`;inp.focus();return}
+  if(v<g.lo||v>g.hi){$("#gfb").innerHTML=`<div class="why"><b>Tenhle tip by byl zbytečný.</b>Už víš, že moje číslo je mezi ${g.lo} a ${g.hi}. Pokus se nepočítá.</div>`;inp.select();return}
+  $("#gfb").innerHTML="";g.n++;$("#gn").textContent=g.n;bump($("#gn"));
+  const before=g.hi-g.lo+1;let dir;
+  if(v===g.t){dir="="}else if(v<g.t){g.lo=v+1;dir="up"}else{g.hi=v-1;dir="dn"}
+  const after=dir==="="?0:g.hi-g.lo+1,cut=before-after,share=cut/before;
+  const q=dir==="="?"":share>=.45?`<span class="gq good">vyřadil(a) jsi ${cut} z ${before}, skoro polovinu</span>`:`<span class="gq">vyřadil(a) jsi jen ${cut} z ${before}, zkus tipnout víc doprostřed</span>`;
+  $("#glog").insertAdjacentHTML("beforeend",`<li><b>${v}</b><span class="${dir==="up"?"up":dir==="dn"?"dn":"up"}">${dir==="up"?"↑ víc":dir==="dn"?"↓ míň":"✓ trefa"}</span>${q}</li>`);
+  if(dir==="="){g.lo=g.hi=v;rngUpd(v);win();return}
+  rngUpd(v);inp.value="";inp.focus({preventScroll:true});
+  if(g.lim&&g.n>=g.lim){g.end=true;$("#gfb").innerHTML=`<div class="why"><b>Došly pokusy. Myslel jsem si ${g.t}.</b>Zbývalo ${after} ${after<5?"možnosti":"možností"}. Tip: vždy tipni přesně prostředek zbývajícího rozsahu, tlačítko „Kde je prostředek?“ ti ho spočítá.</div><div class="row" style="margin-top:14px"><button class="btn" data-r="ch">Zkusit znovu</button></div>`;$("#gform").querySelectorAll("input,button").forEach(x=>x.disabled=true)}
+ }
+ function win(){
+  g.end=true;$("#gform").querySelectorAll("input,button").forEach(x=>x.disabled=true);
+  const c=chain(g.max),opt=c.length;
+  const bars=`<div class="chain" aria-label="Půlení: ${c.join(", ")}">${c.map((n,i)=>`<span style="--i:${i};height:${18+Math.log2(n+1)*7}px">${n}</span>`).join("")}</div>`;
+  if(!g.round){
+   addXp(10);
+   $("#gfb").innerHTML=`<div class="why"><b>Trefa na ${g.n}. pokus! +10 XP</b>${g.n<=opt?"Skvělé, to je stejně dobře jako půlení.":`Šlo by to rychleji.`} Kdo vždy tipne prostředek, vyřadí každým tipem polovinu možností. Na 100 čísel tak stačí nejvýš ${opt} pokusů:${bars}<div class="pred"><b>Odhadni: kolik pokusů by půlením stačilo na čísla od 1 do 1000?</b><div class="opts">${["10","100","500"].map((o,i)=>`<button data-r="pred" data-o="${i}">${o}</button>`).join("")}</div><div id="pfb"></div></div></div>`;
+  }else{
+   const first=!st.done[0];finish(0,20);
+   $("#gfb").innerHTML=`<div class="why"><b>Výzva splněna na ${g.n} ${g.n<5?"pokusy":"pokusů"}!${first?" +20 XP":""}</b>Tisíc čísel jsi zúžil(a) půlením:${bars}Každý tip zdvojnásobí, kolik čísel zvládneš. 10 tipů stačí na 1 024 čísel, 20 tipů na víc než milion. Tak hledá počítač v seřazených datech.</div><div class="row" style="margin-top:14px">${nextBtn(0)}<button class="tbtn" data-r="ch">Ještě jednou</button></div>`;
+  }
+  $("#gfb").querySelector("button")?.focus({preventScroll:true});
+ }
+ function pred(b){
+  const o=+b.dataset.o,good=o===0,box=b.closest(".opts");
+  box.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.o==="0")x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
+  if(!good)b.classList.add("no");else addXp(5);
+  $("#pfb").innerHTML=`<p style="margin-top:6px">${good?"Přesně, +5 XP. ":"Překvapivě málo: "}1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1. Deset tipů. Ověř si to sám(a).</p><div class="row" style="margin-top:12px"><button class="btn" data-r="ch">Přijmout výzvu: 1 až 1000 na 10 pokusů</button></div>`;
+  $("#pfb button").focus({preventScroll:true});
+ }
+
+ /* ---------- mise 2: rozklad třídního výletu ---------- */
+ const PARTS=[["Kam a kdy","cíl a termín"],["Doprava a peníze","cesta a rozpočet"],["Program","co budeme dělat na místě"]];
+ const CARDS=[
+  ["Vybrat tři možná místa a nechat třídu hlasovat",0,"Tady se rozhoduje, kam se pojede."],
+  ["Domluvit termín se školou",0,"Termín odpovídá na otázku kdy."],
+  ["Zjistit, jestli je cíl v ten den otevřený",0,"Ověřuješ, jestli místo a termín jdou dohromady."],
+  ["Najít spoj vlakem nebo autobusem",1,"Jak se tam dostaneme, to je doprava."],
+  ["Spočítat, kolik to vyjde na jednoho žáka",1,"Jde o peníze a rozpočet."],
+  ["Vybrat peníze od spolužáků",1,"Jde o peníze."],
+  ["Rozvrhnout den hodinu po hodině",2,"Co budeme dělat na místě, je program."],
+  ["Sepsat, co si vzít s sebou",2,"Výbava patří k tomu, co se bude dít na místě."],
+  ["Domluvit, co dělat, když se někdo ztratí",2,"Pravidla na místě patří k programu dne."]
+ ];
+ const STEPS=[
+  ["Zjistit, kolik nás pojede","Tohle je první krok: bez počtu lidí nic dalšího nespočítáš."],
+  ["Najít spoj a cenu jízdenky","Nejdřív musíš vědět, kolik vás pojede, jinak nevíš, kolik jízdenek hledáš."],
+  ["Spočítat cenu na jednoho žáka","K výpočtu potřebuješ znát cenu jízdenky."],
+  ["Vybrat peníze","Vybírat můžeš, až víš, kolik to vyjde na každého."],
+  ["Koupit jízdenky","Jízdenky se kupují až z vybraných peněz."]
+ ];
+ function m2(){
+  tr={deck:shuf(CARDS.map((c,i)=>i)),pos:0,in:[[],[],[]],err:0,phase:1,ord:[],pool:shuf(STEPS.map((s,i)=>i)),err2:0};
+  swap(map()+head("Mise 2 · rozklad problému","Třídní výlet",`Velký úkol „uspořádat výlet“ nikdo nezvládne najednou. Rozdělíme ho na tři části. Přiřaď každý úkol do správné části.`)+
+  `<div class="deckw"><div id="cardw"></div><div class="bks" id="bks">${PARTS.map(([n,s],i)=>`<button class="bk" data-r="put" data-p="${i}"><b>${n}</b><small>${s}</small><ul></ul></button>`).join("")}</div><div id="tfb" aria-live="polite"></div></div>`);
+  card();
+ }
+ function card(){
+  const w=$("#cardw");if(tr.pos>=tr.deck.length){partB();return}
+  const c=CARDS[tr.deck[tr.pos]];
+  w.innerHTML=`<div class="card2 in" id="card2"><span class="cnum">${tr.pos+1}/${CARDS.length}</span><span>${esc(c[0])}</span></div>`;
+ }
+ function put(b){
+  if(tr.phase!==1||tr.busy)return;const p=+b.dataset.p,c=CARDS[tr.deck[tr.pos]],cd=$("#card2");
+  if(p!==c[1]){tr.err++;cd.classList.remove("in","no");void cd.offsetWidth;cd.classList.add("no");b.classList.remove("bkhit");$("#tfb").innerHTML=`<div class="why"><b>Spíš jinam.</b>Zeptej se: na jakou otázku tenhle úkol odpovídá? Kam, kdy, jak se tam dostaneme, kolik to stojí, nebo co budeme dělat?</div>`;return}
+  tr.busy=true;$("#tfb").innerHTML=`<div class="why"><b>Ano.</b>${esc(c[2])}</div>`;
+  cd.classList.remove("in","no");cd.classList.add("out");
+  b.classList.remove("bkhit");void b.offsetWidth;b.classList.add("bkhit");
+  b.querySelector("ul").insertAdjacentHTML("beforeend",`<li>${esc(c[0])}</li>`);
+  setTimeout(()=>{tr.busy=false;tr.pos++;card()},RMx?0:300);
+ }
+ function partB(){
+  tr.phase=2;addXp(10);
+  $("#cardw").innerHTML="";$("#bks").querySelectorAll("button").forEach(x=>x.disabled=true);
+  $("#tfb").innerHTML=`<div class="why"><b>Hotovo, tři části a ${CARDS.length} úkolů. +10 XP</b>${tr.err?`Spletl(a) ses ${tr.err}×, to nevadí.`:"Bez jediné chyby!"} Části teď můžou řešit tři různé skupiny najednou.</div>
+  <div class="mhead" style="margin-top:22px"><h3>Rozlož část „Doprava a peníze“ na kroky</h3><p>Uvnitř jedné části záleží na pořadí, protože kroky na sobě závisí. Klikej na kroky v tom pořadí, v jakém je musíš udělat.</p></div>
+  <div class="ordw" style="margin-top:12px"><div><h4>Kroky</h4><ul class="pool" id="pool">${tr.pool.map(i=>`<li><button data-r="step" data-s="${i}">${esc(STEPS[i][0])}</button></li>`).join("")}</ul></div><div><h4>Moje pořadí</h4><ol class="done2" id="ord"></ol></div></div><div id="ofb" aria-live="polite" style="margin-top:12px"></div>`;
+  $("#tfb").scrollIntoView({block:"nearest",behavior:RMx?"auto":"smooth"});
+ }
+ function step(b){
+  const s=+b.dataset.s,need=tr.ord.length;
+  if(s!==need){tr.err2++;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#ofb").innerHTML=`<div class="why"><b>Ještě ne.</b>${esc(STEPS[s][1])}</div>`;return}
+  tr.ord.push(s);b.closest("li").remove();
+  $("#ord").insertAdjacentHTML("beforeend",`<li>${esc(STEPS[s][0])}</li>`);$("#ofb").innerHTML="";
+  if(tr.ord.length===STEPS.length){
+   const first=!st.done[1];finish(1,20);
+   $("#ofb").innerHTML=`<div class="why"><b>Výlet je rozložený!${first?" +20 XP":""}</b>Tohle je rozklad problému: velký úkol → části → kroky. Části můžou běžet souběžně, kroky uvnitř části mají pořadí, protože jeden potřebuje výsledek druhého. Stejně programátoři dělí hru na pohyb, kolize, skóre a zvuky.
+   <div class="tree" aria-hidden="true"><span class="tr0">Třídní výlet</span><div class="tr1">${PARTS.map(([n],i)=>`<div><b>${n}</b>${i===1?STEPS.map(x=>x[0]).join(" → "):CARDS.filter(c=>c[1]===i).map(c=>c[0]).join(" · ")}</div>`).join("")}</div></div></div>
+   <div class="row" style="margin-top:14px">${nextBtn(1)}</div>`;
+   $("#ofb .btn").focus({preventScroll:true});
+  }
+ }
+
+ /* ---------- mise 3: falešná mince ---------- */
+ const LET="ABCDEFGHI";
+ function m3(lim){
+  co={pos:Array(9).fill(0),C:new Set([0,1,2,3,4,5,6,7,8]),ok:new Set(),w:0,lim:lim||0,busy:false,end:false,log:[]};
+  swap(map()+head(`Mise 3 · ${lim?"na 2 vážení":"více variant řešení"}`,"Falešná mince",`Jedna z devíti mincí je falešná a je o chlup lehčí. Máš rovnoramenné váhy. Klikáním posílej mince na levou misku, pravou misku a zpět na stůl, pak zvaž. ${lim?"Tentokrát máš jen 2 vážení.":"Najdi ji na co nejméně vážení."}`)+
+  `<div class="bal" id="bal" aria-hidden="false"><i class="post"></i><i class="foot"></i><i class="beam" id="beam"></i><div class="pan l" id="panL" aria-label="Levá miska"><small>levá miska</small></div><div class="pan r" id="panR" aria-label="Pravá miska"><small>pravá miska</small></div></div>
+  <div class="tray" id="tray" aria-label="Stůl"></div>
+  <div class="row"><button class="btn" data-r="weigh">Zvážit</button><button class="tbtn" data-r="reset3">Vše na stůl</button><span class="gstat">Vážení <b id="wn">0</b>${lim?" z 2":""}</span><span class="gstat">Podezřelé <b id="cn">9</b></span></div>
+  <ol class="wlog" id="wlog" aria-live="polite"></ol><div id="cfb"></div>`);
+  drawCoins();
+ }
+ function coinBtn(i){return `<button class="coin${co.ok.has(i)?" ok":""}" data-r="coin" data-c="${i}" aria-label="Mince ${LET[i]}${co.ok.has(i)?", pravá":""}, ${["na stole","na levé misce","na pravé misce"][co.pos[i]]}">${LET[i]}</button>`}
+ function drawCoins(){
+  const z=[[],[],[]];co.pos.forEach((p,i)=>z[p].push(coinBtn(i)));
+  $("#tray").innerHTML=z[0].join("");
+  $("#panL").innerHTML=z[1].join("")+"<small>levá miska</small>";
+  $("#panR").innerHTML=z[2].join("")+"<small>pravá miska</small>";
+ }
+ /* d=1: levá strana lehčí (jde nahoru), d=-1: pravá */
+ function tilt(d){
+  const bm=$("#beam");if(!bm)return;const deg=9*d,half=bm.offsetWidth/2,dy=Math.sin(deg*Math.PI/180)*half;
+  bm.style.setProperty("--rot",deg+"deg");$("#panL").style.setProperty("--py",(-dy)+"px");$("#panR").style.setProperty("--py",dy+"px");
+ }
+ function coin(b){if(co.busy||co.end)return;const i=+b.dataset.c;co.pos[i]=(co.pos[i]+1)%3;tilt(0);drawCoins();const nb=P.querySelector(`[data-c="${i}"]`);nb&&nb.focus({preventScroll:true})}
+ function weigh(){
+  if(co.busy||co.end)return;
+  const L=[],R=[];co.pos.forEach((p,i)=>{if(p===1)L.push(i);if(p===2)R.push(i)});
+  if(!L.length||L.length!==R.length){$("#cfb").innerHTML=`<div class="why"><b>${!L.length&&!R.length?"Misky jsou prázdné.":"Na miskách musí být stejný počet mincí."}</b>Jinak by těžší strana převážila jen kvůli počtu a vážení by ti nic neřeklo.</div>`;return}
+  $("#cfb").innerHTML="";co.w++;$("#wn").textContent=co.w;bump($("#wn"));
+  const C=[...co.C],a=C.filter(i=>L.includes(i)),b=C.filter(i=>R.includes(i)),c=C.filter(i=>!L.includes(i)&&!R.includes(i));
+  /* falešná mince se „chová zlomyslně“: vybere výsledek, který ti řekne nejmíň */
+  const opts=[["=",c],["L",a],["R",b]].sort((x,y)=>y[1].length-x[1].length);
+  const best=opts.filter(o=>o[1].length===opts[0][1].length),pick=best.find(o=>o[0]==="=")||best[Math.floor(Math.random()*best.length)];
+  const res=pick[0],nc=new Set(pick[1]);
+  co.busy=true;tilt(res==="L"?1:res==="R"?-1:0);
+  const txt=res==="="?"rovnováha":res==="L"?"levá miska je lehčí":"pravá miska je lehčí";
+  const before=co.C.size;
+  setTimeout(()=>{
+   for(let i=0;i<9;i++)if(!nc.has(i))co.ok.add(i);
+   co.C=nc;$("#cn").textContent=nc.size;bump($("#cn"));
+   $("#wlog").insertAdjacentHTML("beforeend",`<li>${co.w}. vážení: <b>${L.map(i=>LET[i]).join(" ")}</b> | <b>${R.map(i=>LET[i]).join(" ")}</b> → ${txt}. Podezřelých ${before} → <b>${nc.size}</b>${nc.size&&nc.size<=3?` (${[...nc].map(i=>LET[i]).join(", ")})`:""}.</li>`);
+   co.busy=false;drawCoins();
+   if(nc.size===1)found();
+   else if(co.lim&&co.w>=co.lim)fail();
+   else setTimeout(()=>{if(co.end||co.busy)return;co.pos.fill(0);tilt(0);drawCoins()},1400);
+  },RMx?0:950);
+ }
+ function found(){
+  co.end=true;const f=[...co.C][0];
+  const el=P.querySelector(`[data-c="${f}"]`);if(el)el.classList.add("fake");
+  P.querySelectorAll(".coin").forEach(x=>x.disabled=true);
+  const cmp=`<div class="cmp"><div><b>Na dvě hromádky: 9 → 4 → 2 → 1</b>Až 3 vážení. Váhu využíváš jen jako „vlevo, nebo vpravo“.</div><div><b>Na tři hromádky: 9 → 3 → 1</b>Jen 2 vážení. Rovnováha taky něco říká: falešná je na stole.</div></div>`;
+  if(co.w<=2){const first=!st.done[2];finish(2,20);
+   $("#cfb").innerHTML=`<div class="why"><b>Mince ${LET[f]} je falešná. Na ${co.w} vážení, líp to nejde!${first?" +20 XP":""}</b>Váha má tři výsledky, a tak je nejlepší dělit na tři hromádky. Vybrat lepší způsob dělení je taky algoritmus.${cmp}</div><div class="row" style="margin-top:14px">${nextBtn(2)}<button class="tbtn" data-r="m3">Ještě jednou</button></div>`;
+  }else{
+   $("#cfb").innerHTML=`<div class="why"><b>Mince ${LET[f]} je falešná. Potřeboval(a) jsi ${co.w} vážení.</b>Jde to na dvě. Nápověda: váha má tři možné výsledky, ne dva. Co když rozdělíš mince na tři stejné hromádky?${cmp}</div><div class="row" style="margin-top:14px"><button class="btn" data-r="m3l">Zkusit na 2 vážení</button></div>`;
+  }
+  $("#cfb .btn").focus({preventScroll:true});
+ }
+ function fail(){
+  co.end=true;P.querySelectorAll(".coin").forEach(x=>x.disabled=true);
+  $("#cfb").innerHTML=`<div class="why"><b>Vážení došla. Podezřelé jsou pořád ${[...co.C].map(i=>LET[i]).join(", ")}.</b>Rozděl mince na tři trojice. Dvě trojice dej na váhy. Lehčí strana, nebo při rovnováze trojice na stole, obsahuje falešnou. Pak to samé s jednou trojicí: jedna mince vlevo, jedna vpravo, jedna na stole.</div><div class="row" style="margin-top:14px"><button class="btn" data-r="m3l">Zkusit znovu</button></div>`;
+ }
+
+ /* ---------- mise 4: kvíz ---------- */
+ const Q=[
+  {q:"Seřazený seznam 1 000 žáků podle příjmení. Kolik nejvíc kroků potřebuješ, když vždy otevřeš prostředek zbývající části?",opts:["10","100","500","1 000"],ok:0,why:"Každý krok půlí: 1000, 500, 250 … 1. To je 10 kroků, protože 2 na desátou je 1 024."},
+  {q:"Kdy hledání půlením NEfunguje?",opts:["Když je seznam moc dlouhý","Když seznam není seřazený","Když hledáme číslo, ne slovo"],ok:1,why:"Z prostředku neseřazeného seznamu nepoznáš, jestli máš jít doleva, nebo doprava. Proto se data řadí."},
+  {q:"Hra fungovala ve verzi 1, ve verzi 64 má chybu. Jak nejrychleji najdeš verzi, kde chyba vznikla?",opts:["Zkoušet verze 2, 3, 4 … postupně","Zkusit verzi 32, podle výsledku 16, nebo 48, a tak dál","Zkusit náhodné verze"],ok:1,why:"Půlení najde verzi nejvýš na 6 testů. Programátoři na to mají i nástroj, třeba git bisect."},
+  {q:"Máš naprogramovat hru Had. Co uděláš jako první?",opts:["Napíšu celou hru najednou od prvního řádku","Rozdělím ji na části: pohyb, jídlo, náraz do zdi, skóre","Počkám, až mě to napadne celé"],ok:1,why:"Každou část pak napíšeš a vyzkoušíš zvlášť. Chybu najdeš rychleji, když víš, ve které části je."},
+  {q:"Čtyři lidé mají seřadit 32 písemek podle abecedy. Jak nejrychleji?",opts:["Jeden řadí, ostatní čekají","Každý seřadí 8 písemek, pak se seřazené hromádky slévají","Každý bere písemky náhodně"],ok:1,why:"Rozdělit, vyřešit malé části a výsledky spojit. Na tomhle principu stojí řazení slučováním (merge sort)."},
+  {q:"Kolik vážení stačí na 27 mincí, z nichž jedna je lehčí?",opts:["2","3","9","13"],ok:1,why:"Tři hromádky po devíti: 27 → 9 → 3 → 1. Tři vážení."}
+ ];
+ function m4(){qz={i:0,res:[]};q4()}
+ function q4(){
+  const it=Q[qz.i],prog=`<div class="prog">${Q.map((_,j)=>`<i class="${qz.res[j]===true?"d":qz.res[j]===false?"x":""}"></i>`).join("")}</div>`;
+  if(!it){
+   const good=qz.res.filter(Boolean).length,first=!st.done[3];finish(3,20);
+   swap(map()+head("Mise 4 · výsledek",`${good} z ${Q.length}`,"")+prog+`<div class="why"><b>${good>=5?"Výborně!":good>=3?"Dobrá práce.":"Nevadí, vysvětlení ti pomůžou."}${first?" +20 XP za dokončení mise":""}</b>Půlení, rozklad na části a slévání výsledků potkáš ve vyhledávačích, v GPS i v každé větší hře.</div><div class="row">${nextBtn(3)}<button class="tbtn" data-r="m4">Zkusit kvíz znovu</button></div>`);
+   return;
+  }
+  swap(map()+head(`Mise 4 · otázka ${qz.i+1} z ${Q.length}`,"Kde se to hodí","")+prog+`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,j)=>`<button data-r="qa" data-o="${j}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`);
+ }
+ function qa(b){
+  const it=Q[qz.i],o=+b.dataset.o,good=o===it.ok;
+  P.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.o===it.ok)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
+  if(!good)b.classList.add("no");else addXp(10);
+  qz.res[qz.i]=good;P.querySelectorAll(".prog i")[qz.i].className=good?"d":"x";
+  $("#fb").innerHTML=`<div class="why"><b>${good?"Správně! +10 XP":"Tentokrát ne."}</b>${esc(it.why)}</div><div class="row" style="margin-top:14px"><button class="btn" data-r="qn">${qz.i+1<Q.length?"Pokračovat":"Výsledek"}</button></div>`;
+  $("#fb .btn").focus({preventScroll:true});
+ }
+
+ /* ---------- shrnutí ---------- */
+ function summary(){
+  lv=-1;
+  swap(map()+head("Mise splněna","Rozděl a panuj máš v kapse","Tři věci, které si z toho odnes:")+
+  `<div class="sumg">${[["Půl na půl","V seřazených datech vyřadíš každým krokem polovinu. Milion položek prohledáš na 20 kroků."],["Rozlož na části","Velký problém rozděl na části, které jdou řešit zvlášť, a části na kroky ve správném pořadí."],["Hledej lepší dělení","Stejný problém jde rozdělit různě. Tři hromádky na vahách porazí dvě. Porovnávej varianty."]].map(([t,x],i)=>`<div style="--i:${i}"><b>${t}</b><span>${x}</span></div>`).join("")}</div>
+  <div class="row"><button class="btn" data-next="python">Další cvičení: Co vypíše Python?</button><button class="tbtn" data-r="again2">Projít mise znovu</button></div>`);
+ }
+
+ function act(b){
+  const r=b.dataset.r;
+  if(r==="lv"){open(+b.dataset.l);return}
+  if(r==="sum"){summary();return}
+  if(r==="mid"){const i=$("#gin");i.value=Math.floor((g.lo+g.hi)/2);i.focus();return}
+  if(r==="pred"){pred(b);return}
+  if(r==="ch"){lv=0;m1(1);return}
+  if(r==="put"){put(b);return}
+  if(r==="step"){step(b);return}
+  if(r==="coin"){coin(b);return}
+  if(r==="weigh"){weigh();return}
+  if(r==="reset3"){if(co.busy||co.end)return;co.pos.fill(0);tilt(0);drawCoins();return}
+  if(r==="m3"){m3(0);return}
+  if(r==="m3l"){m3(2);return}
+  if(r==="qa"){qa(b);return}
+  if(r==="qn"){qz.i++;q4();return}
+  if(r==="m4"){m4();return}
+  if(r==="again2"){st.done=[0,0,0,0];save();open(0);return}
+ }
+ P.addEventListener("submit",e=>{if(e.target.id==="gform"){e.preventDefault();guess()}});
+ return {start,act,open,state:()=>({st,g,co,tr,qz})};
+})();
 const fromHash=()=>{const k=location.hash.slice(1);if(sets[k]&&k!==cur)openEx(k)};
 addEventListener("hashchange",fromHash);
 const h0=location.hash.slice(1);openEx(sets[h0]?h0:store.get("ij-ex","odkazy"));
