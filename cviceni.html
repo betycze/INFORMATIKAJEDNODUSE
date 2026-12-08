@@ -70,6 +70,37 @@ pre.mini{font-size:15px}.cm{color:#8fd3a7}
 .bits button:active{transform:scale(.94)}
 .bump{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .sum{transition:color .3s}.sum.hit{color:var(--ok)}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.blv{position:relative;display:inline-flex;gap:0;padding:4px;border:2px solid var(--line);border-radius:99px;background:var(--bg)}
+.blv button{position:relative;z-index:1;border:0;background:none;color:var(--ink);font-weight:700;padding:8px 16px;border-radius:99px;display:flex;align-items:baseline;gap:6px;min-height:40px;transition:color .3s}
+.blv button small{font-weight:500;font-size:12px;opacity:.7}
+.blv button[aria-checked=true]{color:var(--bg)}
+.blvpill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:99px;background:var(--ink);transition:transform .42s cubic-bezier(.3,1.25,.5,1),width .42s cubic-bezier(.3,1.25,.5,1)}
+.bstreak{font-weight:700;color:var(--mute);transition:color .3s}.bstreak b{font-family:"JetBrains Mono",monospace}.bstreak.on{color:var(--pt)}
+.bdesc{color:var(--mute);margin:4px 0 0;font-size:15px}
+.brow{align-items:center;justify-content:space-between}.bkeys{flex:1 1 200px}
+.bits.hard button{position:relative}
+.bits.hard button.bx{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 30%,transparent)}
+.bits.hard button.bx::after{content:"";position:absolute;left:30%;right:30%;bottom:2px;height:3px;border-radius:2px;background:currentColor;animation:ldblink 1.05s steps(1) infinite}
+.bits.blind button small{letter-spacing:.1em}
+.bits button.bad{border-color:#d0342c;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.bits button:disabled{cursor:default;opacity:1}
+.bits button.won{animation:bwin .5s calc(var(--d)*45ms) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bwin{0%{transform:none}40%{transform:translateY(-6px)}100%{transform:none}}
+.bits.shake{animation:bshk .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes bshk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.why.miss b{color:#b42318}
+.brow .gone{visibility:hidden;opacity:0}.bkeys,.brow [data-skip]{transition:opacity .3s}
+.bnext{animation:fbin .35s cubic-bezier(.2,.8,.2,1) both}
+@media(pointer:coarse){.bkeys{display:none}}
+.bchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:12px 0 8px}
+.bchain .mono{display:inline-block;min-width:2.4em;text-align:center;padding:4px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.bchain .bc0{border-color:var(--ink)}
+.bcs{display:inline-flex;align-items:center;gap:4px;animation:fbin .45s calc(.15s + var(--d)*.16s) cubic-bezier(.2,.8,.2,1) both}
+.bcs em{font-style:normal;font-size:13px;font-weight:700;color:var(--pt);padding:0 2px}
+.bcs:last-child .mono{border-color:var(--p);color:var(--pt)}
+@media(prefers-reduced-motion:reduce){.blvpill,.bcs,.bits.shake,.bits button.won{transition:none;animation:none}}
+@media(max-width:600px){.blv button{padding:8px 11px}.blv button small{display:none}}
 .xp{position:relative}
 .xpfly{position:absolute;right:8px;top:-4px;font-weight:700;color:var(--pt);pointer-events:none;animation:fly .9s ease-out forwards}
 @keyframes fly{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
@@ -365,7 +396,7 @@ const intro={
  odkazy:{lead:"Podvodníci posílají SMS a e-maily s odkazy, které vypadají jako banka, pošta nebo sociální síť. Naučíš se přečíst adresu tak, abys poznal(a), kam opravdu vede.",len:"6 otázek, asi 3 minuty",
   pic:`<div class="anat" aria-label="Rozbor webové adresy"><div class="anat-url mono"><span class="p1">https://</span><span class="p2">login.seznam.cz.</span><span class="p3">secure-prihlaseni.net</span><span class="p4">/ucet</span></div><div class="anat-lab"><span class="p1">protokol</span><span class="p2">cokoliv, klidně lež</span><span class="p3">skutečná doména</span><span class="p4">stránka na webu</span></div></div>`,
   tips:[["Hledej první lomítko","Skutečná doména je to, co stojí těsně před ním, zprava doleva. Všechno vlevo si útočník napíše, jak chce."],["Pozor na záměny znaků","Číslice 1 místo písmene l, 0 místo o, rn místo m. Na mobilu to skoro nejde poznat."],["Podezřelé koncovky a pomlčky","Adresy jako ceska-posta-doruceni.top nebo .info, které se tváří oficiálně."],["Tlak na čas a malá platba","„Do 24 hodin“, „doplaťte 29 Kč“. Malá částka má jen získat číslo tvé karty."],["Když váháš, neklikej","Napiš adresu služby ručně nebo otevři její oficiální aplikaci."]]},
- binar:{lead:"Počítač zná jen dva stavy: proud teče, nebo neteče. Z nul a jedniček ale složí jakékoli číslo, písmeno i barvu. Vyzkoušíš si, jak na to.",len:"bez omezení, každé číslo +10 XP",
+ binar:{lead:"Počítač zná jen dva stavy: proud teče, nebo neteče. Z nul a jedniček ale složí jakékoli číslo, písmeno i barvu. Vyzkoušíš si, jak na to.",len:"3 obtížnosti, za každé číslo 10 až 30 XP",
   pic:`<div class="bdemo" aria-label="Příklad: 13 je 00001101">${[128,64,32,16,8,4,2,1].map(n=>`<div class="${[8,4,1].includes(n)?"on":""}"><b class="mono">${[8,4,1].includes(n)?1:0}</b><small>${n}</small></div>`).join("")}<p>8 + 4 + 1 = <b>13</b></p></div>`,
   tips:[["Každý bit má svou hodnotu","Zprava 1, 2, 4, 8 a dál vždy dvakrát víc. Osm bitů je jeden bajt."],["Sčítej rozsvícené","Číslo je součet hodnot bitů, které jsou na 1."],["Začni od největšího","Najdi největší hodnotu, která se do čísla vejde, odečti ji a pokračuj se zbytkem."],["Největší číslo z 8 bitů","Je 255, když svítí všechny. Proto má barva na monitoru 256 odstínů na kanál."]]},
  rozdel:{lead:"Velký problém je těžký, rozdělený na malé kousky je snadný. Takhle hledá počítač v milionech záznamů, takhle programátoři staví hry. Projdeš čtyři mise: hádání čísla, třídní výlet, falešnou minci na vahách a kvíz.",len:"4 mise, asi 15 minut, až 110 XP",
@@ -448,23 +479,82 @@ P.addEventListener("click",e=>{
   $("#fb").innerHTML=`<div class="why"><b>${good?"Správně! +10 XP":"Tentokrát ne."}</b>${esc(it.why)}</div><div class="row" style="margin-top:14px"><button class="btn" id="nx">${st.i+1<sets[cur].items.length?"Pokračovat":"Výsledek"}</button></div>`;
   $("#nx").focus({preventScroll:true});
  }
- if(b.dataset.bit!=null){bin.on[+b.dataset.bit]^=1;drawBin()}
+ if(b.dataset.bit!=null){binTap(+b.dataset.bit);return}
+ if(b.dataset.bl!=null){setBinLv(+b.dataset.bl);return}
+ if(b.id==="bchk"){binCheck();return}
+ if(b.id==="bshow"){binShow();return}
  if(b.id==="newbin")newBin();
 });
-const bin={t:0,on:[],done:false};
-function newBin(){bin.t=1+Math.floor(Math.random()*255);bin.on=[0,0,0,0,0,0,0,0];bin.done=false;
- swap(`<p class="q">Rozsviť správné bity, aby vyšlo číslo <span class="mono" style="color:var(--pt)">${bin.t}</span></p><div class="bits" id="bits"></div><div class="row" style="justify-content:space-between"><div><small style="color:var(--mute)">Zatím máš</small><div class="sum" id="sum">0</div></div><button class="btn ghost" id="newbin">Jiné číslo</button></div><div id="bfb"><p class="sample">Každý bit má hodnotu dvakrát větší než ten vpravo od něj. Začni od největšího, který se do čísla vejde.</p></div>`);
- drawBin()}
+/* Binární čísla: tři obtížnosti */
+const BLV=[{n:"Lehká",d:"Vidíš průběžný součet.",xp:10},{n:"Těžká",d:"Zapiš celou řadu bitů, součet uvidíš až po kontrole.",xp:20},{n:"Mistr",d:"Bez hodnot pod bity. Musíš je znát nazpaměť.",xp:30}];
+const BV=[128,64,32,16,8,4,2,1];
+const bin=Object.assign({t:0,on:[],done:false,lv:0,pos:0,tries:0,streak:0},(()=>{const x=store.get("ij-binar",{});return{lv:[0,1,2].includes(x.lv)?x.lv:0}})());
+window.__bin=bin;
+const bval=a=>BV.reduce((s,n,j)=>s+(a[j]?n:0),0);
+function newBin(){
+ let t;do{t=bin.lv===0?1+Math.floor(Math.random()*255):[...Array(8)].map(()=>Math.random()<.5).reduce((s,o,j)=>s+(o?BV[j]:0),0)}while(t===bin.t||t<(bin.lv?20:1)||bin.lv&&BV.filter(n=>t&n).length<3);
+ bin.t=t;bin.on=[0,0,0,0,0,0,0,0];bin.done=false;bin.pos=0;bin.tries=0;
+ const L=BLV[bin.lv];
+ const q=bin.lv===0?`Rozsviť správné bity, aby vyšlo číslo <span class="mono" style="color:var(--pt)">${t}</span>`:`Zapiš číslo <span class="mono" style="color:var(--pt)">${t}</span> osmi bity, jak půjdou za sebou`;
+ const low=bin.lv===0?`<div><small style="color:var(--mute)">Zatím máš</small><div class="sum" id="sum">0</div></div><button class="btn ghost" id="newbin" data-skip>Jiné číslo</button>`:`<button class="btn" id="bchk">Zkontrolovat</button><span class="bkeys note">Na klávesnici piš 0 a 1, šipkami se posouváš, Enter zkontroluje.</span><button class="btn ghost" id="newbin" data-skip style="margin-left:auto">Jiné číslo</button>`;
+ const tip=bin.lv===0?"Každý bit má hodnotu dvakrát větší než ten vpravo od něj. Začni od největšího, který se do čísla vejde.":bin.lv===1?"Jdi zleva: vejde se 128 do čísla? Pokud ano, napiš 1 a odečti. Pak 64, 32 a tak dál až k 1.":"Hodnoty pod bity tu nejsou. Pamatuj si: nejpravější bit je 1 a každý další doleva má dvakrát víc.";
+ swap(`<div class="bhead"><div class="blv" role="radiogroup" aria-label="Obtížnost">${BLV.map((x,i)=>`<button role="radio" data-bl="${i}" aria-checked="${i===bin.lv}">${x.n}<small>+${x.xp} XP</small></button>`).join("")}<i class="blvpill" aria-hidden="true"></i></div><span class="bstreak${bin.streak?" on":""}" id="bstreak">Série <b>${bin.streak}</b></span></div><p class="bdesc">${L.d}</p><p class="q">${q}</p><div class="bits${bin.lv?" hard":""}${bin.lv===2?" blind":""}" id="bits"></div><div class="row brow">${low}</div><div id="bfb"><p class="sample">${tip}</p></div>`);
+ pillBin(false);drawBin()}
+function pillBin(anim){const g=P.querySelector(".blv"),b=g&&g.querySelector(`[data-bl="${bin.lv}"]`),p=g&&g.querySelector(".blvpill");if(!b)return;if(!anim)p.style.transition="none";p.style.width=b.offsetWidth+"px";p.style.transform=`translateX(${b.offsetLeft-4}px)`;if(!anim){void p.offsetWidth;p.style.transition=""}}
+function setBinLv(i){if(i===bin.lv)return;bin.lv=i;store.set("ij-binar",{lv:i});
+ const g=P.querySelector(".blv");if(g){for(const b of g.querySelectorAll("[data-bl]"))b.setAttribute("aria-checked",+b.dataset.bl===i);pillBin(true)}
+ setTimeout(newBin,RMx?0:260)}
+function binTap(j){if(bin.done)return;bin.on[j]^=1;if(bin.lv)bin.pos=Math.min(7,j+1);clearBad();drawBin()}
+function clearBad(){P.querySelectorAll(".bits .bad").forEach(x=>x.classList.remove("bad"))}
 function drawBin(){
- const v=[128,64,32,16,8,4,2,1];
- const bb=$("#bits");
- if(bb.children.length!==8)bb.innerHTML=v.map((n,j)=>`<button data-bit="${j}" aria-label="bit ${n}"><b>0</b><small>${n}</small></button>`).join("");
- [...bb.children].forEach((el,j)=>{const on=!!bin.on[j];if(el.classList.contains("on")!==on){el.classList.toggle("on",on);bump(el)}el.setAttribute("aria-pressed",on);el.querySelector("b").textContent=bin.on[j]});
- const s=v.reduce((a,n,j)=>a+(bin.on[j]?n:0),0);
+ const bb=$("#bits");if(!bb)return;
+ if(bb.children.length!==8)bb.innerHTML=BV.map((n,j)=>`<button data-bit="${j}" aria-label="bit ${bin.lv===2?j+1+". zleva":n}"><b>0</b><small>${bin.lv===2?"?":n}</small></button>`).join("");
+ [...bb.children].forEach((el,j)=>{const on=!!bin.on[j];if(el.classList.contains("on")!==on){el.classList.toggle("on",on);bump(el)}el.setAttribute("aria-pressed",on);el.querySelector("b").textContent=bin.on[j];el.classList.toggle("bx",!!bin.lv&&!bin.done&&j===bin.pos)});
+ if(bin.lv)return;
+ const s=bval(bin.on);
  const se=$("#sum");if(se.textContent!==String(s)){se.textContent=s;bump(se)}
  se.classList.toggle("hit",s===bin.t);
- if(s===bin.t&&!bin.done){bin.done=true;addXp(10);$("#bfb").innerHTML=`<div class="why"><b>Přesně tak! +10 XP</b>${bin.t} ve dvojkové soustavě je <span class="mono">${bin.on.join("")}</span>.</div><div class="row" style="margin-top:14px"><button class="btn" id="newbin">Další číslo</button></div>`}
+ if(s===bin.t&&!bin.done)binWin(10)
 }
+function chain(t){const st=[];let r=t;BV.forEach(n=>{if(r>=n){st.push([n,r-n]);r-=n}});
+ return `<div class="bchain" aria-label="Postup rozkladu">${`<span class="bc0 mono">${t}</span>`}${st.map(([n,r],i)=>`<span class="bcs" style="--d:${i}"><em>− ${n}</em><span class="mono">${r}</span></span>`).join("")}</div>`}
+function binWin(x,shown){
+ bin.done=true;
+ if(!shown){bin.streak++;addXp(x)}else bin.streak=0;
+ const se=$("#bstreak");if(se){se.querySelector("b").textContent=bin.streak;se.classList.toggle("on",bin.streak>0);if(!shown)bump(se)}
+ P.querySelectorAll(".bits button").forEach((el,j)=>{el.classList.remove("bx","bad");el.disabled=true;if(bin.on[j])el.classList.add("won");el.style.setProperty("--d",j)});
+ const ones=BV.filter((n,j)=>bin.on[j]);
+ const sk=P.querySelector("[data-skip]");if(sk){sk.classList.add("gone");sk.disabled=true;sk.removeAttribute("id")}
+ const kh=P.querySelector(".bkeys");if(kh)kh.classList.add("gone");
+ const b=$("#bchk");let nb;
+ if(b){nb=document.createElement("button");nb.className="btn bnext";nb.id="newbin";nb.textContent="Další číslo";b.replaceWith(nb)}
+ $("#bfb").innerHTML=`<div class="why"><b>${shown?"Takhle se to rozkládá":"Přesně tak! +"+x+" XP"}</b>${bin.t} ve dvojkové soustavě je <span class="mono">${bin.on.join("")}</span>, protože ${ones.join(" + ")} = ${bin.t}.${chain(bin.t)}<span class="note">Odečítáš vždy největší hodnotu, která se do zbytku vejde. Kde odečítáš, je 1, jinde 0.</span></div>${nb?"":`<div class="row" style="margin-top:14px"><button class="btn" id="newbin">Další číslo</button></div>`}`;
+ $("#newbin").focus({preventScroll:true})
+}
+function binCheck(){
+ if(bin.done)return;
+ const s=bval(bin.on);
+ if(s===bin.t){binWin(bin.tries?Math.max(5,BLV[bin.lv].xp-5*bin.tries):BLV[bin.lv].xp);return}
+ bin.tries++;bin.streak=0;const se=$("#bstreak");if(se){se.querySelector("b").textContent=0;se.classList.remove("on")}
+ const bb=$("#bits");bb.classList.remove("shake");void bb.offsetWidth;bb.classList.add("shake");
+ const want=BV.map(n=>bin.t&n?1:0),bad=want.findIndex((w,j)=>w!==bin.on[j]);
+ let msg;
+ if(bin.lv===1){msg=`Tvoje řada <span class="mono">${bin.on.join("")}</span> dává ${s}, ale chceš ${bin.t}. ${s>bin.t?`Je to o ${s-bin.t} víc.`:`Chybí ti ${bin.t-s}.`} Podívej se na bit s hodnotou ${BV[bad]}.`;bb.children[bad].classList.add("bad")}
+ else msg=`Tvoje řada dává ${s}. To je ${s>bin.t?"moc":"málo"}${bin.tries>1?`, o ${Math.abs(s-bin.t)}`:""}.`;
+ $("#bfb").innerHTML=`<div class="why miss"><b>Ještě ne${bin.tries>1?` (${bin.tries}. pokus)`:""}</b>${msg}</div>${bin.tries>=2?`<div class="row" style="margin-top:14px"><button class="btn ghost" id="bshow">Ukaž postup</button></div>`:""}`
+}
+function binShow(){bin.on=BV.map(n=>bin.t&n?1:0);drawBin();binWin(0,true)}
+addEventListener("keydown",e=>{
+ if(cur!=="binar"||!bin.lv||bin.done||!$("#bits")||e.ctrlKey||e.metaKey||e.altKey)return;
+ const ae=document.activeElement;if(ae&&/input|textarea|select/i.test(ae.tagName))return;
+ const k=e.key;
+ if(k==="0"||k==="1"){e.preventDefault();bin.on[bin.pos]=+k;const el=$("#bits").children[bin.pos];bump(el);bin.pos=Math.min(7,bin.pos+1);clearBad();drawBin()}
+ else if(k==="ArrowRight"){e.preventDefault();bin.pos=Math.min(7,bin.pos+1);drawBin()}
+ else if(k==="ArrowLeft"){e.preventDefault();bin.pos=Math.max(0,bin.pos-1);drawBin()}
+ else if(k==="Backspace"){e.preventDefault();if(bin.pos>0&&!(bin.pos===7&&bin.on[7]))bin.pos--;bin.on[bin.pos]=0;drawBin()}
+ else if(k==="Enter"&&!(ae&&ae.tagName==="BUTTON"&&ae.dataset.bit==null)){e.preventDefault();binCheck()}
+});
+addEventListener("resize",()=>{if(cur==="binar")pillBin(false)});
 const RMx=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Rozděl a panuj: čtyři mise */
 const RZ=(()=>{
