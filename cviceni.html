@@ -114,7 +114,7 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 .ldr.out{transition:opacity .22s ease,transform .22s ease;opacity:0;transform:scale(.98)}
 @keyframes ldup{from{opacity:0;transform:translateY(8px)}}
 .ldl{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 24px -10px rgb(0 0 0/.45);animation:ldin .6s cubic-bezier(.2,.9,.3,1.15) both!important}
-.ldchev{stroke-dasharray:1;stroke-dashoffset:1;animation:lddraw .6s .15s cubic-bezier(.65,0,.35,1) forwards,ldnudge 1.4s .8s cubic-bezier(.45,0,.55,1) infinite}
+.ldchev{stroke-dasharray:1;stroke-dashoffset:1;animation:lddraw .75s .18s cubic-bezier(.65,0,.35,1) forwards,ldnudge 1.4s 1s cubic-bezier(.45,0,.55,1) infinite}
 .ldcur{animation:ldblink 1.05s ease-in-out infinite}
 @keyframes ldblink{0%,45%{opacity:1}55%,95%{opacity:.15}100%{opacity:1}}
 @keyframes ldin{from{opacity:0;transform:scale(.82) translateY(6px)}}
@@ -122,7 +122,7 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 @keyframes ldnudge{50%{transform:translateX(2px)}}
 .ldtx{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .ldp{color:var(--pt);font-weight:700}
-.ldty{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--a);animation:ldtype .75s .3s steps(var(--n)) forwards}
+.ldty{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--a);animation:ldtype 1s .35s steps(var(--n)) forwards}
 @keyframes ldtype{to{width:calc(var(--n)*1ch)}}
 .ldn{font-size:14px;color:var(--mute)}
 .ldbar{width:180px;height:4px;border-radius:2px;background:var(--soft);overflow:hidden}
@@ -386,7 +386,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 const P=$("#player");
 /* načítací obrazovka mezi cvičeními ve stylu loga >_ */
 let ldT=0;
-const LD_MS=matchMedia("(prefers-reduced-motion: reduce)").matches?150:1150;
+const LD_MS=matchMedia("(prefers-reduced-motion: reduce)").matches?150:1650;
 function loader(k){
  return `<div class="ldr" role="status" aria-live="polite"><svg class="ldl" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#121212"/><path class="ldchev" d="M9 13l7 7-7 7" fill="none" stroke="#2fd16f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><rect class="ldcur" x="19" y="25" width="12" height="3.6" rx="1.8" fill="var(--a)"/></svg><p class="ldtx mono"><span class="ldp">&gt;_</span> <span class="ldty" style="--n:${("cviceni/"+k).length}">cviceni/${k}</span></p><p class="ldn">Načítám: ${esc(sets[k].name)}</p><div class="ldbar" aria-hidden="true"><i style="animation-duration:${LD_MS}ms"></i></div></div>`;
 }
