@@ -210,6 +210,9 @@ kbd{flex:none;color:#8a9096;border:1px solid #3a3f44;border-radius:6px;padding:1
 .card2 .cnum{flex:none;font:500 13px "JetBrains Mono",monospace;opacity:.7}
 .card2.in{animation:cardin .45s cubic-bezier(.2,.8,.2,1) both}
 .card2.out{animation:cardout .32s ease-in forwards}
+.card2{transition:background-color .3s,color .3s}
+.card2.ans{background:var(--ok);color:#fff}
+.card2.ans>span:last-child::after{content:"  ✓"}
 .card2.no{animation:shake .4s ease}
 @keyframes cardin{from{opacity:0;transform:translateY(-14px) rotate(-1.5deg)}}
 @keyframes cardout{to{opacity:0;transform:translateY(24px) scale(.94)}}
@@ -719,13 +722,17 @@ const RZ=(()=>{
  function put(b){
   if(tr.phase!==1||tr.busy)return;const p=+b.dataset.p,c=CARDS[tr.deck[tr.pos]],cd=$("#card2");
   if(p!==c[1]){tr.err++;cd.classList.remove("in","no");void cd.offsetWidth;cd.classList.add("no");b.classList.remove("bkhit");$("#tfb").innerHTML=`<div class="why"><b>Spíš jinam.</b>Zeptej se: na jakou otázku tenhle úkol odpovídá? Kam, kdy, jak se tam dostaneme, kolik to stojí, nebo co budeme dělat?</div>`;return}
-  tr.busy=true;$("#tfb").innerHTML=`<div class="why"><b>Ano.</b>${esc(c[2])}</div>`;
-  cd.classList.remove("in","no");cd.classList.add("out");
+  tr.busy=true;const last=tr.pos+1>=tr.deck.length;
+  $("#tfb").innerHTML=`<div class="why"><b>Ano.</b>${esc(c[2])}</div>${last?"":`<div class="row" style="margin-top:12px"><button class="btn" data-r="nx2">Další karta →</button></div>`}`;
+  cd.classList.remove("in","no");if(last)cd.classList.add("out");else cd.classList.add("ans");
   b.classList.remove("bkhit");void b.offsetWidth;b.classList.add("bkhit");
   b.querySelector("ul").insertAdjacentHTML("beforeend",`<li>${esc(c[0])}</li>`);
-  setTimeout(()=>{tr.busy=false;tr.pos++;card()},RMx?0:300);
+  if(last){setTimeout(()=>{tr.busy=false;tr.pos++;card()},RMx?0:300);return}
+  const nb=P.querySelector('[data-r="nx2"]');if(nb)nb.focus({preventScroll:true});
  }
+ function next2(){if(!tr.busy)return;tr.busy=false;$("#tfb").innerHTML="";P.querySelectorAll(".bk.bkhit").forEach(x=>x.classList.remove("bkhit"));const cd=$("#card2");if(cd){cd.classList.remove("ans");cd.classList.add("out")};tr.pos++;setTimeout(card,RMx?0:260)}
  function partB(){
+  P.querySelectorAll(".bk.bkhit").forEach(x=>x.classList.remove("bkhit"));
   tr.phase=2;addXp(10);
   $("#cardw").innerHTML="";$("#bks").querySelectorAll("button").forEach(x=>x.disabled=true);
   $("#tfb").innerHTML=`<div class="why"><b>Hotovo, tři části a ${CARDS.length} úkolů. +10 XP</b>${tr.err?`Spletl(a) ses ${tr.err}×, to nevadí.`:"Bez jediné chyby!"} Části teď můžou řešit tři různé skupiny najednou.</div>
@@ -896,6 +903,7 @@ const RZ=(()=>{
   if(r==="pred"){pred(b);return}
   if(r==="ch"){lv=0;m1(1);return}
   if(r==="put"){put(b);return}
+  if(r==="nx2"){next2();return}
   if(r==="step"){step(b);return}
   if(r==="coin"){coin(b);return}
   if(r==="weigh"){weigh();return}
@@ -953,13 +961,17 @@ const DS=(()=>{
  function put(b){
   if(sr.busy||sr.pos>=sr.deck.length)return;const p=+b.dataset.p,c=CARDS[sr.deck[sr.pos]],cd=$("#card2");
   if(p!==c[1]){sr.err++;cd.classList.remove("in","no");void cd.offsetWidth;cd.classList.add("no");$("#tfb").innerHTML=`<div class="why miss"><b>Spíš ne.</b>Zeptej se: udělal(a) jsem to já, nebo se to stalo samo, bez mého kliknutí?</div>`;return}
-  sr.busy=true;$("#tfb").innerHTML=`<div class="why"><b>Ano.</b>${esc(c[2])}</div>`;
-  cd.classList.remove("in","no");cd.classList.add("out");
+  sr.busy=true;const last=sr.pos+1>=sr.deck.length;
+  $("#tfb").innerHTML=`<div class="why"><b>Ano.</b>${esc(c[2])}</div>${last?"":`<div class="row" style="margin-top:12px"><button class="btn" data-d="nx1">Další karta →</button></div>`}`;
+  cd.classList.remove("in","no");if(last)cd.classList.add("out");else cd.classList.add("ans");
   b.classList.remove("bkhit");void b.offsetWidth;b.classList.add("bkhit");
   b.querySelector("ul").insertAdjacentHTML("beforeend",`<li>${esc(c[0])}</li>`);
-  setTimeout(()=>{sr.busy=false;sr.pos++;card()},RMx?0:300);
+  if(last){setTimeout(()=>{sr.pos++;card()},RMx?0:300);return}
+  const nb=P.querySelector('[data-d="nx1"]');if(nb)nb.focus({preventScroll:true});
  }
+ function next1(){if(!sr.busy)return;sr.busy=false;$("#tfb").innerHTML="";P.querySelectorAll(".bk.bkhit").forEach(x=>x.classList.remove("bkhit"));const cd=$("#card2");if(cd){cd.classList.remove("ans");cd.classList.add("out")};sr.pos++;setTimeout(card,RMx?0:260)}
  function m1done(){
+  P.querySelectorAll(".bk.bkhit").forEach(x=>x.classList.remove("bkhit"));
   const first=!st.done[0];finish(0,20);
   $("#bks").querySelectorAll("button").forEach(x=>x.disabled=true);
   $("#tfb").innerHTML=`<div class="why"><b>Hotovo${sr.err?`, ${sr.err}× vedle`:" bez chyby"}!${first?" +20 XP":""}</b>Pasivní stopa je zrádná, protože o ní nevíš. Část jde vypnout: historii polohy, personalizované reklamy, oprávnění aplikací. Aktivní stopu máš v rukou ty.</div><div class="row" style="margin-top:14px">${nextBtn(0)}<button class="tbtn" data-d="m1">Zkusit znovu</button></div>`;
@@ -1061,6 +1073,7 @@ const DS=(()=>{
   if(r==="sum"){summary();return}
   if(r==="put"){put(b);return}
   if(r==="m1"){m1();return}
+  if(r==="nx1"){next1();return}
   if(r==="m2"){m2();return}
   if(r==="m3"){m3();return}
   if(r==="hint"){hint();return}
