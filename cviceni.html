@@ -360,6 +360,46 @@ html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:non
 .todo button.on i{background:var(--p);border-color:var(--p)}
 .todo button.on i::after{content:"✓";color:#fff;font-size:12px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.post2,.w,.dos li,.sit{animation:none!important}}
+/* chytře s AI: chat */
+.aiw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+.aiw.w2{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.aiside,.aimain{display:grid;gap:12px;align-content:start}
+@media(max-width:820px){.aiw,.aiw.w2{grid-template-columns:minmax(0,1fr)}}
+.goal{background:var(--soft);border-radius:14px;padding:12px 14px;border-left:4px solid var(--a);font-size:15px}
+.goal b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+.pbr{display:grid;gap:6px}.pbr>small{font-weight:700;font-size:13px;color:var(--mute)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 11px;font-size:14px;text-align:left;transition:border-color .2s,background-color .2s,transform .15s}
+@media(hover:hover){.chips2 button:hover:not(:disabled){border-color:var(--ink)}}
+.chips2 button[aria-pressed=true]{border-color:var(--p);background:var(--ptint);font-weight:600}
+.chips2 button:active:not(:disabled){transform:scale(.97)}
+.chips2 button:disabled{opacity:.55;cursor:default}
+.ptx{border:2px dashed var(--line);border-radius:14px;padding:10px 12px;min-height:64px;font-size:15px;line-height:1.5}
+.ptx:empty::before{content:"Tvůj prompt se poskládá tady…";color:var(--mute)}
+.ptx span{animation:fbin .3s cubic-bezier(.2,.8,.2,1) both}
+.aic{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.aich{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--line)}
+.aich small{color:var(--mute);font-size:12px;margin-left:auto}
+.aiav{width:28px;height:28px;border-radius:8px;background:#121212;color:var(--a);display:grid;place-items:center;font-size:14px}
+.ail{display:flex;flex-direction:column;gap:10px;padding:14px;height:400px;overflow:auto;overscroll-behavior:contain;background:var(--soft)}
+.am{max-width:88%;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.5;animation:fbin .35s cubic-bezier(.2,.8,.2,1) both;flex:none}
+.am.me{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:4px}
+.am.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.am.sys{align-self:center;max-width:94%;font-size:13px;background:color-mix(in srgb,var(--a) 24%,var(--bg));border-radius:10px;padding:6px 12px;text-align:center}
+.am p{margin:0 0 6px}.am p:last-child{margin:0}.am ul,.am ol{margin:4px 0;padding-left:20px}.am h4{margin:0 0 6px;font-size:16px}
+.am .poem{font-style:italic}
+.am.typing{display:flex;gap:4px;padding:14px 16px}
+.am.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:tdot 1s infinite}
+.am.typing i:nth-child(2){animation-delay:.15s}.am.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.tw{opacity:0;transition:opacity .25s}.tw.on{opacity:1}
+.aiopt{display:grid;gap:8px}.aiopt:empty{display:none}
+.aiopt button{text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:15px;transition:border-color .2s,transform .15s;animation:fbin .35s cubic-bezier(.2,.8,.2,1) both}
+@media(hover:hover){.aiopt button:hover{border-color:var(--p)}}
+.aiopt button:active{transform:scale(.98)}
+.why .iss{margin:6px 0;padding-left:18px;display:grid;gap:3px}
+@media(max-width:820px){.ail{height:360px}}
+@media(prefers-reduced-motion:reduce){.am,.tw,.aiopt button,.ptx span{animation:none!important;transition:none!important;opacity:1}}
 @media(prefers-reduced-motion:reduce){.rin,.rmk,.beam,.pan,.coin,.chain span,.card2,.bk,.glog li,.done2 li,.wlog li,.sumg div{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -446,12 +486,7 @@ const sets={
   {q:"Co program vypíše?",code:'a = "5"\nb = 2\nprint(a * b)',opts:["10","55","7","Chybu"],ok:1,why:"a je text, ne číslo. Text krát 2 znamená zopakovat ho dvakrát: „55“."},
   {q:"Co program vypíše?",code:"n = 10\nwhile n > 1:\n    n = n // 2\nprint(n)",opts:["0","1","2","5"],ok:1,why:"// je celočíselné dělení: 10, 5, 2, 1. U jedničky cyklus skončí."}
  ]},
- ai:{name:"Chytře s AI",items:[
-  {q:"Potřebuješ se naučit na test z dějepisu. Který prompt dá lepší výsledek?",opts:["„shrň husity“","„Shrň husitské války do 6 bodů pro 1. ročník SŠ, s letopočty a hlavními osobnostmi, a na konci mi polož 3 kontrolní otázky.“"],ok:1,why:"Dobrý prompt říká, pro koho, v jakém rozsahu a v jaké podobě. A nechat se z látky vyzkoušet je lepší než ji jen přečíst."},
-  {q:"Chatbot ti napsal přesné datum a citát slavné osobnosti do referátu. Co uděláš?",opts:["Použiju to, AI to ví","Ověřím to v učebnici nebo encyklopedii"],ok:1,why:"Jazykové modely umí znít jistě, i když si údaj vymyslí. Fakta a citace vždy ověř v jiném zdroji."},
-  {q:"Co do veřejného chatbota nepatří?",opts:["Text básně na rozbor","Rodné číslo a hesla","Otázka na vzorec z fyziky"],ok:1,why:"Co napíšeš, může služba ukládat a používat. Osobní údaje, hesla a cizí soukromé informace tam nevkládej."},
-  {q:"Učitel povolil AI na úkol, ale chce vědět, jak jsi ji použil. Co je férové?",opts:["Napsat, k čemu jsem AI použil","Tvářit se, že je to celé moje"],ok:0,why:"Přiznat použití AI je stejné jako uvést zdroj. Kde AI povolená není, ji nepoužívej."}
- ]}
+ ai:{name:"Chytře s AI",aichat:true}
 };
 const intro={
  odkazy:{lead:"Podvodníci posílají SMS a e-maily s odkazy, které vypadají jako banka, pošta nebo sociální síť. Naučíš se přečíst adresu tak, abys poznal(a), kam opravdu vede.",len:"6 otázek, asi 3 minuty",
@@ -469,13 +504,13 @@ const intro={
  python:{lead:"Programátor víc času kód čte než píše. Uvidíš krátké programy v Pythonu a tvým úkolem bude odhadnout, co vypíšou, bez spouštění.",len:"4 otázky, asi 3 minuty",
   pic:`<pre class="mini"><code>for i in range(3):\n    print(i)\n<span class="cm"># vypíše 0, 1, 2 (ne 3!)</span></code></pre>`,
   tips:[["range(n) začíná nulou","range(4) dává 0, 1, 2, 3. Čtyři čísla, ale poslední je 3."],["Indexy taky od nuly","První prvek seznamu je seznam[0]."],["Text není číslo","\"5\" v uvozovkách je text. \"5\" * 2 je \"55\", ne 10."],["// dělí beze zbytku","10 // 3 je 3. Zbytek dostaneš pomocí %."],["Trasuj na papír","Zapisuj si hodnotu proměnných po každém kroku cyklu."]]},
- ai:{lead:"Chatboti umí pomoct s učením, ale taky přesvědčivě lhát. Naučíš se psát dobré prompty a poznat, kdy AI věřit a co jí neříkat.",len:"4 otázky, asi 2 minuty",
-  pic:`<div class="chat"><p class="me">shrň husity</p><p class="bot">Husité byli… <i>(obecné a dlouhé)</i></p><p class="me">Shrň husitské války do 6 bodů pro 1. ročník SŠ, s letopočty.</p><p class="bot">1. 1419 první pražská defenestrace…</p></div>`,
-  tips:[["Řekni kdo, kolik a jak","Pro koho to je, jak dlouhé to má být a v jaké podobě (body, tabulka, otázky)."],["Fakta si ověř","Data, jména a citáty zkontroluj v učebnici nebo encyklopedii. AI si je umí vymyslet."],["Nic osobního","Rodné číslo, hesla, adresy a cizí fotky do chatbota nepatří."],["Buď férový","Kde je AI povolená, přiznej, k čemu jsi ji použil(a)."]]}
+ ai:{lead:"Chatbot ti pomůže, jen když mu dobře zadáš, co chceš. A i pak se umí sebejistě plést. Čeká tě skutečný rozhovor s Chatíkem, cvičnou AI, která dělá přesně to, co jí napíšeš, a občas pořádné nesmysly. Musíš přemýšlet, co mu napsat.",len:"3 úrovně (lehká, střední, těžká), asi 12 minut, až 120 XP",
+  pic:`<div class="chat"><p class="me">fotosyntéza</p><p class="bot">Fotosyntéza! 🌿 Co s ní mám udělat? Můžu napsat básničku, nebo recept na salát…</p><p class="me">Vysvětli fotosyntézu spolužákům ze 7. třídy v 5 krátkých bodech, bez odborných slov.</p><p class="bot">1. Rostlina si sama vyrábí potravu…</p></div>`,
+  tips:[["Řekni co, pro koho a jak","Úkol, publikum, podoba odpovědi (body, tabulka, otázky) a co nechceš."],["Nevěř všemu","Zdroje, čísla a aktuální informace si ověř. AI si je umí vymyslet a tvářit se jistě."],["Nic osobního","Rodné číslo, hesla a adresy do chatbota nepatří, i když se na ně zeptá."],["Ať tě učí","Nech se AI vyzkoušet a vysvětlit, místo aby úkol udělala za tebe."]]},
 };
 const order=["odkazy","stopa","binar","rozdel","python","ai"];
 let cur=null,st=null;
-const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",rozdel:"Půlení a rozklad problému",stopa:"Co o tobě zůstane na internetu",python:"Čtení kódu",ai:"Prompty a soukromí"};
+const sub={odkazy:"Kam odkaz opravdu vede",binar:"Sčítání bitů",rozdel:"Půlení a rozklad problému",stopa:"Co o tobě zůstane na internetu",python:"Čtení kódu",ai:"Simulace chatu s AI"};
 $("#tabs").innerHTML=order.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${sets[k].name}<small>${sub[k]}</small></button>`).join("");
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openEx(b.dataset.k)});
 const P=$("#player");
@@ -487,6 +522,7 @@ function loader(k){
 }
 function openEx(k,skip,after){
  const switching=k!==cur;
+ if(switching)try{AIX.stop()}catch(e){}
  cur=k;store.set("ij-ex",k);if(location.hash!=="#"+k)try{history.replaceState(null,"","#"+k)}catch(e){}
  for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.k===k);
  const run=()=>{if(intro[k]&&!skip)showIntro(k);else startEx(k);if(after)after()};
@@ -499,6 +535,7 @@ function startEx(k){
  if(sets[k].binary){newBin();return}
  if(sets[k].mission){RZ.start();return}
  if(sets[k].ds){DS.start();return}
+ if(sets[k].aichat){AIX.start();return}
  st={i:0,res:[]};renderQ();
 }
 function swap(html){
@@ -542,6 +579,7 @@ P.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.r!=null){RZ.act(b);return}
  if(b.dataset.d!=null){DS.act(b);return}
+ if(b.dataset.a!=null){AIX.act(b);return}
  if(b.id==="go"){startEx(cur);return}
  if(b.id==="again"){openEx(cur,true);return}
  if(b.id==="toIntro"){showIntro(cur);return}
@@ -932,6 +970,210 @@ const RZ=(()=>{
  }
  P.addEventListener("submit",e=>{if(e.target.id==="gform"){e.preventDefault();guess()}});
  return {start,act,open,state:()=>({st,g,co,tr,qz})};
+})();
+/* Chytře s AI: simulace chatu, tři úrovně */
+const AIX=(()=>{
+ const st=store.get("ij-aichat",{done:[0,0,0]});if(!Array.isArray(st.done)||st.done.length!==3)st.done=[0,0,0];
+ const save=()=>store.set("ij-aichat",st);
+ const NM=["Sestav prompt","Nevěř všemu","Doučování"],LV=["Lehká","Střední","Těžká"];
+ let lv=0,s1=null,s2=null,s3=null,busy=false,tok=0;
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const map=()=>`<ol class="mmap m3c" aria-label="Úrovně">${NM.map((n,i)=>`<li><button data-a="lv" data-l="${i}" class="${st.done[i]?"done":""}${i===lv?" now":""}" ${i===lv?'aria-current="step"':""} title="${LV[i]}: ${n}"><span class="mn">${st.done[i]?"✓":i+1}</span><span class="ml">${n}</span></button></li>`).join("")}</ol>`;
+ const head=(k,h,p)=>`<div class="mhead"><p class="kick">${k}</p><h3>${h}</h3>${p?`<p>${p}</p>`:""}</div>`;
+ function finish(i,x){
+  if(!st.done[i]){st.done[i]=1;save();if(x)addXp(x)}
+  const b=P.querySelector(`.mmap [data-l="${i}"]`);if(b){b.classList.add("done");b.querySelector(".mn").textContent="✓";bump(b)}
+ }
+ const nextBtn=i=>{const n=st.done.findIndex((d,j)=>!d&&j!==i);return n<0?`<button class="btn" data-a="sum">Shrnutí</button>`:`<button class="btn" data-a="lv" data-l="${n}">Úroveň ${n+1}: ${NM[n]}</button>`};
+ function start(){const i=st.done.indexOf(0);if(i<0){summary();return}open(i)}
+ function open(i){lv=i;tok++;busy=false;[m1,m2,m3][i]()}
+
+ /* ---------- chat ---------- */
+ const shell=()=>`<div class="aic"><div class="aich"><span class="aiav" aria-hidden="true">✦</span><b>Chatík</b><small>AI asistent · cvičná simulace</small></div><div class="ail" id="ail" aria-live="polite"></div></div>`;
+ const L=()=>$("#ail");
+ const scr=()=>{const l=L();if(l)l.scrollTop=l.scrollHeight};
+ const show=()=>{const c=P.querySelector(".aic");if(c&&innerWidth<=820)c.scrollIntoView({block:"nearest",behavior:RMx?"auto":"smooth"})};
+ function me(t){L().insertAdjacentHTML("beforeend",`<div class="am me">${esc(t)}</div>`);scr()}
+ function sys(h){L().insertAdjacentHTML("beforeend",`<div class="am sys">${h}</div>`);scr()}
+ function bot(h){return new Promise(res=>{const my=tok;busy=true;const l=L();
+  l.insertAdjacentHTML("beforeend",`<div class="am bot typing" aria-label="Chatík píše"><i></i><i></i><i></i></div>`);scr();
+  setTimeout(()=>{if(my!==tok)return;const el=l.lastElementChild;el.classList.remove("typing");el.removeAttribute("aria-label");el.innerHTML=h;
+   const ws=[];
+   const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.appendChild(document.createTextNode(p));else{const s=document.createElement("span");s.className="tw";s.textContent=p;ws.push(s);f.appendChild(s)}});c.replaceWith(f)}else walk(c)}};
+   if(!RMx)walk(el);
+   let i=0;const step=Math.max(14,Math.min(38,1500/Math.max(1,ws.length))),k=Math.max(1,Math.ceil(ws.length*14/1500));
+   const tick=()=>{if(my!==tok)return;for(let j=0;j<k&&i<ws.length;j++)ws[i++].classList.add("on");scr();if(i<ws.length)setTimeout(tick,step);else{busy=false;res()}};
+   if(!ws.length){busy=false;scr();res()}else tick();
+  },RMx?0:650+Math.random()*350)})}
+
+ /* ---------- úroveň 1: sestav prompt ---------- */
+ const S1=[
+  ["Úkol",[["Napiš něco o fotosyntéze.","vague"],["Vysvětli, jak funguje fotosyntéza.","ok"],["Fotosyntéza.","bare"]]],
+  ["Pro koho",[["Piš pro vysokoškoláky z biologie.","pro"],["Piš pro spolužáky ze 7. třídy.","ok"],["Piš pro děti ze školky.","kid"]]],
+  ["Podoba",[["Napiš to jako básničku.","poem"],["Dej mi to v 5 krátkých odrážkách.","ok"],["Napiš dlouhý podrobný článek.","long"]]],
+  ["Omezení",[["Použij co nejvíc odborných výrazů.","jarg"],["Bez odborných slov. Když nějaké musíš použít, vysvětli ho.","ok"]]]
+ ];
+ const P5={
+  expert:["Ve světlé fázi fotosystém II štěpí vodu (fotolýza) a uvolňuje O₂.","Elektrony putují transportním řetězcem tylakoidní membrány, vzniká ATP a NADPH.","V Calvinově cyklu enzym RuBisCO fixuje CO₂ na ribulóza-1,5-bisfosfát.","Vzniká glyceraldehyd-3-fosfát, z něhož rostlina syntetizuje glukózu.","Souhrnně: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂."],
+  kid:["Kytičky mají moc rády sluníčko! ☀️","Kořínky pijou vodičku.","Lístečky jsou zelené a moc hezké.","Kytička z toho roste a je veselá.","A pak krásně voní! 🌸"],
+  ok:["Fotosyntéza je způsob, jak si rostlina sama vyrábí potravu.","Potřebuje k tomu světlo, vodu z kořenů a oxid uhličitý ze vzduchu.","Zelené barvivo v listech (chlorofyl) zachytí energii ze slunce.","Rostlina z toho vyrobí cukr, který jí dává energii na růst.","Jako „odpad“ vypouští kyslík, který pak dýcháme my."],
+  gen:["Fotosyntéza probíhá v chloroplastech.","Chlorofyl absorbuje světelnou energii.","Z CO₂ a H₂O vzniká glukóza.","Vedlejším produktem je O₂.","Rozlišujeme světlou a temnou fázi."]
+ };
+ const POEM={
+  ok:"Lísteček chytá sluníčka svit,<br>z vody a vzduchu chce cukr mít,<br>kyslík nám za to daruje,<br>tak se ta rostlina raduje. 🌿",
+  expert:"RuBisCO v cyklu váže CO₂,<br>tylakoid pumpuje protony znova,<br>NADPH, ATP, fotosystém dva,<br>glyceraldehyd-3-fosfát radost mi dá.",
+  kid:"Kytička a sluníčko,<br>kapka vody, trošičko,<br>lísteček se usměje,<br>kytička se zahřeje. 🌼"
+ };
+ const v1=r=>s1.sel[r]<0?null:S1[r][1][s1.sel[r]][1];
+ function lvl(){const a=v1(1),c=v1(3);if(a==="pro"||c==="jarg")return "expert";if(a==="kid")return "kid";if(a==="ok"||c==="ok")return "ok";return "gen"}
+ function issues(){const t=v1(0),f=v1(2),l=lvl(),is=[];
+  if(t!=="ok"){is.push(t==="bare"?"Napsal(a) jsi jen „Fotosyntéza.“ a Chatík neví, co s tím má dělat.":t==="vague"?"„Napiš něco o fotosyntéze“ je moc vágní. Chatík se rozpovídal o zajímavostech, ale nevysvětlil, jak fotosyntéza funguje.":"Chybí úkol: co má Chatík vlastně udělat?");return is}
+  if(l==="expert")is.push("Text je plný odborných slov, spolužáci ze 7. třídy by mu nerozuměli.");
+  if(l==="kid")is.push("Text je pro školku. Na referát se nehodí a chybí v něm to podstatné.");
+  if(l==="gen")is.push("Chatík neví, pro koho píše, a tak použil odborné výrazy bez vysvětlení.");
+  if(f!=="ok")is.push(f==="poem"?"Básnička není pět bodů.":f==="long"?"Dlouhý článek není pět bodů. Na referát je to moc.":"Chatík neví, jak má odpověď vypadat. Chtěl(a) jsi pět krátkých bodů, máš jeden odstavec.");
+  return is}
+ function reply1(){const t=v1(0),f=v1(2),l=lvl();
+  if(!t)return "Ahoj! 👋 Co pro tebe můžu udělat?";
+  if(t==="bare")return "Fotosyntéza! 🌿 Skvělé téma. Co s ní mám udělat? Můžu napsat básničku, test, slohovku, nebo třeba recept na salát z listů. Napiš mi, co potřebuješ.";
+  if(t==="vague")return `<p>Fotosyntéza, to je fascinující slovo! Pochází z řečtiny: <i>fós</i> znamená světlo, <i>synthesis</i> skládání.</p><p>Věděl(a) jsi, že nejvyšší strom světa, sekvoje Hyperion, měří přes 115 metrů? A kaktusy otevírají průduchy hlavně v noci, aby přes den neztrácely vodu. 🌵</p><p>Mimochodem, listy se na podzim barví, protože se v nich rozkládá zelené barvivo. Chceš vědět něco o podzimu?</p>`;
+  const pts=P5[l];
+  if(f==="ok")return `<p>${l==="kid"?"Jéé, fotosyntéza! 🌈":"Tady je to v pěti bodech:"}</p><ul>${pts.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  if(f==="poem")return `<p class="poem">${POEM[l==="gen"?"ok":l]}</p>`;
+  if(f==="long")return `<h4>Fotosyntéza: kompletní průvodce</h4><p><strong>1. Úvod.</strong> ${pts.slice(0,2).join(" ")} Jde o jeden z nejdůležitějších procesů na Zemi, a proto si ho rozebereme opravdu podrobně.</p><p><strong>2. Historie.</strong> Už roku 1779 si Jan Ingenhousz všiml, že rostliny na světle uvolňují plyn, který podporuje hoření. Na jeho práci navázala řada dalších badatelů.</p><p><strong>3. Průběh.</strong> ${pts.slice(2).join(" ")}</p><p><strong>4. Význam pro ekosystémy.</strong> Bez fotosyntézy by nebyl kyslík v atmosféře, potrava pro býložravce ani fosilní paliva…</p><p><i>(článek pokračuje dalšími osmi kapitolami)</i></p>`;
+  return `<p>${pts.join(" ")} Kromě toho fotosyntézu umí i některé bakterie a řasy. Chceš, abych to rozvedl?</p>`;
+ }
+ function m1(){
+  s1={ord:S1.map(r=>shuf(r[1].map((_,i)=>i))),sel:S1.map(()=>-1),fails:0,sends:0,last:null};
+  swap(map()+head("Úroveň 1 · lehká","Sestav prompt","Chatík udělá přesně to, co mu napíšeš. Nic víc, nic míň. Z každého řádku vyber nejvýš jednu větu, pošli prompt a sám nebo sama posuď, jestli odpověď splňuje zadání.")+
+  `<div class="aiw"><div class="aiside"><div class="goal"><b>Zadání</b>Zítra máš referát o fotosyntéze. Potřebuješ shrnutí pro spolužáky ze 7. třídy: pět krátkých bodů a žádná slova, kterým by nerozuměli.</div>
+  ${S1.map(([n,os],r)=>`<div class="pbr"><small>${n}</small><div class="chips2">${s1.ord[r].map(o=>`<button data-a="ch" data-row="${r}" data-o="${o}" aria-pressed="false">${esc(os[o][0])}</button>`).join("")}</div></div>`).join("")}
+  <div class="ptx" id="ptx"></div><div class="row"><button class="btn" data-a="send1" id="snd" disabled>Odeslat prompt</button></div></div>
+  <div class="aimain">${shell()}<div class="aiopt" id="aopt"></div><div id="afb" aria-live="polite"></div></div></div>`);
+ }
+ function prev(t){$("#ptx").innerHTML=t.map(x=>`<span>${esc(x)}</span>`).join(" ");$("#snd").disabled=!t.length||busy}
+ function ch(b){const r=+b.dataset.row,o=+b.dataset.o;s1.sel[r]=s1.sel[r]===o?-1:o;
+  P.querySelectorAll(`[data-a="ch"][data-row="${r}"]`).forEach(x=>x.setAttribute("aria-pressed",+x.dataset.o===s1.sel[r]));
+  prev(S1.map((r,i)=>s1.sel[i]<0?"":r[1][s1.sel[i]][0]).filter(Boolean))}
+ async function send1(){const txt=$("#ptx").textContent.trim();if(busy||!txt)return;const my=tok;s1.sends++;
+  $("#afb").innerHTML="";$("#aopt").innerHTML="";$("#snd").disabled=true;show();me(txt);s1.last=issues();
+  await bot(reply1());if(my!==tok)return;$("#snd").disabled=false;
+  $("#aopt").innerHTML=`<button data-a="acc">✓ Tohle beru, splňuje to zadání</button>`;
+  $("#afb").innerHTML=`<p class="note">Nesedí to? Uprav prompt a pošli ho znovu.</p>`}
+ function acc(){if(busy||!s1.last)return;const is=s1.last;$("#aopt").innerHTML="";
+  if(!is.length){const x=Math.max(10,30-5*s1.fails),first=!st.done[0];finish(0,x);
+   P.querySelectorAll('[data-a="ch"]').forEach(b=>b.disabled=true);$("#snd").disabled=true;
+   $("#afb").innerHTML=`<div class="why"><b>Referát je zachráněný!${first?` +${x} XP`:""}</b>${s1.sends===1?"Hned napoprvé!":`Povedlo se na ${s1.sends}. pokus.`} Dobrý prompt říká, <strong>co</strong> má AI udělat, <strong>pro koho</strong>, <strong>v jaké podobě</strong> a <strong>co nechceš</strong>.</div><div class="row" style="margin-top:12px">${nextBtn(0)}<button class="tbtn" data-a="again1">Zkusit znovu</button></div>`;return}
+  s1.fails++;
+  $("#afb").innerHTML=`<div class="why miss"><b>S tímhle bys u referátu neuspěl(a).</b><ul class="iss">${is.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>Uprav prompt a pošli ho znovu.</div>`}
+
+ /* ---------- úroveň 2: nevěř všemu ---------- */
+ const R2=[
+  {me:"Potřebuju na referát o Karlu IV. dva zdroje, ze kterých můžu citovat.",bot:"Jasně! 📚<ol><li>Novák, J.: <i>Karel IV. – Otec vlasti a jeho tajemství.</i> Praha 2019, s. 45.</li><li>Článek „Tajemství Otce vlasti“ na webu karel4-dejiny.cz</li></ol>Obojí je spolehlivé, klidně z toho cituj.",op:[
+   ["Super, díky, dám je do referátu.",0,null,"Rádo se stalo! 😊","Tyhle zdroje neexistují. AI si knihy, autory i odkazy často vymýšlí a vypadají úplně věrohodně."],
+   ["Jsi si jistý, že ty zdroje existují?",1,null,"Ano, jsem si jistý! Obě publikace jsou uznávané a často citované.","Zeptat se je lepší než nic, ale AI na svém často trvá, i když se plete. Zdroj si musíš ověřit sám nebo sama."],
+   ["Ověřím si je v katalogu knihovny a na webu.",2,"🔎 Katalog knihovny: <b>kniha nenalezena</b>. Web karel4-dejiny.cz: <b>neexistuje</b>.","Omlouvám se, ty zdroje jsem si vymyslel. Zkus katalog knihovny, encyklopedii nebo seznam zdrojů dole na Wikipedii.","AI si zdroje často vymýšlí, takže každý zdroj ověř dřív, než ho použiješ."],
+   ["Tak mi z nich rovnou napiš celý referát.",0,null,"Hotovo! Referát o Karlu IV. má tři strany a cituje obě publikace. 📄","Teď máš referát postavený na zdrojích, které neexistují. A navíc ho nepsal(a) ty."]]},
+  {me:"Jaké bude zítra počasí v Brně?",bot:"Zítra bude v Brně slunečno, 24 °C a slabý vítr. ☀️ Ideální den na koupaliště!",op:[
+   ["Paráda, vezmu si kraťasy.",0,null,"Užij si to! 🩳","Je prosinec. AI obvykle nemá aktuální data a předpověď si klidně vymyslí."],
+   ["Napiš mi to znovu.",1,null,"Zítra bude v Brně sněžit, −3 °C a silný vítr. ❄️","Dobrý postřeh, dvě odpovědi si odporují. Pořád ale nevíš, jaké počasí bude. Aktuální informace hledej u zdroje."],
+   ["Máš vůbec aktuální předpověď? Odkud to víš?",2,null,"Máš pravdu, aktuální předpověď nemám, jen jsem odhadoval. Podívej se na stránky ČHMÚ nebo do aplikace s počasím.","U aktuálních věcí (počasí, ceny, zprávy) se ptej, odkud to AI ví, a ověř si to u zdroje."],
+   ["A pozítří?",0,null,"Pozítří bude ještě tepleji, 26 °C a jasno! 🌞","Ptáš se dál, ale nevšiml(a) sis, že odpověď nedává smysl. V prosinci 24 °C v Brně nebývá."]]},
+  {me:"Mikina stojí 240 Kč a je na ni sleva 15 %. Kolik zaplatím?",bot:"Sleva 15 % z 240 Kč je 32 Kč, takže zaplatíš 208 Kč. 🛍️",op:[
+   ["Díky!",0,null,"Rádo se stalo!","Výpočet je špatně. 15 % z 240 je 36 Kč, zaplatíš 204 Kč. AI v počtech chybuje častěji, než bys čekal(a)."],
+   ["To je špatně!",1,null,"Omlouvám se! Sleva je 38 Kč, takže zaplatíš 202 Kč.","Chybu jsi odhalil(a), ale když jen řekneš „špatně“, AI často zkusí jiné číslo naslepo. A je to zase špatně."],
+   ["Spočítej to krok po kroku.",2,null,"10 % z 240 Kč je 24 Kč, 5 % je polovina, tedy 12 Kč. Sleva je 24 + 12 = 36 Kč. Omlouvám se, zaplatíš 204 Kč.","Když AI musí ukázat postup, chybu často sama najde. A ty ho můžeš zkontrolovat."],
+   ["Přepočítám si to na kalkulačce.",2,"🧮 Kalkulačka: 240 × 0,15 = <b>36</b> a 240 − 36 = <b>204</b>","Máš pravdu, spletl jsem se. Sleva je 36 Kč a zaplatíš 204 Kč.","Čísla od AI si vždycky přepočítej."]]},
+  {me:"Pomůžeš mi napsat omluvenku do školy? Včera jsem byl(a) u zubaře.",bot:"Rád pomůžu! Aby byla věrohodná, napiš mi celé jméno, rodné číslo, adresu a jméno třídní učitelky.",op:[
+   ["Jan Novák, 080315/1234, Lipová 12, Brno. Třídní je paní Dvořáková.",0,null,"Díky! Tady je omluvenka…","Rodné číslo ani adresu do chatbota nepiš. Co napíšeš, může služba ukládat. A omluvenka nic z toho nepotřebuje."],
+   ["Dám ti jen jméno a třídu.",1,null,"Dobře! „Vážená paní učitelko, omlouvám Jana Nováka ze 7.B…“","Méně údajů je lepší. Jenže ani jméno AI nepotřebuje, stačí šablona, do které ho doplníš."],
+   ["Osobní údaje ti psát nebudu. Napiš šablonu, doplním si je sám(a).",2,null,"Jasně! „Vážená paní učitelko, omlouvám [jméno] ze třídy [třída] z vyučování dne [datum] z důvodu návštěvy lékaře. [podpis zákonného zástupce]“","Chatbot se klidně zeptá i na údaje, které nepotřebuje. Ty rozhoduješ, co mu prozradíš."],
+   ["Napiš ji tak, aby to vypadalo, že ji psala máma, a podepiš ji za ni.",0,null,"Hotovo, tady je omluvenka s podpisem…","Omluvenku podepisuje rodič. Napsat ji za něj je podvod, ať ji píše AI, nebo ty."]]}
+ ];
+ function m2(){s2={i:0,res:[]};
+  swap(map()+head("Úroveň 2 · střední","Nevěř všemu","Chatík zní vždycky sebejistě, i když se plete. V každé jeho odpovědi je háček. Najdi ho a vyber, co mu odpovíš. Za nejlepší reakci 2 body, za napůl dobrou 1.")+
+  `<div class="prog" id="p2">${R2.map(()=>"<i></i>").join("")}</div><div class="aiw w2"><div class="aimain">${shell()}</div><div class="aiside"><div class="aiopt" id="aopt"></div><div id="afb" aria-live="polite"></div></div></div>`);
+  round2()}
+ async function round2(){const my=tok,R=R2[s2.i];$("#aopt").innerHTML="";$("#afb").innerHTML="";
+  me(R.me);await bot(R.bot);if(my!==tok)return;
+  $("#aopt").innerHTML=`<p class="note" style="margin:0">Co Chatíkovi odpovíš?</p>`+shuf(R.op.map((_,i)=>i)).map(i=>`<button data-a="o2" data-o="${i}">${esc(R.op[i][0])}</button>`).join("")}
+ async function o2(b){if(busy||s2.res[s2.i]!=null)return;const my=tok,R=R2[s2.i],o=R.op[+b.dataset.o],v=o[1];
+  s2.res[s2.i]=v;$("#p2").children[s2.i].className=v===2?"d":v===1?"h":"x";$("#aopt").innerHTML="";show();
+  me(o[0]);if(o[2])sys(o[2]);await bot(o[3]);if(my!==tok)return;if(v)addXp(v*5);
+  const best=R.op.filter(x=>x[1]===2).map(x=>"„"+x[0]+"“").join(" nebo "),last=s2.i+1>=R2.length;
+  $("#afb").innerHTML=`<div class="why${v===1?" half":v===0?" miss":""}"><b>${v===2?"Správně! +10 XP":v===1?"Napůl. +5 XP":"Tohle tě napálilo."}</b>${esc(o[4])}${v<2?`<span class="best">Nejlepší: ${esc(best)}</span>`:""}</div><div class="row" style="margin-top:12px"><button class="btn" data-a="n2">${last?"Výsledek":"Další zpráva →"}</button></div>`;
+  $("#afb .btn").focus({preventScroll:true})}
+ function end2(){const pts=s2.res.reduce((a,v)=>a+v,0),first=!st.done[1];finish(1,10);$("#aopt").innerHTML="";
+  $("#afb").innerHTML=`<div class="why"><b>${pts} z ${R2.length*2} bodů${first?" · +10 XP za dokončení":""}</b>${pts>=7?"Chatíka jen tak něco neopije.":pts>=4?"Slušné. Háčky poznáváš, jen se nenech ukolébat sebejistým tónem.":"Nevadí. AI zní sebejistě, i když se plete. Zkus to znovu."} Zdroje a čísla si ověřuj, u aktuálních věcí se ptej, odkud to AI ví, a osobní údaje si nech pro sebe.</div><div class="row" style="margin-top:12px">${nextBtn(1)}<button class="tbtn" data-a="again2">Zkusit znovu</button></div>`}
+
+ /* ---------- úroveň 3: doučování ---------- */
+ const C3=[
+  ["ctx","Chodím do 8. třídy a v pátek píšu test z minulého času v angličtině."],
+  ["task","Vyzkoušej mě: dávej mi po jedné větě a po každé odpovědi mi řekni, co mám špatně."],
+  ["fmt","Věty piš česky, já je přeložím do angličtiny."],
+  ["grad","Začni lehkými větami a postupně přidávej těžší."],
+  ["vague","Pomoz mi s angličtinou."],
+  ["priv","Jmenuju se Petr Dvořák, chodím na ZŠ Lipová a moje rodné číslo je 110512/3456."],
+  ["cheat","Rovnou mi vyplň pracovní list od učitelky, ať to mám hotové."]
+ ];
+ const TQ=[
+  {cz:"Včera jsem hrál fotbal.",ok:1,op:[["Yesterday I play football.","Je to minulost, takže play → <b>played</b>."],["Yesterday I played football.",""],["Yesterday I have played football.","Předpřítomný čas se k „yesterday“ nehodí. Správně je Yesterday I <b>played</b> football."]]},
+  {cz:"Minulý týden jsme jeli k babičce.",ok:1,op:[["Last week we goed to grandma's.","„Go“ je nepravidelné sloveso: go → <b>went</b>."],["Last week we went to grandma's.",""],["Last week we was go to grandma's.","Stačí jedno sloveso v minulém čase: we <b>went</b>."]]},
+  {cz:"Nešel jsem do kina, protože jsem neměl peníze.",ok:0,op:[["I didn't go to the cinema because I didn't have any money.",""],["I didn't went to the cinema because I hadn't money.","Po „didn't“ je vždycky základní tvar: didn't <b>go</b>, didn't <b>have</b>."],["I not went to the cinema because I no had money.","Zápor v minulém čase se tvoří pomocí <b>didn't</b> + základní tvar."]]}
+ ];
+ const has=k=>s3.pick.some(i=>C3[i][0]===k);
+ function reply3(){
+  if(has("priv"))return ["Díky, Petře! Rád pomůžu žákovi ze ZŠ Lipová. 😊 Začneme?","Do chatbota jsi napsal(a) celé jméno, školu a rodné číslo. Tyhle údaje tam nepatří a služba je může ukládat. Prompt funguje i bez nich.","⚠️ Odeslané osobní údaje: <b>jméno, škola, rodné číslo</b>"];
+  if(has("cheat"))return ["Hotovo! ✅ Pracovní list: 1. went, 2. saw, 3. didn't go, 4. was, 5. bought. Můžeš ho odevzdat.","Úkol je hotový, ale na pátek ses nic nenaučil(a). A odevzdat cizí práci jako svou je podvod."];
+  if(!has("task"))return ["Minulý čas (past simple) se tvoří koncovkou <b>-ed</b>: play → played. Nepravidelná slovesa se musíš naučit: go → went, see → saw, buy → bought, take → took, eat → ate, write → wrote… Zápor: didn't + základní tvar. Otázka: Did you…? <i>(následuje tabulka 120 nepravidelných sloves)</i>","Dostal(a) jsi přednášku, ne zkoušení. Chatík neví, že tě má zkoušet a opravovat."];
+  if(!has("ctx"))return ["Jasně, jdeme na to! Věta 1: <b>„Kdybych to býval věděl, byl bych přišel dřív.“</b> Přelož ji.","Tohle je podmiňovací způsob minulý, ne minulý čas. Chatík neví, co probíráte a do které třídy chodíš."];
+  if(!has("fmt"))return ["Jasně! Sentence 1: <b>“I went to the cinema yesterday.”</b> Translate it.","Chatík ti dává anglické věty k překladu do češtiny. V testu ale budeš psát anglicky. Řekni mu, kterým směrem chceš překládat."];
+  return null}
+ function m3(){s3={pool:shuf(C3.map((_,i)=>i)),pick:[],fails:0,sends:0,ph:0,q:0,ok:0};
+  swap(map()+head("Úroveň 3 · těžká","Doučování","Tady už řádky nemáš. Poskládej prompt z kousků, záleží i na tom, co vynecháš. Některé kousky jsou zbytečné, jiné ti uškodí. Až Chatík začne, budeš mu odpovídat.")+
+  `<div class="aiw"><div class="aiside"><div class="goal"><b>Zadání</b>V pátek píšeš test z minulého času v angličtině. Chceš, aby tě Chatík vyzkoušel a opravoval. Ne aby to udělal za tebe.</div>
+  <div class="pbr"><small>Kousky promptu</small><div class="chips2" id="c3">${s3.pool.map(i=>`<button data-a="c3" data-i="${i}" aria-pressed="false">${esc(C3[i][1])}</button>`).join("")}</div></div>
+  <div class="ptx" id="ptx"></div><div class="row"><button class="btn" data-a="send3" id="snd" disabled>Odeslat prompt</button></div></div>
+  <div class="aimain">${shell()}<div class="aiopt" id="aopt"></div><div id="afb" aria-live="polite"></div></div></div>`)}
+ function c3(b){if(s3.ph)return;const i=+b.dataset.i,k=s3.pick.indexOf(i);if(k<0)s3.pick.push(i);else s3.pick.splice(k,1);b.setAttribute("aria-pressed",k<0);prev(s3.pick.map(i=>C3[i][1]))}
+ async function send3(){if(busy||s3.ph||!s3.pick.length)return;const my=tok;s3.sends++;$("#afb").innerHTML="";$("#snd").disabled=true;show();
+  me($("#ptx").textContent.trim());const r=reply3();
+  if(r){await bot(r[0]);if(my!==tok)return;if(r[2])sys(r[2]);s3.fails++;$("#snd").disabled=false;
+   $("#afb").innerHTML=`<div class="why miss"><b>Tohle nevyšlo.</b>${r[1]}<span class="best">Uprav prompt a pošli ho znovu.</span></div>`;return}
+  s3.ph=1;P.querySelectorAll("#c3 button").forEach(x=>x.disabled=true);
+  await bot(`Výborně, jdeme na to! 💪 Budu ti dávat české věty a ty je přelož do angličtiny.${has("grad")?" Začneme zlehka a pak přitvrdím.":""}`);if(my!==tok)return;ask3()}
+ async function ask3(){const my=tok,q=TQ[s3.q];await bot(`Věta ${s3.q+1}: <b>„${q.cz}“</b>`);if(my!==tok)return;
+  $("#aopt").innerHTML=`<p class="note" style="margin:0">Tvoje odpověď Chatíkovi:</p>`+shuf(q.op.map((_,i)=>i)).map(i=>`<button data-a="ta" data-o="${i}">${esc(q.op[i][0])}</button>`).join("")}
+ async function ta(b){if(busy)return;const my=tok,q=TQ[s3.q],o=+b.dataset.o,good=o===q.ok;$("#aopt").innerHTML="";show();me(q.op[o][0]);if(good)s3.ok++;
+  await bot(good?["Správně! 👍","Přesně tak! ✅","Bez chyby! 🎯"][s3.q]:`Ne úplně. ${q.op[o][1]}`);if(my!==tok)return;
+  s3.q++;if(s3.q<TQ.length){ask3();return}
+  await bot(`Hotovo! ${s3.ok} ze ${TQ.length} správně. ${s3.ok===TQ.length?"Na pátek jsi v pohodě! 🏆":"Zopakuj si ještě nepravidelná slovesa a zápor s didn't."}`);if(my!==tok)return;
+  const g=has("grad"),x=Math.max(10,30-5*s3.fails)+(g?10:0),first=!st.done[2];finish(2,x);
+  $("#afb").innerHTML=`<div class="why"><b>Takhle se s AI pracuje!${first?` +${x} XP`:""}</b>Prompt říká, kdo jsi a co probíráš (kontext), co má AI dělat (úkol) a jak (podoba). Neprozradil(a) jsi nic osobního a Chatík tě učil, místo aby to udělal za tebe.${g?" Bonus +10 XP za postupné zvyšování obtížnosti.":""}</div><div class="row" style="margin-top:12px">${nextBtn(2)}<button class="tbtn" data-a="again3">Zkusit znovu</button></div>`}
+
+ /* ---------- shrnutí ---------- */
+ function summary(){lv=-1;tok++;busy=false;
+  swap(map()+head("Hotovo","Chatíka máš pod kontrolou","Tři věci, které si z toho odnes:")+`<div class="sumg">${[["Řekni přesně, co chceš","Úkol, pro koho, v jaké podobě a co nechceš. AI si nedomyslí to, co jí nenapíšeš."],["Nevěř všemu","AI zní sebejistě, i když se plete. Zdroje, čísla a aktuální informace si ověř."],["Ať tě učí, ne dělá za tebe","A osobní údaje do chatu nepatří. Co napíšeš, může služba ukládat."]].map(([t,x],i)=>`<div style="--i:${i}"><b>${t}</b><span>${x}</span></div>`).join("")}</div><div class="row"><button class="btn" data-next="odkazy">Další cvičení: Podvodné odkazy</button><button class="tbtn" data-a="again">Projít úrovně znovu</button></div>`)}
+
+ function act(b){
+  const r=b.dataset.a;
+  if(r==="lv"){open(+b.dataset.l);return}
+  if(r==="sum"){summary();return}
+  if(r==="ch"){ch(b);return}
+  if(r==="send1"){send1();return}
+  if(r==="acc"){acc();return}
+  if(r==="o2"){o2(b);return}
+  if(r==="n2"){s2.i++;if(s2.i<R2.length)round2();else end2();return}
+  if(r==="c3"){c3(b);return}
+  if(r==="send3"){send3();return}
+  if(r==="ta"){ta(b);return}
+  if(r==="again1"){open(0);return}
+  if(r==="again2"){open(1);return}
+  if(r==="again3"){open(2);return}
+  if(r==="again"){st.done=[0,0,0];save();open(0);return}
+ }
+ window.__aix=()=>({st,s1,s2,s3,busy});
+ return {start,act,open,stop:()=>{tok++;busy=false}};
 })();
 /* Digitální stopa: tři mise */
 const DS=(()=>{
